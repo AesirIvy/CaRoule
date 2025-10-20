@@ -102,12 +102,6 @@ async function loadModel(filepath) {
 
 	} catch (error) {
 		console.error('Error loading 3D model:', error);
-
-		// Provide more specific error messages
-		if (error.message.includes('Failed to load buffer')) {
-			console.error('The .bin file is missing. Please check that scene.bin exists in the same folder as scene.gltf');
-			console.error('Expected .bin file at:', getDirectory(filepath) + 'scene.bin');
-		}
 	}
 }
 
@@ -132,33 +126,9 @@ function onWindowResize() {
 
 window.addEventListener('resize', onWindowResize);
 
-async function checkFiles() {
-	const basePath = '/asset/3d/koenigsegg/';
-	const filesToCheck = ['scene.gltf', 'scene.bin'];
-
-	for (const file of filesToCheck) {
-		try {
-			const response = await fetch(basePath + file);
-			if (!response.ok) {
-				console.error(`File not found: ${basePath}${file}`);
-				return false;
-			}
-			console.log(`File found: ${basePath}${file}`);
-		} catch (error) {
-			console.error(`Error checking file ${basePath}${file}:`, error);
-			return false;
-		}
-	}
-	return true;
-}
-
 async function initialize() {
-	const filesExist = await checkFiles();
-
-	if (filesExist) {
-		await loadModel('/asset/3d/koenigsegg/scene.gltf');
-		animate();
-	}
+	await loadModel('/asset/3d/koenigsegg/scene.glb');
+	animate();
 }
 
 initialize();
