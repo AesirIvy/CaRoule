@@ -14,6 +14,10 @@
 		--red-highlight: lab(0 127 127);
 		--front-color-highlight: white;
 	}
+
+	.icon {
+		filter: invert(75%);
+	}
 }
 
 @media (prefers-color-scheme: light) {
@@ -28,7 +32,7 @@
 :root {
 	background-color: var(--back-color);
 	color: var(--front-color);
-	font-family: "DejaVu Sans" sans-serif;
+	font-family: "DejaVu Sans", sans-serif;
 }
 
 body {
@@ -124,7 +128,7 @@ input {
 .sub-footer-right {
 	display: flex;
 	justify-content: space-around;
-	width: 50%;
+	min-width: 50%;
 }
 
 #company img {
@@ -150,4 +154,29 @@ input {
 	justify-content: center;
 	align-items: center;
 	height: 20vh;
+}
+
+@media (max-width: 640px) {
+	main {
+		margin: 1em;
+		max-width: 100%;
+	}
+
+	footer {
+		margin: 1em;
+		max-width: 100%;
+	}
+
+	.nav-tool div p {
+		display: none;
+	}
+
+	.main-footer {
+		flex-direction: column;
+	}
+
+	#searchbar {
+		display: none;
+	}
+
 }

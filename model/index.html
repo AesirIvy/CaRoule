@@ -3,13 +3,14 @@
 
 <head>
 	<meta charset="utf-8">
+	<meta name="description" content="Site qui met en relation les clients avec les vendeurs d'automobiles.">
 	<meta name="color-scheme" content="dark light">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="stylesheet" href="/master.css">
 	<script type="importmap">
 		{
 			"imports": {
-				"three": "/library/three/build/three.module.js"
+				"three": "/library/three/build/three.module.min.js"
  			}
 		}
     </script>
@@ -23,19 +24,19 @@
 	<div id="company">
 		<img src="/asset/2d/logo.png" alt="Logo de « Ça Roule »"/>
 	</div>
-	<input placeholder="Chercher un modèle..."></input>
+	<input id="searchbar" placeholder="Chercher un modèle..."></input>
 	<div class="nav-tool">
 		<div class="button" id="notification">
 			<p>Mes Notifs</p>
-			<img class="icon" src="/asset/2d/icon/bell.svg">
+			<img class="icon" src="/asset/2d/icon/bell.svg" alt="">
 		</div>
 		<div class="button" id="favorite">
 			<p>Mes Favoris</p>
-			<img class="icon" src="/asset/2d/icon/heart.svg">
+			<img class="icon" src="/asset/2d/icon/heart.svg" alt="">
 		</div>
 		<div class="button" id="user">
 			<p>Mon Profile</p>
-			<img class="icon" src="/asset/2d/icon/user.svg">
+			<img class="icon" src="/asset/2d/icon/user.svg" alt="">
 		</div>
 	</div>
 </header>

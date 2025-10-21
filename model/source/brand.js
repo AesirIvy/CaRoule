@@ -55,27 +55,11 @@ loader.setDRACOLoader(dracoLoader);
 
 let carModel;
 
-function getDirectory(path) {
-	return path.substring(0, path.lastIndexOf('/') + 1);
-}
-
 async function loadModel(filepath) {
 	try {
 		console.log('Loading model from:', filepath);
 
-		// Set the resource path so loader knows where to find .bin and texture files
-		const resourcePath = getDirectory(filepath);
-
-		const gltf = await new Promise((resolve, reject) => {
-			loader.load(
-				filepath,
-				(gltf) => resolve(gltf),
-				(progress) => {
-					console.log('Loading progress:', (progress.loaded / progress.total * 100).toFixed(2) + '%');
-				},
-				(error) => reject(error)
-			);
-		});
+		const gltf = await loader.loadAsync(filepath);
 
 		console.log('GLTF loaded successfully:', gltf);
 
