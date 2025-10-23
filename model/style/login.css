@@ -1,0 +1,6 @@
+.login-form {
+	display: flex;
+	flex-direction: column;
+	position: absolute;
+	background-color: var(--back-color-event);
+}
