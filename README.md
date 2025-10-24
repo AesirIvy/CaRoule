@@ -1,6 +1,8 @@
 # Ça Roule
 
-The website is available under this address : [ca-roule.rf.gd](https://ca-roule.rf.gd/index.html)
+The website is available under this address : [ca-roule.rf.gd](https://ca-roule.rf.gd/)
+
+Pour voir le site à jour, recharger la page sans le cache avec `Control+Shift+R`
 
 ## Local Deployement
 

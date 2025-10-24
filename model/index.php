@@ -1,38 +1,24 @@
-<!DOCTYPE html>
-
-<?php
-include "source/helper.php";
-
-$ini = parse_ini_file("config.ini");
-$con = new mysqli($ini["servername"], $ini["username"], $ini["password"], $ini["dbname"]);
-
-// find a way to store the client sessions if they chose it
-// currentlty unsaved -> need reconnection
-$account = NULL;
-?>
-
-<html lang="fr">
+<?php include "source/global.php"; ?>
 
 <head>
-	<meta charset="utf-8">
-	<meta name="description" content="Site qui met en relation les clients avec les vendeurs d'automobiles.">
-	<meta name="color-scheme" content="dark light">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="stylesheet" href="/master.css">
-	<link rel="stylesheet" href="/style/brand.css">
-	<!-- <link rel="stylesheet" href="/style/debug.css"> -->
-	<link rel="stylesheet" href="/style/cover.css">
-	<link rel="stylesheet" href="/style/login.css">
-	<!-- <script type="importmap">
-		{
-			"imports": {
-				"three": "/library/three/build/three.module.min.js"
- 			}
+<meta charset="utf-8">
+<meta name="description" content="Site qui met en relation les clients avec les vendeurs d'automobiles.">
+<meta name="color-scheme" content="dark light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/style/brand.css">
+<!-- <link rel="stylesheet" href="/style/debug.css"> -->
+<link rel="stylesheet" href="/style/connect.css">
+<link rel="stylesheet" href="/style/cover.css">
+<!-- <script type="importmap">
+	{
+		"imports": {
+			"three": "/library/three/build/three.module.min.js"
 		}
-    </script>
-	<script defer type="module" src="/source/brand.js"></script> -->
-	<script async src="/source/login.js"></script>
-	<title>Ça Roule | Page d'accueil</title>
+	}
+</script>
+<script defer type="module" src="/source/brand.js"></script> -->
+<script async src="/source/connect.js"></script>
+<title>Ça Roule | Page d'accueil</title>
 </head>
 
 <body>
@@ -70,5 +56,3 @@ $account = NULL;
 </main>
 <?php include "footer.html" ?>
 </body>
-
-</html>

@@ -1,18 +1,18 @@
-/* for testing, borders will be green or gold */
 @font-face {
+	font-display: swap;
 	font-family: "DejaVu Sans";
-	src: url("/font/DejaVuSans.ttf");
+	src: url("/font/DejaVuSansLight.woff2");
 }
 
 @media (prefers-color-scheme: dark) {
 	:root {
 		--red: lab(0 63 63);
-		--blue: lab(0 127 0);
+		--blue: lab(45 -63 -63);
 		--front-color: silver;
 		--back-color: black;
 
 		--red-highlight: lab(0 127 127);
-		--back-color-event: black;
+		--back-color-event: lab(5 0 0);
 		--front-color-highlight: white;
 	}
 
@@ -67,6 +67,11 @@ footer {
 	padding: 0 5%;
 }
 
+a {
+	color: var(--blue);
+	text-decoration: none;
+}
+
 button {
 	background-color: var(--back-color);
 	border: 1px solid var(--front-color);
@@ -100,37 +105,8 @@ input:focus {
 	text-align: center;
 }
 
-.button {
-	display: flex;
-	align-items: center;
-	border-radius: 1em;
-	gap: 1em;
-	padding: 0.25em 1em;
-	margin: 1em;
-
-	background-color: var(--red);
-
-	cursor: pointer;
-}
-
-.button:hover {
-	background-color: var(--red-highlight);
-	color: var(--front-color-highlight);
-}
-
 .icon {
 	height: 2em;
-}
-
-.nav-tool {
-	display: flex;
-}
-
-.nav-tool button {
-	background-color: inherit;
-	color: inherit;
-	border: none;
-	font-size: inherit;
 }
 
 .main-footer {
@@ -158,6 +134,29 @@ input:focus {
 	margin: 1vh;
 }
 
+#nav-tool {
+	display: flex;
+}
+
+#nav-tool button {
+	display: flex;
+	align-items: center;
+	border-radius: 1em;
+	gap: 1em;
+	padding: 0.25em 1em;
+	margin: 1em;
+
+	background-color: var(--red);
+	border: none;
+	color: var(--front-color);
+	font-size: inherit;
+}
+
+#nav-tool button:hover {
+	background-color: var(--red-highlight);
+	color: var(--front-color-highlight);
+}
+
 #featured {
 	display: flex;
 	justify-content: center;
@@ -182,11 +181,11 @@ input:focus {
 		margin: 1em;
 	}
 
-	.nav-tool div p {
-		display: none;
-	}
-
 	.main-footer {
 		flex-direction: column;
+	}
+
+	#nav-tool button span {
+		display: none;
 	}
 }

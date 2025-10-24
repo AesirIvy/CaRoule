@@ -1,0 +1,6 @@
+header {
+	display: sticky;
+	top: 0;
+
+	background-color: var(--back-color);
+}

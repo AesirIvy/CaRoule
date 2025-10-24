@@ -1,25 +1,31 @@
 <header>
 
 <div id="company">
-	<img src="/asset/2d/logo.png" alt="Logo de « Ça Roule »"/>
+	<a href="/">
+		<img src="/asset/2d/logo.avif" alt="Logo de « Ça Roule »"/>
+	</a>
 </div>
-<div class="nav-tool">
+<div id="nav-tool">
 
-<?php if ($account) echo "
-<div class='button' id='notification'>
-	<button>Mes Notifs</button>
+<?php echo ($account) ?
+"<button>
+	<span>Mes Notifs</span>
 	<img class='icon' src='/asset/2d/icon/bell.svg' alt=''>
-</div>
-<div class='button' id='favorite'>
-	<button>Mes Favoris</button>
+</button>
+<button>
+	<span>Mes Favoris</span>
 	<img class='icon' src='/asset/2d/icon/heart.svg' alt=''>
-</div>";
+</button>
+<button>
+	<span>Mon Profile</span>
+	<img class='icon' src='/asset/2d/icon/user.svg' alt=''>
+</button>
+" :
+"<button onclick='login()'>
+	<span>Mon Profile</span>
+	<img class='icon' src='/asset/2d/icon/user.svg' alt=''>
+</button>"
 ?>
-
-<div class="button" id="user">
-	<button onclick="login()">Mon Profile</button>
-	<img class="icon" src="/asset/2d/icon/user.svg" alt="">
-</div>
 
 </div>
 

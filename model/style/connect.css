@@ -1,0 +1,28 @@
+.login-form {
+	display: flex;
+	flex-direction: column;
+	position: fixed;
+	top: 0;
+	right: 0;
+
+	border-radius: 1em;
+	margin: 1em;
+	padding: 1em;
+
+	background-color: var(--back-color-event);
+}
+
+.login-form input {
+	margin-bottom: 1em;
+}
+
+.login-form button {
+	background-color: var(--red);
+	border: none;
+	border-radius: 1em;
+}
+
+.login-form button:hover {
+	background-color: var(--red-highlight);
+	color: var(--front-color-highlight);
+}

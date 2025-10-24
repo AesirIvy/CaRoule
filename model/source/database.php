@@ -1,21 +1,19 @@
 <?php
 $ini = parse_ini_file("config.ini");
 $con = new mysqli($ini["servername"], $ini["username"], $ini["password"]);
-if ($con->connect_error)
-{
+if ($con->connect_error) {
 	die("[ALERT] MySQL connection failed: " . $con->connect_error);
 }
 console_log("[INFO] MySQL connected successfully");
 
-if ($con->query("CREATE DATABASE IF NOT EXISTS ". $ini["dbname"]) === FALSE)
-{
+if ($con->query("CREATE DATABASE IF NOT EXISTS ". $ini["dbname"]) === FALSE) {
 	die("[ALERT] database failed to be created");
 }
 console_log("[INFO] database created successfully");
 
 $con = new mysqli($ini["servername"], $ini["username"], $ini["password"], $ini["dbname"]);
 
-$con->query("CREATE TABLE IF NOT EXISTS User (
+$con->query("CREATE TABLE IF NOT EXISTS Utilisateur (
 	id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 	nom VARCHAR(64) NOT NULL,
 	est_entreprise BOOLEAN
