@@ -7,14 +7,14 @@ function buildContainer() {
 function login() {
 	const container = buildContainer();
 	const form = document.createElement("form");
-	form.setAttribute("class", "connect-form");
+	form.setAttribute("id", "connect-form");
 	form.setAttribute("method", "POST");
 	form.innerHTML = `
 	<p id="status"></p>
 	<label for="login-name">Nom d'utilisateur :</label>
 	<input required type="text" name="username">
 	<label for="login-pwd">Mot de passe :</label>
-	<input required type="password" name="password">
+	<input required type="password" name="pwd">
 	<p>Vous n'avez pas de compte ?<br><a href='/page/register.php'>Créez-en un maintenant.</a></p>
 	<input type="submit" name="login" value="Confirmer">
 	`
@@ -63,7 +63,7 @@ function login() {
 function logout() {
 	const container = buildContainer();
 	const form = document.createElement("form");
-	form.setAttribute("class", "connect-form");
+	form.setAttribute("id", "connect-form");
 	form.setAttribute("method", "POST");
 	form.innerHTML = `
 	<a href="/page/account.php">Gérer</a>

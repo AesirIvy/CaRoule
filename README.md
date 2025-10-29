@@ -2,7 +2,7 @@
 
 The website is available under this address : [ca-roule.rf.gd](https://ca-roule.rf.gd/)
 
-Pour voir le site à jour, recharger la page sans le cache avec `Control+Shift+R`
+To see the updated site, reload the page without the cache using `Control+Shift+R`.
 
 ## Local Deployement
 

@@ -2,7 +2,6 @@
 
 <meta name="description" content="Site qui met en relation les clients avec les vendeurs d'automobiles.">
 <link rel="stylesheet" href="/style/brand.css">
-<link rel="stylesheet" href="/style/connect.css">
 <link rel="stylesheet" href="/style/cover.css">
 <!-- <script type="importmap">
 	{
@@ -12,7 +11,6 @@
 	}
 </script>
 <script defer type="module" src="/source/brand.js"></script> -->
-<script async src="/source/connect.js"></script>
 <title>Ça Roule | Page d'accueil</title>
 
 <?php include rpath("/include/header.html") ?>

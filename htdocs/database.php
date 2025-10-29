@@ -18,7 +18,7 @@ $con = new mysqli($ini["servername"], $ini["username"], $ini["password"], $ini["
 $con->query("CREATE TABLE IF NOT EXISTS User (
 	id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 	username VARCHAR(64) NOT NULL,
-	pwd VARCHAR(64) NOT NULL,
+	pwd VARCHAR(256) NOT NULL,
 	is_admin BOOLEAN DEFAULT FALSE,
 	is_company BOOLEAN
 )");

@@ -1,6 +1,5 @@
 <?php include "../include/global.php" ?>
 
-<link rel="stylesheet" href="/include/header.css">
 <title>Ça Roule | Conditions générales</title>
 
 <?php include rpath("/include/header.html") ?>

@@ -6,7 +6,7 @@ function alert($msg) {
 function console_log($data) {
 	$output = $data;
 	if (is_array($output)) {
-		$output = implode(",", $output);
+		$output = json_encode($output);
 	}
 	echo "<script>console.log('" . $output . "');</script>";
 }

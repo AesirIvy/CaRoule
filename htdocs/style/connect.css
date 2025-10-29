@@ -1,4 +1,4 @@
-.connect-form {
+#connect-form {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -13,23 +13,23 @@
 	background-color: var(--back-color-event);
 }
 
-.connect-form input {
+#connect-form input {
 	margin-bottom: 1em;
 }
 
-.connect-form input[type="submit"] {
+#connect-form input[type="submit"] {
 	background-color: var(--red);
 	border: none;
 	border-radius: 1em;
 	padding: 0.5em;
 }
 
-.connect-form input[type="submit"]:hover {
+#connect-form input[type="submit"]:hover {
 	background-color: var(--red-highlight);
 	color: var(--front-color-highlight);
 }
 
-.connect-form p {
+#connect-form p {
 	font-size: small;
 	text-align: center;
 }
