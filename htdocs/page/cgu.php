@@ -1,12 +1,9 @@
-<?php include "source/global.php" ?>
+<?php include "../include/global.php" ?>
 
-<head>
-<link rel="stylesheet" href="/style/header.css">
+<link rel="stylesheet" href="/include/header.css">
 <title>Ça Roule | Conditions générales</title>
-</head>
 
-<body>
-<?php include "header.php" ?>
+<?php include rpath("/include/header.html") ?>
 
 <main>
 <h1>Conditions Générales d'Utilisation du site Ça Roule</h1>
@@ -145,5 +142,5 @@ Le Vendeur garantit et déclare :
 	<a href="mailto:mail&commat;ca&dash;roule&period;rf&period;gd">mail&commat;ca&dash;roule&period;rf&period;gd</a>.</p>
 </main>
 
-<?php include "footer.html" ?>
+<?php include rpath("/include/footer.html") ?>
 </body>

@@ -1,12 +1,7 @@
-<?php include "source/global.php"; ?>
+<?php include "include/global.php" ?>
 
-<head>
-<meta charset="utf-8">
 <meta name="description" content="Site qui met en relation les clients avec les vendeurs d'automobiles.">
-<meta name="color-scheme" content="dark light">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="/style/brand.css">
-<!-- <link rel="stylesheet" href="/style/debug.css"> -->
 <link rel="stylesheet" href="/style/connect.css">
 <link rel="stylesheet" href="/style/cover.css">
 <!-- <script type="importmap">
@@ -19,11 +14,10 @@
 <script defer type="module" src="/source/brand.js"></script> -->
 <script async src="/source/connect.js"></script>
 <title>Ça Roule | Page d'accueil</title>
-</head>
 
-<body>
+<?php include rpath("/include/header.html") ?>
+
 <div class="cover">
-	<?php include "header.php"?>
 	<div class="main-utility">
 		<div class="search-form">
 			<div class="top">
@@ -44,7 +38,7 @@
 		<button>Ou vouliez-vous déposer une annonce ?</button>
 	</div>
 </div>
-<?php include "brand.html" ?>
+<?php include "include/brand.html" ?>
 <main>
 	<div id="featured">
 		<p class="center-text">Slide promotionnelle pour les ventes promues.</p>
@@ -54,5 +48,4 @@
 		<button>Déposer une annonce</button>
 	</div> -->
 </main>
-<?php include "footer.html" ?>
-</body>
+<?php include "include/footer.html" ?>

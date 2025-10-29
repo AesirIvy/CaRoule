@@ -1,59 +1,101 @@
 function buildContainer() {
 	const container = document.getElementById("nav-tool");
-	container.style.display = "none";
+	container.classList.toggle("hidden");
 	return document.getElementsByTagName("body")[0];
-}
-
-function buildForm() {
-	const form = document.createElement("form");
-	form.setAttribute("class", "login-form");
-	form.setAttribute("method", "POST");
-	return form;
-}
-
-function buildElements() {
-	const name_label = document.createElement("label");
-	name_label.setAttribute("for", "login-name");
-	name_label.append("Nom d'utilisateur :");
-	const name_input = document.createElement("input");
-	name_input.setAttribute("id", "login-name");
-	const pwd_label = document.createElement("label");
-	pwd_label.setAttribute("for", "login-pwd");
-	pwd_label.append("Mot de passe :");
-	const pwd_input = document.createElement("input");
-	pwd_input.setAttribute("id", "login-pwd");
-	return [name_label, name_input, pwd_label, pwd_input]
 }
 
 function login() {
 	const container = buildContainer();
-	const form = buildForm();
-	form.setAttribute("action", "login.php");
-	const elements = buildElements();
-	for (const element of elements) {
-		form.append(element);
-	}
-	const confirm_button = document.createElement("button");
-	confirm_button.append("Confirmer")
-	form.append(confirm_button);
+	const form = document.createElement("form");
+	form.setAttribute("class", "connect-form");
+	form.setAttribute("method", "POST");
+	form.innerHTML = `
+	<p id="status"></p>
+	<label for="login-name">Nom d'utilisateur :</label>
+	<input required type="text" name="username">
+	<label for="login-pwd">Mot de passe :</label>
+	<input required type="password" name="password">
+	<p>Vous n'avez pas de compte ?<br><a href='/page/register.php'>Créez-en un maintenant.</a></p>
+	<input type="submit" name="login" value="Confirmer">
+	`
+	form.addEventListener("submit", async (event) => {
+		event.preventDefault();
+
+		const status = document.getElementById("status");
+		const formData = new FormData(form);
+		formData.append('login', 'true');
+
+		const response = await fetch("/source/connect.php", {
+			method: 'POST',
+			body: formData
+		});
+		const data = await response.json();
+		if (data.status == "success") {
+			const container = document.getElementById("nav-tool");
+			container.innerHTML = `
+				<button>
+					<span>Mes Notifs</span>
+					<img class='icon' src='/asset/2d/icon/bell.svg' alt=''>
+				</button>
+				<button>
+					<span>Mes Messages</span>
+					<img class='icon' src='/asset/2d/icon/send.svg' alt=''>
+				</button>
+				<button>
+					<span>Mes Favoris</span>
+					<img class='icon' src='/asset/2d/icon/heart.svg' alt=''>
+				</button>
+				<button onclick='logout()'>
+					<span>Mon Profile</span>
+					<img class='icon' src='/asset/2d/icon/user.svg' alt=''>
+				</button>
+			`;
+			container.classList.toggle("hidden");
+			form.remove()
+		} else if (data.status === "error") {
+			status.innerHTML = data.message;
+			status.style.color = "var(--red-highlight)";
+		}
+	});
 	container.append(form);
 }
 
-function register() {
+function logout() {
 	const container = buildContainer();
-	const form = buildForm();
-	form.setAttribute("action", "register.php");
-	const elements = buildElements();
-	for (const element in elements) {
-		form.append(element);
-	}
-	const pwd_check_label = document.createElement("label");
-	pwd_check_label.setAttribute("for", "login-pwd-check");
-	pwd_check_label.append("Confirmer le mot de passe :");
-	const pwd_check_input = document.createElement("input");
-	pwd_check_input.setAttribute("id", "login-pwd-check");
-	const confirm_button = document.createElement("button");
-	confirm_button.append("Confirmer")
-	form.append(pwd_check_label, pwd_check_input, confirm_button);
+	const form = document.createElement("form");
+	form.setAttribute("class", "connect-form");
+	form.setAttribute("method", "POST");
+	form.innerHTML = `
+	<a href="/page/account.php">Gérer</a>
+	<input type="submit" name="logout" value="Se déconnecter">
+	<button>Annuler</button>
+	`
+	form.addEventListener("submit", async (event) => {
+		event.preventDefault();
+
+		const status = document.getElementById("status");
+		const formData = new FormData(form);
+		formData.append('logout', 'true');
+
+		const response = await fetch("/source/connect.php", {
+			method: 'POST',
+			body: formData
+		});
+		const data = await response.json();
+		if (data.status == "success") {
+			const container = document.getElementById("nav-tool");
+			container.innerHTML = `
+				<button onclick='login()'>
+					<span>Mon Profile</span>
+					<img class='icon' src='/asset/2d/icon/user.svg' alt=''>
+				</button>
+			`;
+			container.classList.toggle("hidden");
+			form.remove()
+		} else if (data.status === "error") {
+			status.innerHTML = data.message;
+			status.style.color = "var(--red-highlight)";
+		}
+	});
 	container.append(form);
 }
