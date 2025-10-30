@@ -15,7 +15,7 @@ function login() {
 	<input required type="text" name="username">
 	<label for="login-pwd">Mot de passe :</label>
 	<input required type="password" name="pwd">
-	<p>Vous n'avez pas de compte ?<br><a href='/page/register.php'>Créez-en un maintenant.</a></p>
+	<p>Vous n'avez pas de compte ?<br><a href='/page/registration.php'>Créez-en un maintenant.</a></p>
 	<input type="submit" name="login" value="Confirmer">
 	`
 	form.addEventListener("submit", async (event) => {
@@ -25,7 +25,7 @@ function login() {
 		const formData = new FormData(form);
 		formData.append('login', 'true');
 
-		const response = await fetch("/source/connect.php", {
+		const response = await fetch("/source/connect/login.php", {
 			method: 'POST',
 			body: formData
 		});
@@ -52,7 +52,7 @@ function login() {
 			`;
 			container.classList.toggle("hidden");
 			form.remove()
-		} else if (data.status === "error") {
+		} else if (data.status == "error") {
 			status.innerHTML = data.message;
 			status.style.color = "var(--red-highlight)";
 		}
@@ -77,7 +77,7 @@ function logout() {
 		const formData = new FormData(form);
 		formData.append('logout', 'true');
 
-		const response = await fetch("/source/connect.php", {
+		const response = await fetch("/source/connect/logout.php", {
 			method: 'POST',
 			body: formData
 		});
@@ -92,7 +92,7 @@ function logout() {
 			`;
 			container.classList.toggle("hidden");
 			form.remove()
-		} else if (data.status === "error") {
+		} else if (data.status == "error") {
 			status.innerHTML = data.message;
 			status.style.color = "var(--red-highlight)";
 		}
