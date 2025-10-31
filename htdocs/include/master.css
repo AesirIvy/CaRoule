@@ -12,6 +12,7 @@
 		--back-color: black;
 
 		--red-highlight: lab(0 127 127);
+		--red-x-highlight: lab(0 191 191);
 		--back-color-event: lab(5 0 0);
 		--front-color-highlight: white;
 	}

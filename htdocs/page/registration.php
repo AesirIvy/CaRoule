@@ -2,30 +2,79 @@
 
 <link rel="stylesheet" href="/style/connect.css">
 <style>
+body::before {
+	content: "";
+	position: absolute;
+	display: block;
+	z-index: -1;
+	width: 100%;
+	height: 100%;
+
+	background-image: url("/asset/2d/picture/highway-night.avif");
+	background-position: center;
+	background-size: cover;
+	filter: brightness(50%)
+}
+
 main {
 	align-items: center;
 	justify-content: center;
 	flex: 1;
 }
+
+.checkbox {
+	display: flex;
+	gap: 1em;
+}
+
+.logo {
+	width: 5em;
+	height: 5em;
+
+	position: absolute;
+	margin: 2em;
+}
+
+.required::after {
+	content: " *";
+	color: var(--red-x-highlight);
+}
+
 #connect-form {
 	position: relative;
+	width: 25%;
+}
+
+@media (max-width: 640px) {
+	#connect-form {
+		width: fit-content;
+	}
 }
 </style>
 <title>Ça Roule | Inscription</title>
 
+<a href="/index.php"><img class="logo" src="/asset/2d/logo.avif"></a>
+
 <main>
-	<form id="connect-form" method="POST">
-		<p id="status"></p>
-		<label for="login-name">Nom d'utilisateur :</label>
-		<input required type="text" name="username">
-		<label for="login-pwd">Mot de passe :</label>
-		<input required type="password" name="pwd">
-		<label for="check-pwd">Confirmer votre mot de passe :</label>
-		<input required type="password" name="check-pwd">
-		<label>Êtes-vous une entreprise ?<input type="checkbox" name="is_company"></label>
-		<label><input required type="checkbox" name="ToS">J'ai lu et j'accepte <a href="/page/cgu.php" target="_blank">les conditions d'utilisation</a> de CaRoule.</label>
-		<input type="submit" name="register" value="Confirmer">
-	</form>
+<form id="connect-form" method="POST">
+	<p id="status"></p>
+	<label class="required" for="login-name">Nom d'utilisateur</label>
+	<input required type="text" name="username">
+	<label class="required" for="login-pwd">Mot de passe</label>
+	<input required type="password" name="pwd">
+	<label class="required" for="check-pwd">Confirmer votre mot de passe</label>
+	<input required type="password" name="check-pwd">
+	<div class="checkbox">
+		<label>Êtes-vous une entreprise ?</label>
+		<input type="checkbox" name="is_company">
+	</div>
+	<div class="checkbox">
+		<input required type="checkbox" name="ToS">
+		<label for="ToS">J'ai lu et j'accepte les <a href="/page/cgu.php" target="_blank">conditions d'utilisation</a> et les
+		<a href="/page/tos.php" taraget="_blank">mentions légales</a> de CaRoule.</label>
+	</div>
+	<input type="submit" name="register" value="Confirmer">
+</form>
 </main>
 
 <script>

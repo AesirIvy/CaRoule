@@ -11,7 +11,7 @@ session_start();
 
 <style>
 <?php include "master.css" ?>
-<?php include "debug.css" ?>
+<?php // include "debug.css" ?>
 <?php
 	if (isset($_SESSION["username"])) {
 		echo PHP_EOL, "
