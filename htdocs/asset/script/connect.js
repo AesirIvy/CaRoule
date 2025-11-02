@@ -15,7 +15,7 @@ function login() {
 	<input required type="text" name="username">
 	<label for="login-pwd">Mot de passe :</label>
 	<input required type="password" name="pwd">
-	<p>Vous n'avez pas de compte ?<br><a href='/page/registration.php'>Créez-en un maintenant.</a></p>
+	<p>Vous n'avez pas de compte ?<br><a href="/app/view/page/registration.php">Créez-en un maintenant.</a></p>
 	<input type="submit" name="login" value="Confirmer">
 	`
 	form.addEventListener("submit", async (event) => {
@@ -25,11 +25,12 @@ function login() {
 		const formData = new FormData(form);
 		formData.append('login', 'true');
 
-		const response = await fetch("/source/connect/login.php", {
+		const response = await fetch("/auth/login", {
 			method: 'POST',
 			body: formData
 		});
 		const data = await response.json();
+
 		if (data.status == "success") {
 			const container = document.getElementById("nav-tool");
 			container.innerHTML = `
@@ -77,7 +78,7 @@ function logout() {
 		const formData = new FormData(form);
 		formData.append('logout', 'true');
 
-		const response = await fetch("/source/connect/logout.php", {
+		const response = await fetch("/auth/logout", {
 			method: 'POST',
 			body: formData
 		});

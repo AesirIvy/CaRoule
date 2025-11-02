@@ -1,4 +1,4 @@
-<?php include "include/global.php" ?>
+<?php include $_SERVER['DOCUMENT_ROOT'] . "/app/util/global.php" ?>
 
 <link rel="stylesheet" href="/style/messaging.css">
 <script async src="/source/messaging.js"></script>

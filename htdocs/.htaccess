@@ -1,3 +1,16 @@
 DirectoryIndex index.php
 
 ErrorDocument 404 /error/404.html
+
+RewriteEngine On
+
+# Don't rewrite requests for existing files
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Don't rewrite requests for asset directories
+RewriteRule ^(app|asset) - [L]
+
+# Rewrite everything else to index.php
+RewriteRule ^(.*)$ index.php [QSA,L]

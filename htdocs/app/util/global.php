@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<?php
-include "helper.php";
 
+<?php
+require_once "helper.php";
 session_start();
 ?>
+
 <html lang="fr">
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <style>
-<?php include "master.css" ?>
-<?php // include "debug.css" ?>
+<?php include rpath("/asset/style/master.css") ?>
+<?php // include rpath("/asset/style/debug.css") ?>
 <?php
 	if (isset($_SESSION["username"])) {
 		echo PHP_EOL, "
@@ -25,4 +26,4 @@ session_start();
 ?>
 </style>
 
-<script async src="/include/main.js"></script>
+<script async src="/asset/script/main.js"></script>

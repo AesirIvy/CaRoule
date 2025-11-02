@@ -1,6 +1,6 @@
-<?php include "../include/global.php" ?>
+<?php include $_SERVER['DOCUMENT_ROOT'] . "/app/util/global.php" ?>
 
-<link rel="stylesheet" href="/style/connect.css">
+<link rel="stylesheet" href="/asset/style/connect.css">
 <style>
 body::before {
 	content: "";
@@ -86,7 +86,7 @@ form.addEventListener("submit", async (event) => {
 	const formData = new FormData(form);
 	formData.append("register", "true");
 
-	const response = await fetch("/source/connect/register.php", {
+	const response = await fetch("/auth/register", {
 		method: 'POST',
 		body: formData
 	});

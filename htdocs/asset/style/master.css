@@ -1,7 +1,7 @@
 @font-face {
 	font-display: swap;
 	font-family: "DejaVu Sans";
-	src: url("/font/DejaVuSansLight.woff2");
+	src: url("/asset/font/DejaVuSansLight.woff2");
 }
 
 @media (prefers-color-scheme: dark) {
@@ -11,8 +11,8 @@
 		--front-color: silver;
 		--back-color: black;
 
-		--red-highlight: lab(0 127 127);
-		--red-x-highlight: lab(0 191 191);
+		--red-highlight: lab(0 125 125);
+		--red-x-highlight: lab(15 125 125);
 		--back-color-event: lab(5 0 0);
 		--front-color-highlight: white;
 	}
