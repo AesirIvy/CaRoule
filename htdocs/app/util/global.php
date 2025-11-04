@@ -12,9 +12,12 @@ session_start();
 
 <style>
 <?php include rpath("/asset/style/master.css") ?>
-<?php // include rpath("/asset/style/debug.css") ?>
 <?php
-	if (isset($_SESSION["username"])) {
+	// include rpath("/asset/style/debug.css")
+?>
+
+<?php
+	if (isset($_SESSION["UID"])) {
 		echo PHP_EOL, "
 .user-only { display: flex }
 .guess-only { display: none !important; }";
@@ -24,6 +27,7 @@ session_start();
 .guess-only { display: flex }";
 	}
 ?>
+
 </style>
 
 <script async src="/asset/script/main.js"></script>

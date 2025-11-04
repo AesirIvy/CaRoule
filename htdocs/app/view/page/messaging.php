@@ -1,9 +1,9 @@
 <?php include $_SERVER['DOCUMENT_ROOT'] . "/app/util/global.php" ?>
 
-<link rel="stylesheet" href="/style/messaging.css">
-<script async src="/source/messaging.js"></script>
+<link rel="stylesheet" href="/asset/style/messaging.css">
+<script async src="/asset/style/messaging.js"></script>
 
-<?php include "include/header.html" ?>
+<?php include rpath("/app/view/partial/header.html") ?>
 
 <main>
 <div id="channel-container">

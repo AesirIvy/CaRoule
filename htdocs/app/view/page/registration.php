@@ -60,6 +60,8 @@ main {
 	<p id="status"></p>
 	<label class="required" for="login-name">Nom d'utilisateur</label>
 	<input required type="text" name="username">
+	<label class="required" for="login-email">Email</label>
+	<input required type="text" name="email">
 	<label class="required" for="login-pwd">Mot de passe</label>
 	<input required type="password" name="pwd">
 	<label class="required" for="check-pwd">Confirmer votre mot de passe</label>

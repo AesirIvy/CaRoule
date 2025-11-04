@@ -5,7 +5,7 @@ $segments = explode("/", trim($path, "/"));
 
 switch($segments[0] ?? "") {
 	case "auth":
-		require "app/controller/AuthController.php";
+		require "app/controller/Auth.php";
 
 		$controller = new AuthController();
 		$action = $segments[1] ?? "login";
@@ -24,6 +24,10 @@ switch($segments[0] ?? "") {
 			}
 		}
 
+		break;
+
+	case "page":
+		include "app/view/page/" . $segments[1];
 		break;
 
 	default:

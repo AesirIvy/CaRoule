@@ -1,7 +1,7 @@
-<?php include "include/helper.php" ?>
+<?php require_once $_SERVER['DOCUMENT_ROOT'] . "/app/util/helper.php" ?>
 
 <?php
-$ini = parse_ini_file("config.ini");
+$ini = parse_ini_file(rpath("/config.ini"));
 $con = new mysqli($ini["servername"], $ini["username"], $ini["password"]);
 if ($con->connect_error) {
 	die("[ALERT] MySQL connection failed: " . $con->connect_error);
@@ -16,7 +16,7 @@ console_log("[INFO] database created successfully");
 $con = new mysqli($ini["servername"], $ini["username"], $ini["password"], $ini["dbname"]);
 
 $con->query("CREATE TABLE IF NOT EXISTS User (
-	id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+	email VARCHAR(256) PRIMARY KEY,
 	username VARCHAR(64) NOT NULL,
 	pwd VARCHAR(256) NOT NULL,
 	is_admin BOOLEAN DEFAULT FALSE,
@@ -55,14 +55,25 @@ $con->query("CREATE TABLE IF NOT EXISTS Hybrid (
 )");
 
 $con->query("CREATE TABLE IF NOT EXISTS Channel (
-	seller_id INT UNSIGNED,
-	buyer_id INT UNSIGNED,
-	is_active BOOLEAN DEFAULT TRUE
+	id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+	car_id INT UNSIGNED,
+	seller_email VARCHAR(256),
+	buyer_email VARCHAR(256),
+	is_active BOOLEAN DEFAULT TRUE,
+	FOREIGN KEY (car_id) REFERENCES Car(id),
+	FOREIGN KEY (seller_email) REFERENCES User(email),
+	FOREIGN KEY (buyer_email) REFERENCES User(email)
 )");
 
-$con->query("CREATE TABLE IF NOT EXISTS Multimedia (
-	sender_id INT UNSIGNED,
+$con->query("CREATE TABLE IF NOT EXISTS MMS (
+	sender_email VARCHAR(256),
+	channel_id INT UNSIGNED,
 	msg_text TEXT,
-	img_blob TEXT
+	img_blob TEXT,
+	vid_blob TEXT,
+	send_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+	is_read BOOLEAN DEFAULT FALSE,
+	FOREIGN KEY (sender_email) REFERENCES User(email) ON DELETE CASCADE,
+	FOREIGN KEY (channel_id) REFERENCES Channel(id) ON DELETE CASCADE
 )")
 ?>

@@ -140,29 +140,6 @@ input:focus {
 	margin: 1vh;
 }
 
-#nav-tool {
-	display: flex;
-}
-
-#nav-tool button {
-	display: flex;
-	align-items: center;
-	border-radius: 1em;
-	gap: 1em;
-	padding: 0.25em 1em;
-	margin: 1em;
-
-	background-color: var(--red);
-	border: none;
-	color: var(--front-color);
-	font-size: inherit;
-}
-
-#nav-tool button:hover {
-	background-color: var(--red-highlight);
-	color: var(--front-color-highlight);
-}
-
 #featured {
 	display: flex;
 	justify-content: center;

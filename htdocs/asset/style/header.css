@@ -4,3 +4,30 @@ header {
 
 	background-color: var(--back-color);
 }
+
+#nav-tool {
+	display: flex;
+}
+
+#nav-tool a {
+	display: flex;
+	align-items: center;
+	border-radius: 1em;
+	gap: 1em;
+	padding: 0.25em 1em;
+	margin: 1em;
+
+	background-color: var(--red);
+	border: none;
+	color: var(--front-color);
+	font-size: inherit;
+
+	user-select: none;
+}
+
+#nav-tool a:hover {
+	background-color: var(--red-highlight);
+	color: var(--front-color-highlight);
+
+	cursor: pointer;
+}

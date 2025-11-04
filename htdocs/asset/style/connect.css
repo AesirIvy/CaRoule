@@ -5,16 +5,14 @@
 	position: fixed;
 	top: 0;
 	right: 0;
+	gap: 0.5em;
 
 	border-radius: 1em;
 	margin: 1em;
 	padding: 1em;
 
 	background-color: var(--back-color-event);
-}
-
-#connect-form input {
-	margin-bottom: 1em;
+	font-size: 1em;
 }
 
 #connect-form input[type="submit"] {
@@ -22,10 +20,37 @@
 	border: none;
 	border-radius: 1em;
 	padding: 0.5em;
+	font-size: inherit;
+	width: 100%;
 }
 
 #connect-form input[type="submit"]:hover {
 	background-color: var(--red-highlight);
+	color: var(--front-color-highlight);
+}
+
+#connect-form a {
+	background-color: var(--red);
+	color: var(--front-color);
+	border-radius: 1em;
+	padding: 0.5em 0;
+	width: 100%;
+	text-align: center;
+}
+
+#connect-form a:hover {
+	background-color: var(--red-highlight);
+	color: var(--front-color-highlight);
+}
+
+#connect-form button {
+	background-color: transparent;
+	padding: 0.5em;
+	width: 100%;
+}
+
+#connect-form button:hover {
+	background-color: rgba(255, 255, 0, 0.05);
 	color: var(--front-color-highlight);
 }
 
