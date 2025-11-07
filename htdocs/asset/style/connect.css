@@ -1,3 +1,17 @@
+.input {
+	background-color: var(--red);
+	color: var(--front-color);
+	border-radius: 1em;
+	padding: 0.5em 0;
+	width: 100%;
+	text-align: center;
+}
+
+.input:hover {
+	background-color: var(--red-highlight);
+	color: var(--front-color-highlight);
+}
+
 #connect-form {
 	display: flex;
 	flex-direction: column;
@@ -25,20 +39,6 @@
 }
 
 #connect-form input[type="submit"]:hover {
-	background-color: var(--red-highlight);
-	color: var(--front-color-highlight);
-}
-
-#connect-form a {
-	background-color: var(--red);
-	color: var(--front-color);
-	border-radius: 1em;
-	padding: 0.5em 0;
-	width: 100%;
-	text-align: center;
-}
-
-#connect-form a:hover {
 	background-color: var(--red-highlight);
 	color: var(--front-color-highlight);
 }

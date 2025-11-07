@@ -167,8 +167,4 @@ input:focus {
 	.main-footer {
 		flex-direction: column;
 	}
-
-	#nav-tool button span {
-		display: none;
-	}
 }

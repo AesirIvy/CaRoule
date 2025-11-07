@@ -31,3 +31,9 @@ header {
 
 	cursor: pointer;
 }
+
+@media (max-width: 640px) {
+	#nav-tool a span {
+		display: none;
+	}
+}

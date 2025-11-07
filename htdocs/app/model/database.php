@@ -30,8 +30,8 @@ $con->query("CREATE TABLE IF NOT EXISTS Car (
 	model VARCHAR(64),
 	color VARCHAR(32),
 	engine_type VARCHAR(64),
-	engine_power SMALLINT UNSIGNED,
-	acceleration DECIMAL, #de 0 à 100 km/s
+	engine_power SMALLINT UNSIGNED, # en kW
+	acceleration DECIMAL, # de 0 à 100 km/s
 	seat_number TINYINT UNSIGNED
 )");
 
@@ -69,8 +69,8 @@ $con->query("CREATE TABLE IF NOT EXISTS MMS (
 	sender_email VARCHAR(256),
 	channel_id INT UNSIGNED,
 	msg_text TEXT,
-	img_blob TEXT,
-	vid_blob TEXT,
+	img_path TEXT,
+	vid_path TEXT,
 	send_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 	is_read BOOLEAN DEFAULT FALSE,
 	FOREIGN KEY (sender_email) REFERENCES User(email) ON DELETE CASCADE,

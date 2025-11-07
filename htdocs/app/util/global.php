@@ -13,7 +13,7 @@ session_start();
 <style>
 <?php include rpath("/asset/style/master.css") ?>
 <?php
-	// include rpath("/asset/style/debug.css")
+	include rpath("/asset/style/debug.css")
 ?>
 
 <?php

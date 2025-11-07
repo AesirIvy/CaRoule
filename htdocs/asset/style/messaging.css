@@ -1,12 +1,35 @@
 main {
 	display: grid;
 	grid-template-columns: 20% 80%;
-	grid-template-rows: 10% 70% 20%;
-	grid-template-areas: "channel-container inbox-header" "channel-container inbox" "channel-container cmd";
+	grid-template-rows: max-content 1fr max-content;
+	grid-template-areas:
+		"channel-container inbox-header"
+		"channel-container inbox"
+		"channel-container cmd";
 	flex: 1;
 	gap: 0;
 
 	margin: 0;
+}
+
+.channel-banner {
+	display: flex;
+	justify-content: space-around;
+	align-items: center;
+	height: 5em;
+	margin: 0;
+}
+
+.channel-select {
+	cursor: pointer;
+	user-select: none;
+	margin: 0 !important;
+	width: 100%;
+}
+
+.channel-select:hover {
+	background-color: var(--back-color-event);
+	color: var(--front-color-highlight);
 }
 
 .included {
@@ -32,7 +55,9 @@ main {
 
 #inbox-header {
 	display: flex;
+	align-items: center;
 	grid-area: inbox-header;
+	height: 5em;
 }
 
 #inbox {
@@ -47,6 +72,8 @@ main {
 	justify-content: center;
 	align-items: center;
 	grid-area: cmd;
+
+	height: 5em;
 }
 
 #cmd input[type="text"] {

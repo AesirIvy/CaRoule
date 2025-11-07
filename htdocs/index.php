@@ -11,7 +11,7 @@ switch($segments[0] ?? "") {
 		$action = $segments[1] ?? "login";
 
 		if ($_SERVER["REQUEST_METHOD"] === "POST") {
-			switch($action) {
+			switch ($action) {
 				case "login":
 					$controller->login();
 					break;
@@ -28,6 +28,22 @@ switch($segments[0] ?? "") {
 
 	case "page":
 		include "app/view/page/" . $segments[1];
+		break;
+
+	case "message":
+		require "app/controller/Message.php";
+
+		$controller = new MessagingService();
+		$action = $segments[1];
+
+		if ($_SERVER["REQUEST_METHOD"] === "POST") {
+			switch ($action) {
+				case "populate":
+					$controller->populate($_POST["channel_id"], $_POST["channel_username"]);
+					break;
+			}
+		}
+
 		break;
 
 	default:

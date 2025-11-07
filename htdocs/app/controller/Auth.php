@@ -52,7 +52,7 @@ class AuthController {
 	public function register() {
 		header("Content-Type: application/json");
 		$stmt = $this->con->prepare("SELECT email FROM User WHERE email = ?");
-		$stmt->bind_param("s", $_POST["username"]);
+		$stmt->bind_param("s", htmlspecialchars($_POST["username"]));
 		$stmt->execute();
 		$res = $stmt->get_result();
 
