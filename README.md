@@ -4,5 +4,19 @@ To see the updated site, reload the page without the cache using `Control+Shift+
 
 ## Local Deployement
 
-A web server is needed for PHP and 3D support.
-And also remember to modify `config.php` depending on your setup.
+Install [XAMPP](https://www.apachefriends.org/index.html),
+then add those lines in `.../xampp/apache/conf/extra/httpd-vhost.conf`
+```
+<VirtualHost *:80>
+	DocumentRoot "<full path to the repo>/htdocs"
+	ServerName ca-roule.fr
+
+	<Directory "C<full path to the repo>/htdocs">
+		AllowOverride All
+		Require all granted
+		Options Indexes FollowSymLinks
+		DirectoryIndex index.php
+	</Directory>
+</VirtualHost>
+```
+And also remember to modify `config.ini` depending on your setup.

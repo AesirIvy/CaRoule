@@ -52,7 +52,7 @@ class AuthController {
 	public function register() {
 		header("Content-Type: application/json");
 		$stmt = $this->con->prepare("SELECT email FROM User WHERE email = ?");
-		$stmt->bind_param("s", htmlspecialchars($_POST["username"]));
+		$stmt->bind_param("s", $_POST["email"]);
 		$stmt->execute();
 		$res = $stmt->get_result();
 
@@ -61,11 +61,12 @@ class AuthController {
 			exit;
 		}
 		$is_company = isset($_POST["is_company"]) ? TRUE : FALSE;
-		$stmt = $con->prepare("INSERT INTO User (email, username, pwd, is_company) VALUES (?, ?, ?, ?)");
+		$stmt = $this->con->prepare("INSERT INTO User (email, username, pwd, is_company) VALUES (?, ?, ?, ?)");
 		$hashed_pwd = password_hash($_POST["pwd"], PASSWORD_DEFAULT);
-		$stmt->bind_param("sssi", $_POST["email"], $_POST["username"], $hashed_pwd, $is_company);
+		$username = htmlspecialchars($_POST["username"]);
+		$stmt->bind_param("sssi", $_POST["email"], $username, $hashed_pwd, $is_company);
 		$stmt->execute();
-		$con->commit();
+		$this->con->commit();
 
 		$_SESSION["UID"] = $_POST["email"];
 		echo json_encode(["status" => "success", "redirect" => "/app/view/page/account.php"]);
