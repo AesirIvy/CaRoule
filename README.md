@@ -11,7 +11,7 @@ then add those lines in `.../xampp/apache/conf/extra/httpd-vhost.conf`
 	DocumentRoot "<full path to the repo>/htdocs"
 	ServerName ca-roule.fr
 
-	<Directory "C<full path to the repo>/htdocs">
+	<Directory "<full path to the repo>/htdocs">
 		AllowOverride All
 		Require all granted
 		Options Indexes FollowSymLinks

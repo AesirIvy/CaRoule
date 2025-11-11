@@ -19,6 +19,7 @@ $con->query("CREATE TABLE IF NOT EXISTS User (
 	email VARCHAR(256) PRIMARY KEY,
 	username VARCHAR(64) NOT NULL,
 	pwd VARCHAR(256) NOT NULL,
+	pp_path VARCHAR(256) DEFAULT '/asset/image/default_pp.jpg',
 	is_admin BOOLEAN DEFAULT FALSE,
 	is_company BOOLEAN
 )");
@@ -26,35 +27,33 @@ $con->query("CREATE TABLE IF NOT EXISTS User (
 $con->query("CREATE TABLE IF NOT EXISTS Car (
 	id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 	is_used BOOLEAN NOT NULL,
+	mileage INT UNSINGED,
 	make VARCHAR(32),
 	model VARCHAR(64),
 	color VARCHAR(32),
+	body_type VARCHAR(64),
+	transmission VARCHAR(64),
 	engine_type VARCHAR(64),
 	engine_power SMALLINT UNSIGNED, # en kW
-	acceleration DECIMAL, # de 0 à 100 km/s
-	seat_number TINYINT UNSIGNED
-)");
-
-$con->query("CREATE TABLE IF NOT EXISTS Thermal (
-	id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-	consumption DECIMAL
-)");
-
-$con->query("CREATE TABLE IF NOT EXISTS Electric (
-	id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+	drive_type VARCHAR(64),
+	door_number TINYINT UNSIGNED,
+	seat_number TINYINT UNSIGNED,
+	direct_CO2_emission DECIMAL, # en g/km
+	curb_weight DECIMAL, # en kg
+	fuel_type VARCHAR(32),
+	fuel_consumption DECIMAL, # en L/km
 	battery_type VARCHAR(64),
-	battery_power INT UNSIGNED,
-	consumption DECIMAL # kWh/100 km
+	battery_capacity DECIMAL, # en kWh
+	electric_range SMALLINT UNSIGNED, # en km
+	ac_chargin_time SMALLINT UNSIGNED # en min
 )");
 
-$con->query("CREATE TABLE IF NOT EXISTS Hybrid (
-	id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-	is_rechargeable BOOLEAN NOT NULL,
-	id_thermal INT NOT NULL,
-	id_electric INT NOT NULL
-)");
+$con->query("CREATE TABLE IF NOT EXISTS Picture(
+	picutre_path VARCHAR(256),
+	FOREIGN KEY (ad_id) REFERENCES Ad(id) ON DELETE CASCADE
+)")
 
-$con->query("CREATE TABLE IF NOT EXISTS Channel (
+$con->query("CREATE TABLE IF NOT EXISTS Chat (
 	id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 	car_id INT UNSIGNED,
 	seller_email VARCHAR(256),
@@ -75,5 +74,10 @@ $con->query("CREATE TABLE IF NOT EXISTS MMS (
 	is_read BOOLEAN DEFAULT FALSE,
 	FOREIGN KEY (sender_email) REFERENCES User(email) ON DELETE CASCADE,
 	FOREIGN KEY (channel_id) REFERENCES Channel(id) ON DELETE CASCADE
+)")
+
+$con->query("CREATE TABLE IF NOT EXISTS FAQ (
+	question TEXT PRIMARY KEY,
+	answer TEXT
 )")
 ?>

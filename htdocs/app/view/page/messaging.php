@@ -3,18 +3,18 @@
 	require_once rpath("/app/controller/Message.php");
 
 	$MessagingService = new MessagingService();
-	$channel_list = $MessagingService->get_user_channel($_SESSION["UID"]);
+	$chat_list = $MessagingService->get_user_chat($_SESSION["UID"]);
 
-	function populateChannel($res)
+	function populateChat($res)
 	{
 		if (!$res) return;
-		foreach ($res as $channel)
+		foreach ($res as $chat)
 		{
-			$username = $channel["username"];
-			if ($channel["is_active"]) {
-				echo "<button class='channel-select' onclick=\"populateInbox('{$channel["id"]}', '{$username}')\">{$username}</button>";
+			$username = $chat["username"];
+			if ($chat["is_active"]) {
+				echo "<button class='chat-select' onclick=\"populateInbox('{$chat["id"]}', '{$username}')\">{$username}</button>";
 			} else {
-				echo "<button class='channel-select hidden' onclick=\"populateInbox('{$channel["id"]}', '{$username}')\">{$username}</button>";
+				echo "<button class='chat-select hidden' onclick=\"populateInbox('{$chat["id"]}', '{$username}')\">{$username}</button>";
 			}
 		}
 	}
@@ -26,25 +26,25 @@
 <?php include rpath("/app/view/partial/header.html") ?>
 
 <main>
-<div id="channel-container">
-	<div id="channel">
-		<div class="channel-banner">
-			<button onclick="channelActivitySwitch('active')">Active</button>
-			<button onclick="channelActivitySwitch('inactive')">Fermée</button>
+<div id="chat-container">
+	<div id="chat">
+		<div class="chat-banner">
+			<button onclick="chatActivitySwitch('active')">Active</button>
+			<button onclick="chatActivitySwitch('inactive')">Fermée</button>
 		</div>
 		<?php
-			populateChannel($MessagingService->get_channel_info($_SESSION["UID"], TRUE));
-			populateChannel($MessagingService->get_channel_info($_SESSION["UID"], FALSE));
+			populateChat($MessagingService->get_chat_info($_SESSION["UID"], TRUE));
+			populateChat($MessagingService->get_chat_info($_SESSION["UID"], FALSE));
 		?>
 	</div>
-	<div class="channel-banner">
-		<button onclick="toggleChannelView(this)">&lt;</button>
+	<div class="chat-banner">
+		<button onclick="toggleChatView(this)">&lt;</button>
 	</div>
 </div>
 <?php
-	if (isset($_SESSION["current-channel"]))
+	if (isset($_SESSION["current-chat"]))
 	{
-		echo "<div id='inbox-header'>{$_SESSION["current-channel"]}</div>";
+		echo "<div id='inbox-header'>{$_SESSION["current-chat"]}</div>";
 	}
 	else
 	{

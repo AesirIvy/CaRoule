@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+	body { margin: 0 }
+	#speedDisplay { position: absolute; top: 2em; left: 2em;}
+	#speedDisplay::after { content: " km/h" }
+</style>
+<script type="importmap">
+	{ "imports": {
+		"three": "/vendor/three/build/three.module.min.js",
+		"three/": "/vendor/three/"
+	} }
+</script>
+<script defer type="module" src="/nkone/master.js"></script>
+<div id="gameContainer" style="width: 100vw; height: 100vh; overflow: hidden;"></div>
+<div id="speedDisplay">0</div>
