@@ -20,3 +20,6 @@ then add those lines in `.../xampp/apache/conf/extra/httpd-vhost.conf`
 </VirtualHost>
 ```
 And also remember to modify `config.ini` depending on your setup.
+
+Make sure that the old database is deleted,
+Then create a new database with `localhost:<your port>/app/view/database.php`

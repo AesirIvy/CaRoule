@@ -38,8 +38,11 @@ switch($segments[0] ?? "") {
 
 		if ($_SERVER["REQUEST_METHOD"] === "POST") {
 			switch ($action) {
+				case "add":
+					$controller->add($_POST["text"]);
+					break;
 				case "populate":
-					$controller->populate($_POST["channel_id"], $_POST["channel_username"]);
+					$controller->populate($_POST["chat_id"], $_POST["chat_username"]);
 					break;
 			}
 		}

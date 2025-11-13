@@ -25,15 +25,6 @@ class AuthController {
 
 		$row = $res->fetch_assoc();
 
-		// for debugging
-		if ($_POST["pwd"] === $row["pwd"])
-		{
-			$_SESSION["UID"] = $_POST["email"];
-			echo json_encode(["status" => "success", "message" => "Connexion réussie"]);
-			exit;
-		}
-
-
 		if (!password_verify($_POST["pwd"], $row["pwd"])) {
 			echo json_encode(["status" => "error", "message" => "Mot de passe incorrect"]);
 			exit;

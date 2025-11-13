@@ -42,9 +42,35 @@
 	</div>
 </div>
 <?php
-	if (isset($_SESSION["current-chat"]))
+	if (isset($_SESSION["current-chat"]["id"]))
 	{
-		echo "<div id='inbox-header'>{$_SESSION["current-chat"]}</div>";
+		echo "<div id='inbox-header'>{$_SESSION["current-chat"]["username"]}</div>";
+		echo "<div id='inbox'>";
+		foreach ($MessagingService->get_chat_content($_SESSION["current-chat"]["id"]) as $msg)
+		{
+			if ($msg["sender_email"] === $_SESSION["UID"]) {
+				echo "<div class='self'><div class='MMS'>";
+			} else {
+				echo "<div class='external'><div class='MMS'>";
+			}
+			if ($msg["img_path"])
+			{
+				echo "<img src='{$msg["img_path"]}'>";
+			}
+			else if ($msg["vid_path"])
+			{
+				echo "<video controls>";
+				echo "<source src={$msg["vid_path"]}>";
+				echo "</video>";
+			}
+			if ($msg["msg_text"]) {
+				echo "<p>{$msg["msg_text"]}</p>";
+			}
+			echo "<p class='timestamp'>{$msg["send_at"]}</p>";
+			echo "</div></div>";
+			console_log($msg);
+		}
+		echo "</div>";
 	}
 	else
 	{
@@ -55,7 +81,7 @@
 <div id="cmd">
 	<div id="input-bar">
 		<input id="input-message" class="included" type="text" placeholder="Entrez un message"></input>
-		<button onclick="sendMessage()"><img class="icon" src="/asset/2d/icon/send.svg" alt=""></button>
+		<button onclick="sendMessage()"><img class="icon" src="/asset/image/icon/send.svg" alt=""></button>
 	</div>
 </div>
 </main>

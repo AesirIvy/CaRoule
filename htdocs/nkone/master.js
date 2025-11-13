@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { ExtrudeGeometry } from "three";
-import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
-import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { DRACOLoader } from "/three/addons/loaders/DRACOLoader.js";
+import { GLTFLoader } from "/three/addons/loaders/GLTFLoader.js";
 
 class Game {
 	constructor() {
@@ -165,7 +165,7 @@ class Game {
 
 		// Set up DRACO loader for compressed models
 		const dracoLoader = new DRACOLoader();
-		dracoLoader.setDecoderPath('/vendor/three/addons/libs/draco/');
+		dracoLoader.setDecoderPath('/three/addons/libs/draco/');
 		loader.setDRACOLoader(dracoLoader);
 
 		try {

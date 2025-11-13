@@ -10,7 +10,7 @@ body::before {
 	width: 100%;
 	height: 100%;
 
-	background-image: url("/asset/2d/picture/highway-night.avif");
+	background-image: url("/asset/image/picture/highway-night.avif");
 	background-position: center;
 	background-size: cover;
 	filter: brightness(50%)
@@ -53,7 +53,7 @@ main {
 </style>
 <title>Ça Roule | Inscription</title>
 
-<a href="/index.php"><img class="logo" src="/asset/2d/logo.avif"></a>
+<a href="/index.php"><img class="logo" src="/asset/image/logo.avif"></a>
 
 <main>
 <form id="connect-form" method="POST">

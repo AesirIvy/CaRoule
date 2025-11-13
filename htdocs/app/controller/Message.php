@@ -11,6 +11,15 @@ class MessagingService
 		$this->con = new mysqli($ini["servername"], $ini["username"], $ini["password"], $ini["dbname"]);
 	}
 
+	public function add($msg_text)
+	{
+		session_start();
+		$stmt = $this->con->prepare("INSERT INTO MMS(sender_email, chat_id, msg_text) VALUES (?, ?, ?)");
+		$stmt->bind_param("sis", $_SESSION["UID"], $_SESSION["current-chat"]["id"], $msg_text);
+		$stmt->execute();
+		$this->con->commit();
+	}
+
 	public function create_chat($seller_email, $buyer_email, $car_id)
 	{
 		$stmt = $this->con->prepare("SELECT id FROM Chat WHERE seller_email = ? AND buyer_email = ? AND car_id = ?");
@@ -24,6 +33,7 @@ class MessagingService
 		$stmt = $this->con->prepare("INSERT INTO Chat(seller_email, buyer_email, car_id) VALUES (?, ?, ?)");
 		$stmt->bind_param("ssi", $seller_email, $buyer_email, $car_id);
 		$stmt->execute();
+		$this->con->commit();
 		return $this->con->insert_id;
 	}
 
@@ -42,11 +52,17 @@ class MessagingService
 		return $res->fetch_all(MYSQLI_ASSOC);
 	}
 
+	public function get_chat_content($chat_id)
+	{
+		$res = $this->con->query("SELECT * FROM MMS WHERE chat_id = {$chat_id}");
+		return $res->fetch_all(MYSQLI_ASSOC);
+	}
+
 	public function populate($chat_id, $chat_username)
 	{
 		session_start();
-		$_SESSION["current-chat"] = $chat_username;
-		$res = $this->con->query("SELECT * FROM MMS m INNER JOIN Chat c ON m.chat_id = c.id WHERE c.id = '{$chat_id}'");
+		$_SESSION["current-chat"] = array("id" => $chat_id, "username" => $chat_username);
+		$res = $this->con->query("SELECT * FROM Chat WHERE chat_id = {$chat_id}");
 		return $res->fetch_all(MYSQLI_ASSOC);
 	}
 }

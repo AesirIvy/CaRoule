@@ -1,21 +1,21 @@
-let currentChannelActivity = "active"
+let currentChatActivity = "active"
 
-function channelActivitySwitch(activity)
+function chatActivitySwitch(activity)
 {
-	if (activity == currentChannelActivity) return;
-	currentChannelActivity = activity;
-	channelArr = document.getElementsByClassName("channel-select");
-	for (channel of channelArr)
+	if (activity == currentChatActivity) return;
+	currentChatActivity = activity;
+	chatArr = document.getElementsByClassName("chat-select");
+	for (chat of chatArr)
 	{
-		channel.classList.toggle("hidden");
+		chat.classList.toggle("hidden");
 	}
 }
 
-function toggleChannelView(button)
+function toggleChatView(button)
 {
 	container = document.getElementsByTagName("main")[0];
-	channel = document.getElementById("channel");
-	if (channel.classList.toggle("hidden")) {
+	chat = document.getElementById("chat");
+	if (chat.classList.toggle("hidden")) {
 		button.innerHTML = ">";
 		container.style.gridTemplateColumns = "auto 1fr";
 	} else {
@@ -24,23 +24,23 @@ function toggleChannelView(button)
 	}
 }
 
-async function populateInbox(channelID, channelUsername)
+async function populateInbox(chatID, chatUsername)
 {
 	const response = await fetch("/message/populate", {
 		method: "POST",
 		headers: {"Content-Type": "application/x-www-form-urlencoded"},
-		body: `channel_id=${channelID}&channel_username=${channelUsername}`
+		body: `chat_id=${chatID}&chat_username=${chatUsername}`
 	});
-	console.log(await response.text());
 	location.reload();
 }
 
-async function sendMessage(channelID)
+async function sendMessage()
 {
 	text = document.getElementById("input-message").value;
 	const response = await fetch("/message/add", {
 		method: "POST",
 		headers: {"Content-Type": "application/x-www-form-urlencoded"},
-		body: `chanel_id=${channelID}&text=${text}`
+		body: `text=${text}`
 	});
+	location.reload();
 }

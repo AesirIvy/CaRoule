@@ -3,16 +3,16 @@ main {
 	grid-template-columns: 20% 80%;
 	grid-template-rows: max-content 1fr max-content;
 	grid-template-areas:
-		"channel-container inbox-header"
-		"channel-container inbox"
-		"channel-container cmd";
+		"chat-container inbox-header"
+		"chat-container inbox"
+		"chat-container cmd";
 	flex: 1;
 	gap: 0;
 
 	margin: 0;
 }
 
-.channel-banner {
+.chat-banner {
 	display: flex;
 	justify-content: space-around;
 	align-items: center;
@@ -20,14 +20,14 @@ main {
 	margin: 0;
 }
 
-.channel-select {
+.chat-select {
 	cursor: pointer;
 	user-select: none;
 	margin: 0 !important;
 	width: 100%;
 }
 
-.channel-select:hover {
+.chat-select:hover {
 	background-color: var(--back-color-event);
 	color: var(--front-color-highlight);
 }
@@ -36,18 +36,44 @@ main {
 	border: 0;
 }
 
-#channel-container {
-	display: flex;
-	justify-content: center;
-	grid-area: channel-container;
+.MMS {
+	background-color: var(--back-color-event);
+	border-radius: 1em;
+	padding: 1em;
+	width: max-content;
 }
 
-#channel-container button {
+.MMS img {
+	max-height: 10em;
+}
+
+.self {
+	display: flex;
+	justify-content: right;
+	margin: 0.5em 1em;
+}
+
+.external {
+	display: flex;
+	justify-content: left;
+	margin: 0.5em 1em;
+}
+
+.timestamp {
+	font-size: small;
+}
+
+#chat-container {
+	display: flex;
+	grid-area: chat-container;
+}
+
+#chat-container button {
 	height: 2em;
 	margin: 1em;
 }
 
-#channel {
+#chat {
 	display: flex;
 	flex-direction: column;
 	width: 100%;

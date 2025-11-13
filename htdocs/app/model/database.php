@@ -1,6 +1,7 @@
 <?php require_once $_SERVER['DOCUMENT_ROOT'] . "/app/util/helper.php" ?>
 
 <?php
+try {
 $ini = parse_ini_file(rpath("/config.ini"));
 $con = new mysqli($ini["servername"], $ini["username"], $ini["password"]);
 if ($con->connect_error) {
@@ -16,7 +17,7 @@ console_log("[INFO] database created successfully");
 $con = new mysqli($ini["servername"], $ini["username"], $ini["password"], $ini["dbname"]);
 
 $con->query("CREATE TABLE IF NOT EXISTS User (
-	email VARCHAR(256) PRIMARY KEY,
+	email VARCHAR(512) PRIMARY KEY,
 	username VARCHAR(64) NOT NULL,
 	pwd VARCHAR(256) NOT NULL,
 	pp_path VARCHAR(256) DEFAULT '/asset/image/default_pp.jpg',
@@ -24,10 +25,12 @@ $con->query("CREATE TABLE IF NOT EXISTS User (
 	is_company BOOLEAN
 )");
 
-$con->query("CREATE TABLE IF NOT EXISTS Car (
+$con->query("CREATE TABLE IF NOT EXISTS Ad (
 	id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+	seller_email VARCHAR(512) NOT NULL,
+	content TEXT,
 	is_used BOOLEAN NOT NULL,
-	mileage INT UNSINGED,
+	mileage INT UNSIGNED,
 	make VARCHAR(32),
 	model VARCHAR(64),
 	color VARCHAR(32),
@@ -45,39 +48,47 @@ $con->query("CREATE TABLE IF NOT EXISTS Car (
 	battery_type VARCHAR(64),
 	battery_capacity DECIMAL, # en kWh
 	electric_range SMALLINT UNSIGNED, # en km
-	ac_chargin_time SMALLINT UNSIGNED # en min
+	ac_chargin_time SMALLINT UNSIGNED, # en min
+	FOREIGN KEY (seller_email) REFERENCES User(email) ON DELETE CASCADE
 )");
 
-$con->query("CREATE TABLE IF NOT EXISTS Picture(
+$con->query("CREATE TABLE IF NOT EXISTS Picture (
+	ad_id INT UNSIGNED AUTO_INCREMENT,
 	picutre_path VARCHAR(256),
 	FOREIGN KEY (ad_id) REFERENCES Ad(id) ON DELETE CASCADE
-)")
+)");
 
 $con->query("CREATE TABLE IF NOT EXISTS Chat (
 	id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-	car_id INT UNSIGNED,
-	seller_email VARCHAR(256),
-	buyer_email VARCHAR(256),
+	ad_id INT UNSIGNED NOT NULL,
+	seller_email VARCHAR(512),
+	buyer_email VARCHAR(512),
 	is_active BOOLEAN DEFAULT TRUE,
-	FOREIGN KEY (car_id) REFERENCES Car(id),
+	FOREIGN KEY (ad_id) REFERENCES Ad(id),
 	FOREIGN KEY (seller_email) REFERENCES User(email),
 	FOREIGN KEY (buyer_email) REFERENCES User(email)
 )");
 
 $con->query("CREATE TABLE IF NOT EXISTS MMS (
-	sender_email VARCHAR(256),
-	channel_id INT UNSIGNED,
+	sender_email VARCHAR(512),
+	chat_id INT UNSIGNED,
 	msg_text TEXT,
 	img_path TEXT,
 	vid_path TEXT,
 	send_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 	is_read BOOLEAN DEFAULT FALSE,
 	FOREIGN KEY (sender_email) REFERENCES User(email) ON DELETE CASCADE,
-	FOREIGN KEY (channel_id) REFERENCES Channel(id) ON DELETE CASCADE
-)")
+	FOREIGN KEY (chat_id) REFERENCES Chat(id) ON DELETE CASCADE
+)");
 
 $con->query("CREATE TABLE IF NOT EXISTS FAQ (
-	question TEXT PRIMARY KEY,
+	question VARCHAR(512) PRIMARY KEY,
 	answer TEXT
-)")
+)");
+
+echo "Database has been successfully created, check it on <a href='http://localhost/phpmyadmin/'>phpMyAdmin</a>";
+
+} catch (Exception $error) {
+	echo $error;
+}
 ?>
