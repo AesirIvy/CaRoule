@@ -46,7 +46,7 @@ class MessagingService
 
 	public function get_chat_info($UID, $from_seller)
 	{
-		$res = ($from_seller)
+		$res = $from_seller
 		? $this->con->query("SELECT c.id, c.is_active, u.username FROM Chat c INNER JOIN User u ON c.buyer_email = u.email WHERE c.seller_email = '{$UID}'")
 		: $this->con->query("SELECT c.id, c.is_active, u.username FROM Chat c INNER JOIN User u ON c.seller_email = u.email WHERE c.buyer_email = '{$UID}'");
 		return $res->fetch_all(MYSQLI_ASSOC);
@@ -58,10 +58,16 @@ class MessagingService
 		return $res->fetch_all(MYSQLI_ASSOC);
 	}
 
+	public function get_attachment($mms_id, $attachment_type)
+	{
+		$res = $this->con->query("SELECT attachment_path FROM Attachment WHERE mms_id = {$mms_id} AND attachment_type = '{$attachment_type}'");
+		return $res->fetch_all(MYSQLI_ASSOC);
+	}
+
 	public function populate($chat_id, $chat_username)
 	{
 		session_start();
-		$_SESSION["current-chat"] = array("id" => $chat_id, "username" => $chat_username);
+		$_SESSION["current-chat"] = ["id" => $chat_id, "username" => $chat_username];
 		$res = $this->con->query("SELECT * FROM Chat WHERE chat_id = {$chat_id}");
 		return $res->fetch_all(MYSQLI_ASSOC);
 	}

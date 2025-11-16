@@ -1,0 +1,101 @@
+' source code for rendering with plant UML
+
+@startuml
+!define comment(x) \\t<color:#skyblue>x</color>
+!define unit(x) \\t<color:#chocolate>x</color>
+!define primary_key(x) <b><color:#gold><&key></color> x</b>
+!define foreign_key(x) <color:#silver><&key></color> x
+!define column(x) <color:#efefef><&media-record></color> x
+!define relation(x) class x << (R, dimgray) >>
+!define table(x) class x << (T, dimgray) >>
+
+title "Database Model"
+
+
+table(Ad) {
+    primary_key(id)
+    foreign_key(seller_email)
+    column(description)
+    column(price)
+    column(is_used)
+    column(mileage) comment(used)
+    column(make)
+    column(model)
+    column(color)
+    column(body_type)
+    column(transmission)
+    column(engine_type)
+    column(engine_power) unit(in kW)
+    column(drive_type)
+    column(door_number)
+    column(seat_number)
+    column(direct_CO2_emission)
+    column(curb_weight)
+    column(fuel_type) comment(thermal)
+    column(fuel_consumption) comment(thermal)
+    column(battery_type) comment(electric)
+    column(battery_capacity) comment(electric)
+    column(electric_range) comment(electric)
+    column(ac_charging_time) comment(electric)
+}
+
+table(User) {
+    primary_key(email)
+    column(pp_path)
+    column(username)
+    column(password) comment(hashed)
+    column(is_admin)
+    column(is_company)
+}
+
+table(Picture) {
+    foreign_key(ad_id)
+    column(picture_path)
+}
+
+table(FAQ) {
+    primary_key(question)
+    column(answer)
+}
+
+table(Attachment) {
+    foreign_key(message_id)
+    column(type)
+    column(path)
+}
+
+
+relation(Favorite) {
+    foreign_key(user_email)
+    foreign_key(ad_id)
+}
+
+relation(Meeting) {
+    primary_key(id)
+    foreign_key(seller_email)
+    foreign_key(buyer_email)
+    column(date)
+    column(location)
+}
+
+relation(Message) {
+    primary_key(id)
+    foreign_key(sender_email)
+    column(msg_text)
+    column(timestamp)
+    column(is_read)
+}
+
+
+Ad " 1 " <-- "3..15" Picture
+Attachment " * " --> " 1 " Message
+User " 1 " <-- " * " Ad : "Post"
+User " * " -- " * " Ad : "Save"
+User " 1 " --> " 1 " User : "Chat"
+User " 1 " <--> " 1 " User : "Book"
+
+(Ad, User) . Favorite
+(User, User) . Meeting
+(User, User) . Message
+
+@enduml

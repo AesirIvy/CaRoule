@@ -1,7 +1,6 @@
 <?php include $_SERVER['DOCUMENT_ROOT'] . "/app/util/global.php" ?>
 
 <meta name="description" content="Site qui met en relation les clients avec les vendeurs d'automobiles.">
-<link rel="stylesheet" href="/asset/style/brand.css">
 <link rel="stylesheet" href="/asset/style/cover.css">
 <title>Ça Roule | Page d'accueil</title>
 

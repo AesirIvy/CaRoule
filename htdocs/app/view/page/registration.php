@@ -62,10 +62,10 @@ main {
 	<input required type="text" name="username">
 	<label class="required" for="login-email">Email</label>
 	<input required type="text" name="email">
-	<label class="required" for="login-pwd">Mot de passe</label>
-	<input required type="password" name="pwd">
-	<label class="required" for="check-pwd">Confirmer votre mot de passe</label>
-	<input required type="password" name="check-pwd">
+	<label class="required" for="login-password">Mot de passe</label>
+	<input required type="password" name="password">
+	<label class="required" for="check-password">Confirmer votre mot de passe</label>
+	<input required type="password" name="check-password">
 	<div class="checkbox">
 		<label>Êtes-vous une entreprise ?</label>
 		<input type="checkbox" name="is_company">

@@ -61,6 +61,7 @@ main {
 
 .timestamp {
 	font-size: small;
+	text-align: right;
 }
 
 #chat-container {
@@ -112,9 +113,51 @@ main {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	border: 1px solid var(--front-color);
+	gap: 1em;
 	font-size: x-large;
 	border-radius: 1em;
-	padding: 0.5em 1em;
+	padding: 0 1em 0;
+	margin-bottom: 0.5em;
+	height: 3em;
 	width: 80%;
+	position: relative;
+
+	background-color: var(--back-color-event);
+}
+
+#input-bar button {
+	border: none;
+	border-radius: 1em;
+	background-color: transparent;
+	padding: 0.5em;
+	height: 3em;
+}
+
+#input-bar button:hover {
+	background-color: var(--back-color-event-highlight);
+	color: var(--front-color-highlight)
+}
+
+#input-option {
+	display: flex;
+	flex-direction: column;
+	position: absolute;
+	top: -5.5em;
+	border-radius: 1em;
+	padding: 0.5em;
+	gap: 0.25em;
+
+	background-color: var(--back-color-event);
+}
+
+#input-option input[type="file"] {
+	display: none;
+}
+
+#input-option label {
+	display: 1.2em;
+}
+
+#input-option label:hover {
+	color: var(--front-color-highlight);
 }

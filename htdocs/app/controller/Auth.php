@@ -14,7 +14,7 @@ class AuthController {
 
 	public function login() {
 		header("Content-Type: application/json");
-		$stmt = $this->con->prepare("SELECT pwd FROM User WHERE email = ?");
+		$stmt = $this->con->prepare("SELECT password FROM User WHERE email = ?");
 		$stmt->bind_param("s", $_POST["email"]);
 		$stmt->execute();
 		$res = $stmt->get_result();
@@ -25,7 +25,7 @@ class AuthController {
 
 		$row = $res->fetch_assoc();
 
-		if (!password_verify($_POST["pwd"], $row["pwd"])) {
+		if (!password_verify($_POST["password"], $row["password"])) {
 			echo json_encode(["status" => "error", "message" => "Mot de passe incorrect"]);
 			exit;
 		}
@@ -52,10 +52,10 @@ class AuthController {
 			exit;
 		}
 		$is_company = isset($_POST["is_company"]) ? TRUE : FALSE;
-		$stmt = $this->con->prepare("INSERT INTO User (email, username, pwd, is_company) VALUES (?, ?, ?, ?)");
-		$hashed_pwd = password_hash($_POST["pwd"], PASSWORD_DEFAULT);
+		$stmt = $this->con->prepare("INSERT INTO User (email, username, password, is_company) VALUES (?, ?, ?, ?)");
+		$hashed_password = password_hash($_POST["password"], PASSWORD_DEFAULT);
 		$username = htmlspecialchars($_POST["username"]);
-		$stmt->bind_param("sssi", $_POST["email"], $username, $hashed_pwd, $is_company);
+		$stmt->bind_param("sssi", $_POST["email"], $username, $hashed_password, $is_company);
 		$stmt->execute();
 		$this->con->commit();
 

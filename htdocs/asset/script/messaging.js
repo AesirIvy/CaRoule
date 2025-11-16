@@ -24,6 +24,12 @@ function toggleChatView(button)
 	}
 }
 
+function unrollSendOption()
+{
+	div = document.getElementById("input-option");
+	div.classList.toggle("hidden");
+}
+
 async function populateInbox(chatID, chatUsername)
 {
 	const response = await fetch("/message/populate", {

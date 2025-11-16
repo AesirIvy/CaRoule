@@ -53,22 +53,21 @@
 			} else {
 				echo "<div class='external'><div class='MMS'>";
 			}
-			if ($msg["img_path"])
+			foreach ($MessagingService->get_attachment($msg["id"], "img") as $attachment)
 			{
-				echo "<img src='{$msg["img_path"]}'>";
+				echo "<img src='/user/{$msg["sender_email"]}/image/{$attachment["attachment_path"]}' alt='{$attachment["attachment_path"]}'>";
 			}
-			else if ($msg["vid_path"])
+			foreach ($MessagingService->get_attachment($msg["id"], "vid") as $attachment)
 			{
 				echo "<video controls>";
-				echo "<source src={$msg["vid_path"]}>";
+				echo "<source src='/user/{$msg["sender_email"]}/video/{$attachment["attachment_path"]}'>";
 				echo "</video>";
 			}
 			if ($msg["msg_text"]) {
-				echo "<p>{$msg["msg_text"]}</p>";
+				echo nl2br("<p>{$msg["msg_text"]}</p>");
 			}
 			echo "<p class='timestamp'>{$msg["send_at"]}</p>";
 			echo "</div></div>";
-			console_log($msg);
 		}
 		echo "</div>";
 	}
@@ -79,9 +78,24 @@
 	}
 ?>
 <div id="cmd">
-	<div id="input-bar">
-		<input id="input-message" class="included" type="text" placeholder="Entrez un message"></input>
-		<button onclick="sendMessage()"><img class="icon" src="/asset/image/icon/send.svg" alt=""></button>
-	</div>
+	<form id="input-bar">
+		<button type="button" onclick="unrollSendOption()"><img class="icon" src="/asset/image/icon/plus.svg" alt=""></button>
+		<div id="input-option" class="hidden">
+			<label>
+				<input id="input-document" class="included" type="file" accept=".doc, .docx, .htm, .html, .odt, .pdf, .ppt, .pptx, .txt" name="document">
+				Documents
+			</label>
+			<label>
+				<input id="input-image" class="included" type="file" accept="image/*" name="image" multiple>
+				Photos
+			</label>
+			<label>
+				<input id="input-video" class="included" type="file" accept="video/*" name="video" multiple>
+				Vidéos
+			</label>
+		</div>
+		<input id="input-message" class="included" type="text" name="text" placeholder="Entrez un message"></input>
+		<button onclick="sendMessage()"><img class="icon" style="transform: rotateY(0.5turn)" src="/asset/image/icon/send.svg" alt=""></button>
+	</form>
 </div>
 </main>

@@ -14,6 +14,7 @@
 		--red-highlight: lab(0 125 125);
 		--red-x-highlight: lab(15 125 125);
 		--back-color-event: lab(5 0 0);
+		--back-color-event-highlight: lab(15 0 0);
 		--front-color-highlight: white;
 	}
 
@@ -99,7 +100,7 @@ input {
 	outline: none;
 }
 
-input:focus {
+input[type="number"]:focus {
 	border: 1px solid gold;
 }
 

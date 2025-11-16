@@ -22,8 +22,8 @@ function login() {
 	<p id="status"></p>
 	<label for="login-email">Email</label>
 	<input required type="text" name="email">\
-	<label for="login-pwd">Mot de passe</label>
-	<input required type="password" name="pwd">
+	<label for="login-password">Mot de passe</label>
+	<input required type="password" name="password">
 	<p>Vous n'avez pas de compte ?<br><a href="/app/view/page/registration.php">Créez-en un maintenant.</a></p>
 	<input type="submit" name="login" value="Confirmer">
 	`
