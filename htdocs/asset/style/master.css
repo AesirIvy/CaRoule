@@ -15,6 +15,7 @@
 		--red-x-highlight: lab(15 125 125);
 		--back-color-event: lab(5 0 0);
 		--back-color-event-highlight: lab(15 0 0);
+		--front-color-dim: lab(50 0 0);
 		--front-color-highlight: white;
 	}
 
@@ -114,6 +115,7 @@ input[type="number"]:focus {
 
 .icon {
 	height: 2em;
+	width: 2em;
 }
 
 .main-footer {

@@ -63,4 +63,3 @@ class AuthController {
 		echo json_encode(["status" => "success", "redirect" => "/app/view/page/account.php"]);
 	}
 }
-?>

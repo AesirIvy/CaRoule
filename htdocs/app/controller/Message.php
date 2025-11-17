@@ -14,6 +14,7 @@ class MessagingService
 	public function add($msg_text)
 	{
 		session_start();
+		// $upload_dir = "/user/{$_SESSION["UID"]}";
 		$stmt = $this->con->prepare("INSERT INTO MMS(sender_email, chat_id, msg_text) VALUES (?, ?, ?)");
 		$stmt->bind_param("sis", $_SESSION["UID"], $_SESSION["current-chat"]["id"], $msg_text);
 		$stmt->execute();
@@ -72,4 +73,3 @@ class MessagingService
 		return $res->fetch_all(MYSQLI_ASSOC);
 	}
 }
-?>
