@@ -1,0 +1,104 @@
+main {
+	align-items: center;
+	justify-content: center;
+	flex: 1;
+}
+
+.checkbox {
+	display: flex;
+	gap: 1em;
+}
+
+.logo {
+	width: 5em;
+	height: 5em;
+
+	position: absolute;
+	margin: 2em;
+}
+
+.input {
+	background-color: var(--red);
+	color: var(--front-color);
+	border-radius: 1em;
+	padding: 0.5em 0;
+	width: 100%;
+	text-align: center;
+}
+
+.input:hover {
+	background-color: var(--red-highlight);
+	color: var(--front-color-highlight);
+}
+
+.required::after {
+	content: " *";
+	color: var(--red-x-highlight);
+}
+
+.term {
+	font-size: 0.6em;
+}
+
+#connect-form {
+	display: flex;
+	flex-direction: column;
+	position: relative;
+	gap: 1em;
+	z-index: 2;
+
+	border-radius: 1em;
+	margin: 1em;
+	padding: 1em;
+
+	background-color: var(--back-color-event);
+	font-size: 1.5em;
+}
+
+#connect-form input[type="text"], #connect-form input[type="password"] {
+	border: none;
+	border-radius: 0.5em;
+	background-color: var(--back-color-event-highlight);
+	margin: 0.5em 0;
+	width: 100%;
+	font-size: 1em;
+}
+
+#connect-form input[type="submit"] {
+	background-color: var(--red);
+	border: none;
+	border-radius: 1em;
+	padding: 0.5em;
+	font-size: inherit;
+	width: 100%;
+}
+
+#connect-form input[type="submit"]:hover {
+	background-color: var(--red-highlight);
+	color: var(--front-color-highlight);
+}
+
+#connect-form button {
+	background-color: transparent;
+	padding: 0.5em;
+	width: 100%;
+}
+
+#connect-form button:hover {
+	background-color: rgba(255, 255, 0, 0.05);
+	color: var(--front-color-highlight);
+}
+
+#connect-form p {
+	margin: 0;
+}
+
+#status {
+	display: none;
+}
+
+@media (max-width: 640px) {
+	#connect-form {
+		width: fit-content;
+	}
+}

@@ -59,3 +59,7 @@
 	font-size: small;
 	text-align: center;
 }
+
+#status {
+	display: none;
+}

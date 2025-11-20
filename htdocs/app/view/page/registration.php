@@ -1,56 +1,6 @@
 <?php include $_SERVER['DOCUMENT_ROOT'] . "/app/util/global.php" ?>
 
-<link rel="stylesheet" href="/asset/style/connect.css">
-<style>
-body::before {
-	content: "";
-	position: absolute;
-	display: block;
-	z-index: -1;
-	width: 100%;
-	height: 100%;
-
-	background-image: url("/asset/image/picture/highway-night.avif");
-	background-position: center;
-	background-size: cover;
-	filter: brightness(50%)
-}
-
-main {
-	align-items: center;
-	justify-content: center;
-	flex: 1;
-}
-
-.checkbox {
-	display: flex;
-	gap: 1em;
-}
-
-.logo {
-	width: 5em;
-	height: 5em;
-
-	position: absolute;
-	margin: 2em;
-}
-
-.required::after {
-	content: " *";
-	color: var(--red-x-highlight);
-}
-
-#connect-form {
-	position: relative;
-	width: 25%;
-}
-
-@media (max-width: 640px) {
-	#connect-form {
-		width: fit-content;
-	}
-}
-</style>
+<link rel="stylesheet" href="/asset/style/registration.css">
 <title>Ça Roule | Inscription</title>
 
 <a href="/index.php"><img class="logo" src="/asset/image/logo.avif"></a>
@@ -58,22 +8,32 @@ main {
 <main>
 <form id="connect-form" method="POST">
 	<p id="status"></p>
-	<label class="required" for="login-name">Nom d'utilisateur</label>
-	<input required type="text" name="username">
-	<label class="required" for="login-email">Email</label>
-	<input required type="text" name="email">
-	<label class="required" for="login-password">Mot de passe</label>
-	<input required type="password" name="password">
-	<label class="required" for="check-password">Confirmer votre mot de passe</label>
-	<input required type="password" name="check-password">
+	<label for="login-name">
+		<p class="required">Nom d'utilisateur</p>
+		<input required type="text" name="username">
+	</label>
+	<label for="login-email">
+		<p class="required">Email</p>
+		<input required type="text" name="email">
+	</label>
+	<label for="login-password">
+		<p class="required">Mot de passe</p>
+		<input required type="password" name="password">
+	</label>
+	<label for="check-password">
+		<p class="required">Confirmer votre mot de passe</p>
+		<input required type="password" name="check-password">
+	</label>
 	<div class="checkbox">
-		<label>Êtes-vous une entreprise ?</label>
-		<input type="checkbox" name="is_company">
+		<label>Êtes-vous une entreprise ?
+		<input type="checkbox" name="is_company"></label>
 	</div>
 	<div class="checkbox">
 		<input required type="checkbox" name="ToS">
-		<label for="ToS">J'ai lu et j'accepte les <a href="/page/cgu.php" target="_blank">conditions d'utilisation</a> et les
-		<a href="/page/tos.php" taraget="_blank">mentions légales</a> de CaRoule.</label>
+		<label class="term" for="ToS">
+			J'ai lu et j'accepte les <a href="/page/cgu.php" target="_blank">conditions d'utilisation</a><br>
+			et les <a href="/page/tos.php" taraget="_blank">mentions légales</a> de CaRoule.
+		</label>
 	</div>
 	<input type="submit" name="register" value="Confirmer">
 </form>
@@ -98,6 +58,7 @@ form.addEventListener("submit", async (event) => {
 	} else if (data.status === "error") {
 		status.innerHTML = data.message;
 		status.style.color = "var(--red-highlight)";
+		stutus.style.display = "block";
 	}
 });
 </script>
