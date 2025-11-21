@@ -58,8 +58,15 @@ try {
 
 	$con->query("CREATE TABLE IF NOT EXISTS Picture (
 		ad_id INT UNSIGNED AUTO_INCREMENT,
-		picutre_path VARCHAR(256),
+		picture_path VARCHAR(256),
 		FOREIGN KEY (ad_id) REFERENCES Ad(id) ON DELETE CASCADE
+	)");
+
+	$con->query("CREATE TABLE IF NOT EXISTS Favorite (
+		seller_id VARCHAR(256),
+		ad_id INT UNSIGNED,
+		FOREIGN KEY(seller_id) REFERENCES User(id) ON DELETE CASCADE,
+		FOREIGN KEY(ad_id) REFERENCES Ad(id) ON DELETE CASCADE
 	)");
 
 	$con->query("CREATE TABLE IF NOT EXISTS Chat (

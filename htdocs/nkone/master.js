@@ -7,6 +7,7 @@ class Game {
 	constructor() {
 		this.container = document.getElementById("gameContainer");
 		this.speedDisplay = document.getElementById("speedDisplay");
+		this.gearDisplay = document.getElementById("gearDisplay");
 		this.scene = new THREE.Scene();
 		this.camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
 		this.renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -28,6 +29,11 @@ class Game {
 		this.maxSteeringAngle = 0.05;
 		this.steeringSpeed = 0.02;
 		this.steeringFriction = 0.9;
+
+		this.currentGear = 1;
+		this.maxGear = 7;
+		this.gearRatios = [0, 0.3, 0.5, 0.7, 0.9, 1.1, 1.3, 1.5]; // gear 0 is reverse, 1-7 are forward gears
+		this.isReverse = false;
 
 		// Input states
 		this.keys = {
@@ -215,6 +221,12 @@ class Game {
 			if (event.code === 'KeyD') {
 				this.keys.d = true;
 			}
+			if (event.code === 'KeyW') {
+				this.shiftUp();
+			}
+			if (event.code === 'KeyS') {
+				this.shiftDown();
+			}
 		});
 
 		window.addEventListener('keyup', (event) => {
@@ -233,17 +245,56 @@ class Game {
 		});
 	}
 
+	shiftUp() {
+		if (this.currentGear < this.maxGear) {
+			this.currentGear++;
+			this.updateGearProperties();
+		}
+	}
+
+	shiftDown() {
+		if (this.currentGear > -1) {
+			this.currentGear--;
+			this.updateGearProperties();
+		}
+	}
+
+	updateGearProperties() {
+		if (this.currentGear === -1) {
+			// Reverse gear
+			this.isReverse = true;
+			this.maxSpeed = 0.5; // Lower max speed for reverse
+			this.acceleration = 0.005; // Slower acceleration in reverse
+		} else {
+			// Forward gears
+			this.isReverse = false;
+			this.maxSpeed = this.gearRatios[this.currentGear];
+			this.acceleration = 0.01 + (this.currentGear * 0.002); // Slightly better acceleration in higher gears
+		}
+	}
+
 	updateCarPhysics() {
 		if (!this.car) return;
 
 		// Acceleration
 		if (this.keys.shift) {
-			this.carSpeed += this.acceleration;
+			if (this.isReverse) {
+				// In reverse, accelerate backwards
+				this.carSpeed -= this.acceleration;
+			} else {
+				// Normal forward acceleration
+				this.carSpeed += this.acceleration;
+			}
 		}
 
 		// Braking
 		if (this.keys.space) {
-			this.carSpeed -= this.brakePower;
+			// Apply stronger braking when moving in opposite direction to gear
+			if ((this.isReverse && this.carSpeed > 0) || (!this.isReverse && this.carSpeed < 0)) {
+				this.carSpeed *= 0.8; // Strong braking when going opposite to gear direction
+			} else {
+				this.carSpeed -= Math.sign(this.carSpeed) * this.brakePower;
+			}
 		}
 
 		// Steering
@@ -267,8 +318,12 @@ class Game {
 		// Apply friction (gradual slowdown)
 		this.carSpeed *= this.friction;
 
-		// Clamp speed
-		this.carSpeed = THREE.MathUtils.clamp(this.carSpeed, -this.maxSpeed * 0.5, this.maxSpeed);
+		// Clamp speed based on current gear
+		if (this.isReverse) {
+			this.carSpeed = THREE.MathUtils.clamp(this.carSpeed, -this.maxSpeed, 0);
+		} else {
+			this.carSpeed = THREE.MathUtils.clamp(this.carSpeed, 0, this.maxSpeed);
+		}
 
 		// Apply steering to car rotation
 		this.car.rotation.y += this.steeringAngle * this.carSpeed;
@@ -281,7 +336,7 @@ class Game {
 		}
 	}
 
-	updateSpeedDisplay() {
+	updateCarInfo() {
 		// Convert speed to km/h for more meaningful display
 		// Adjust the multiplier to make the speed values look realistic
 		const speedKmh = Math.abs(Math.round(this.carSpeed * 200));
@@ -297,6 +352,17 @@ class Game {
 		} else {
 			this.speedDisplay.style.color = '#ffffff';
 		}
+
+		// Get gear display text
+		let gearText;
+		if (this.currentGear === -1) {
+			gearText = "R";
+		} else if (this.currentGear === 0) {
+			gearText = "N";
+		} else {
+			gearText = this.currentGear.toString();
+		}
+		this.gearDisplay.textContent = gearText;
 	}
 
 	init() {
@@ -366,11 +432,8 @@ class Game {
 			this.carMixer.update(0.016); // ~60fps
 		}
 
-		// Update car physics
 		this.updateCarPhysics();
-
-		// Update speed display
-		this.updateSpeedDisplay();
+		this.updateCarInfo();
 
 		// Make camera follow car
 		if (this.car) {

@@ -3,7 +3,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 	body { margin: 0 }
-	#speedDisplay { position: absolute; top: 2em; left: 2em;}
+	.info { display: flex; justify-content: space-between; gap: 1em;}
+	#CarInfo { position: absolute; top: 2em; left: 2em; }
 	#speedDisplay::after { content: " km/h" }
 </style>
 <script type="importmap">
@@ -11,4 +12,7 @@
 </script>
 <script defer type="module" src="/nkone/master.js"></script>
 <div id="gameContainer" style="width: 100vw; height: 100vh; overflow: hidden;"></div>
-<div id="speedDisplay">0</div>
+<div id="CarInfo">
+	<p class="info"><span>Speed</span><span id="speedDisplay"></span></p>
+	<p class="info"><span>Gear</span><span id="gearDisplay"></span></p>
+</div>
