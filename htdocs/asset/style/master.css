@@ -1,7 +1,7 @@
 @font-face {
 	font-display: swap;
 	font-family: "DejaVu Sans";
-	src: url("/asset/font/DejaVuSansLight.woff2");
+	src: url("/asset/font/DejaVuLGCSans.woff2");
 }
 
 @media (prefers-color-scheme: dark) {
@@ -50,24 +50,11 @@ body {
 	min-height: 100vh;
 }
 
-header {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-}
-
 main {
 	display: flex;
 	flex-direction: column;
 	row-gap: 1em;
 	margin: 1em 10%;
-}
-
-footer {
-	display: flex;
-	flex-direction: column;
-	margin: 1em 0 0;
-	padding: 0 5%;
 }
 
 a {
@@ -118,41 +105,8 @@ input[type="number"]:focus {
 	width: 2em;
 }
 
-.main-footer {
-	display: flex;
-	justify-content: space-between;
-}
-
-.sub-footer-left {
-	display: flex;
-	gap: 1em;
-}
-
-.sub-footer-left img {
-	max-height: 10vh;
-}
-
-.sub-footer-right {
-	display: flex;
-	justify-content: space-around;
-	min-width: 50%;
-}
-
-#company img {
-	height: 8vh;
-	margin: 1vh;
-}
-
 #featured {
 	display: flex;
-	justify-content: center;
-	align-items: center;
-	height: 20vh;
-}
-
-#publish {
-	display: flex;
-	flex-direction: column;
 	justify-content: center;
 	align-items: center;
 	height: 20vh;
@@ -161,13 +115,5 @@ input[type="number"]:focus {
 @media (max-width: 640px) {
 	main {
 		margin: 1em;
-	}
-
-	footer {
-		margin: 1em;
-	}
-
-	.main-footer {
-		flex-direction: column;
 	}
 }

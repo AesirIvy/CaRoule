@@ -1,5 +1,6 @@
 <?php include $_SERVER['DOCUMENT_ROOT'] . "/app/util/global.php" ?>
 
+<link rel="stylesheet" href="/asset/style/footer.css">
 <title>Ça Roule | Mentions légales</title>
 
 <style>

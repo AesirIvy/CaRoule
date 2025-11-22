@@ -63,9 +63,9 @@ try {
 	)");
 
 	$con->query("CREATE TABLE IF NOT EXISTS Favorite (
-		seller_id VARCHAR(256),
+		user_email VARCHAR(256),
 		ad_id INT UNSIGNED,
-		FOREIGN KEY(seller_id) REFERENCES User(id) ON DELETE CASCADE,
+		FOREIGN KEY(user_email) REFERENCES User(email) ON DELETE CASCADE,
 		FOREIGN KEY(ad_id) REFERENCES Ad(id) ON DELETE CASCADE
 	)");
 
@@ -84,7 +84,7 @@ try {
 		id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 		sender_email VARCHAR(256),
 		chat_id INT UNSIGNED,
-		msg_text TEXT,
+		msg_text TEXT DEFAULT '',
 		send_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 		is_read BOOLEAN DEFAULT FALSE,
 		FOREIGN KEY (sender_email) REFERENCES User(email) ON DELETE CASCADE,
@@ -94,7 +94,7 @@ try {
 	$con->query("CREATE TABLE IF NOT EXISTS Attachment (
 		mms_id INT UNSIGNED,
 		attachment_type VARCHAR(32),
-		attachment_path VARCHAR(256),
+		attachment_name VARCHAR(256),
 		FOREIGN KEY (mms_id) REFERENCES MMS(id) ON DELETE CASCADE
 	)");
 
@@ -111,15 +111,8 @@ try {
 		$con->query("{$user_insert} VALUES ('limail', 'Lionel', '{$password}', TRUE, FALSE)");
 		$password = password_hash("11", PASSWORD_DEFAULT);
 		$con->query("{$user_insert} VALUES ('koenimail', 'Koenigsegg Automibive AB', '{$password}', FALSE, TRUE)");
-		$mms_insert = "INSERT INTO MMS (sender_email, chat_id, msg_text)";
-		$con->multi_query(<<<EOD
-INSERT INTO Ad (id, seller_email, is_used, make, model) VALUES (1, 'koenimail', FALSE, 'Koenigsegg', 'Agera RS');
-INSERT INTO Chat (id, ad_id, seller_email, buyer_email) VALUES (1, 1, 'koenimail', 'limail');
-{$mms_insert} VALUES ('limail', 1, 'Oh, hi!');
-{$mms_insert} VALUES ('koenimail', 1, "Bonjour et bienvenue chez Koenigsegg Automotive AB.\nComment puis-je vous assister aujourd'hui ?");
-{$mms_insert} VALUES ('limail', 1, "Je voudrai celui, svp.");
-INSERT INTO Attachment (mms_id, attachment_type, attachment_path) VALUES (3, 'img', "koenigsegg-agera-rs.png")
-EOD);
+		$query = file_get_contents("demo.sql");
+		$con->multi_query($query);
 		echo "<p>Demo value as been inserted into the database.</p>";
 	}
 } catch (Exception $error) {

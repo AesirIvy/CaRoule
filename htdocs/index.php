@@ -10,7 +10,8 @@ switch($segments[0] ?? "") {
 		$controller = new AuthController();
 		$action = $segments[1] ?? "login";
 
-		if ($_SERVER["REQUEST_METHOD"] === "POST") {
+		if ($_SERVER["REQUEST_METHOD"] === "POST")
+		{
 			switch ($action) {
 				case "login":
 					$controller->login();
@@ -27,7 +28,7 @@ switch($segments[0] ?? "") {
 		break;
 
 	case "page":
-		include "app/view/page/" . $segments[1];
+		include "app/view/page/{$segments[1]}";
 		break;
 
 	case "message":
@@ -36,20 +37,40 @@ switch($segments[0] ?? "") {
 		$controller = new MessagingService();
 		$action = $segments[1];
 
-		if ($_SERVER["REQUEST_METHOD"] === "POST") {
+		if ($_SERVER["REQUEST_METHOD"] === "GET")
+		{
+			switch ($action) {
+				case "populate":
+					echo $controller->populate();
+					break;
+			}
+		}
+		else if ($_SERVER["REQUEST_METHOD"] === "POST")
+		{
 			switch ($action) {
 				case "add":
-					$controller->add($_POST["text"]);
-					break;
-				case "populate":
-					$controller->populate($_POST["chat_id"], $_POST["chat_username"]);
+					$controller->add();
 					break;
 			}
 		}
 
 		break;
 
+	case "session":
+		require "app/controller/Session.php";
+
+		$controller = new SessionManager();
+		$action = $segments[1];
+
+		if ($_SERVER["REQUEST_METHOD"] === "POST")
+		{
+			switch ($action) {
+				case "chat":
+					$controller->update_chat($_POST["chat_id"], $_POST["chat_username"]);
+					break;
+			}
+		}
+
 	default:
 		include "app/view/page/home.php";
 }
-?>

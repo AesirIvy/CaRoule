@@ -77,7 +77,7 @@ function logout() {
 		const data = await response.json();
 		if (data.status == "success") {
 			const container = document.getElementById("nav-tool");
-			location.reload();
+			location.href = "/page/home.php";
 			container.classList.toggle("hidden");
 			form.remove()
 		} else if (data.status == "error") {

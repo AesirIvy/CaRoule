@@ -8,7 +8,7 @@ function console_log($data) {
 	if (is_array($output)) {
 		$output = json_encode($output);
 	}
-	echo "<script>console.log('" . $output . "');</script>";
+	echo "<script>console.log('{$output}');</script>";
 }
 
 function fiscal_power($enginePower) {

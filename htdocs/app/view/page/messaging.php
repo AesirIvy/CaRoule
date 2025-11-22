@@ -12,9 +12,9 @@
 		{
 			$username = $chat["username"];
 			if ($chat["is_active"]) {
-				echo "<button class='chat-select' onclick=\"populateInbox('{$chat["id"]}', '{$username}')\">{$username}</button>";
+				echo "<button class='chat-select' onclick=\"syncChatSession('{$chat["id"]}', '{$username}')\">{$username}</button>";
 			} else {
-				echo "<button class='chat-select hidden' onclick=\"populateInbox('{$chat["id"]}', '{$username}')\">{$username}</button>";
+				echo "<button class='chat-select hidden' onclick=\"syncChatSession('{$chat["id"]}', '{$username}')\">{$username}</button>";
 			}
 		}
 	}
@@ -24,6 +24,8 @@
 <script async src="/asset/script/messaging.js"></script>
 
 <?php include rpath("/app/view/partial/header.html") ?>
+
+<title>ÇaRoule | Messagerie</title>
 
 <main>
 <div id="chat-container">
@@ -41,26 +43,32 @@
 		<button onclick="toggleChatView(this)">&lt;</button>
 	</div>
 </div>
+<div id="chatConversation">
 <?php
-	if (isset($_SESSION["current-chat"]["id"]))
+	if (isset($_SESSION["chat"]["id"]))
 	{
-		echo "<div id='inbox-header'>{$_SESSION["current-chat"]["username"]}</div>";
+		echo "<div id='inbox-header'>{$_SESSION["chat"]["username"]}</div>";
 		echo "<div id='inbox'>";
-		foreach ($MessagingService->get_chat_content($_SESSION["current-chat"]["id"]) as $msg)
+		foreach ($MessagingService->get_chat_content($_SESSION["chat"]["id"]) as $msg)
 		{
 			if ($msg["sender_email"] === $_SESSION["UID"]) {
 				echo "<div class='self'><div class='MMS'>";
 			} else {
 				echo "<div class='external'><div class='MMS'>";
 			}
+			foreach ($MessagingService->get_attachment($msg["id"], "doc") as $attachment)
+			{
+				echo "<a download href='/user/{$msg["sender_email"]}/document/{$attachment["attachment_name"]}'>";
+				echo "<img class='icon' src='/asset/image/icon/document.svg' alt='{$attachment["attachment_name"]}'></a>";
+			}
 			foreach ($MessagingService->get_attachment($msg["id"], "img") as $attachment)
 			{
-				echo "<img src='/user/{$msg["sender_email"]}/image/{$attachment["attachment_path"]}' alt='{$attachment["attachment_path"]}'>";
+				echo "<img src='/user/{$msg["sender_email"]}/image/{$attachment["attachment_name"]}' alt='{$attachment["attachment_name"]}'>";
 			}
 			foreach ($MessagingService->get_attachment($msg["id"], "vid") as $attachment)
 			{
 				echo "<video controls>";
-				echo "<source src='/user/{$msg["sender_email"]}/video/{$attachment["attachment_path"]}'>";
+				echo "<source src='/user/{$msg["sender_email"]}/video/{$attachment["attachment_name"]}'>";
 				echo "</video>";
 			}
 			if ($msg["msg_text"]) {
@@ -78,24 +86,25 @@
 	}
 ?>
 <div id="cmd">
-	<form id="input-bar">
+	<form id="input-bar" method="POST" enctype="multipart/form-data">
 		<button type="button" onclick="unrollSendOption()"><img class="icon" src="/asset/image/icon/plus.svg" alt=""></button>
 		<div id="input-option" class="hidden">
 			<label>
-				<input id="input-document" class="included" type="file" accept=".doc, .docx, .htm, .html, .odt, .pdf, .ppt, .pptx, .txt" name="document">
-				Documents
+				<img class="file-upload-icon" src="/asset/image/icon/doc.svg">
+				<input id="input-document" class="included" type="file" accept=".doc, .docx, .htm, .html, .odt, .pdf, .ppt, .pptx, .txt" name="document" multiple>
 			</label>
 			<label>
+				<img class="file-upload-icon" src="/asset/image/icon/img.svg">
 				<input id="input-image" class="included" type="file" accept="image/*" name="image" multiple>
-				Photos
 			</label>
 			<label>
+				<img class="file-upload-icon" src="/asset/image/icon/vid.svg">
 				<input id="input-video" class="included" type="file" accept="video/*" name="video" multiple>
-				Vidéos
 			</label>
 		</div>
-		<input id="input-message" class="included" type="text" name="text" placeholder="Entrez un message"></input>
-		<button onclick="sendMessage()"><img class="icon" style="transform: rotateY(0.5turn)" src="/asset/image/icon/send.svg" alt=""></button>
+		<textarea id="input-message" class="included" rows="1" maxlength="65536" placeholder="Entrez un message"></textarea>
+		<button type="button" onclick="sendMessage()"><img class="icon" style="transform: rotateY(0.5turn)" src="/asset/image/icon/send.svg" alt=""></button>
 	</form>
+</div>
 </div>
 </main>

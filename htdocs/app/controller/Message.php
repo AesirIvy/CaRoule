@@ -11,13 +11,68 @@ class MessagingService
 		$this->con = new mysqli($ini["servername"], $ini["username"], $ini["password"], $ini["dbname"]);
 	}
 
-	public function add($msg_text)
+	public function add()
 	{
-		session_start();
-		// $upload_dir = "/user/{$_SESSION["UID"]}";
+		if (session_status() === PHP_SESSION_NONE) {
+			session_start();
+		}
+		$user_dir = "user/{$_SESSION['UID']}/";
+
+		$dirs = ['image', 'video', 'document'];
+		foreach ($dirs as $dir) {
+			if (!is_dir($user_dir . $dir)) {
+				mkdir($user_dir . $dir, 0775, true);
+			}
+		}
+
+		$uploaded_files = ["doc" => [], "img" => [], "vid" => []];
+
+		if (!empty($_FILES['doc']['name'][0])) {
+			foreach ($_FILES['doc']['tmp_name'] as $key => $tmp_name) {
+				if ($_FILES['doc']['error'][$key] === UPLOAD_ERR_OK) {
+					$file_name = uniqid() . '_' . $_FILES['doc']['name'][$key];
+					if (move_uploaded_file($tmp_name, $user_dir . "document/" . $file_name)) {
+						$uploaded_files["doc"][] = $file_name;
+					}
+				}
+			}
+		}
+
+		if (!empty($_FILES['img']['name'][0])) {
+			foreach ($_FILES['img']['tmp_name'] as $key => $tmp_name) {
+				if ($_FILES['img']['error'][$key] === UPLOAD_ERR_OK) {
+					$file_name = uniqid() . '_' . $_FILES['img']['name'][$key];
+					if (move_uploaded_file($tmp_name, $user_dir . "image/" . $file_name)) {
+						$uploaded_files["img"][] = $file_name;
+					}
+				}
+			}
+		}
+
+		if (!empty($_FILES['vid']['name'][0])) {
+			foreach ($_FILES['vid']['tmp_name'] as $key => $tmp_name) {
+				if ($_FILES['vid']['error'][$key] === UPLOAD_ERR_OK) {
+					$file_name = uniqid() . '_' . $_FILES['vid']['name'][$key];
+					if (move_uploaded_file($tmp_name, $user_dir . "document/" . $file_name)) {
+						$uploaded_files["vid"] = $file_name;
+					}
+				}
+			}
+		}
+
+		$msg_text = $_POST['txt'] ?? '';
+
 		$stmt = $this->con->prepare("INSERT INTO MMS(sender_email, chat_id, msg_text) VALUES (?, ?, ?)");
-		$stmt->bind_param("sis", $_SESSION["UID"], $_SESSION["current-chat"]["id"], $msg_text);
+		$stmt->bind_param("sis", $_SESSION["UID"], $_SESSION["chat"]["id"], $msg_text);
 		$stmt->execute();
+		$mms_id = $this->con->insert_id;
+		foreach ($uploaded_files as $category => $files) {
+			foreach ($files as $file) {
+				$stmt = $this->con->prepare("INSERT INTO Attachment(mms_id, attachment_type, attachment_name) VALUES (?, ?, ?)");
+				$stmt->bind_param("iss", $mms_id, $category, $file);
+				$stmt->execute();
+			}
+		}
 		$this->con->commit();
 	}
 
@@ -61,15 +116,17 @@ class MessagingService
 
 	public function get_attachment($mms_id, $attachment_type)
 	{
-		$res = $this->con->query("SELECT attachment_path FROM Attachment WHERE mms_id = {$mms_id} AND attachment_type = '{$attachment_type}'");
+		$res = $this->con->query("SELECT attachment_name FROM Attachment WHERE mms_id = {$mms_id} AND attachment_type = '{$attachment_type}'");
 		return $res->fetch_all(MYSQLI_ASSOC);
 	}
 
-	public function populate($chat_id, $chat_username)
+	public function populate()
 	{
-		session_start();
-		$_SESSION["current-chat"] = ["id" => $chat_id, "username" => $chat_username];
-		$res = $this->con->query("SELECT * FROM Chat WHERE chat_id = {$chat_id}");
-		return $res->fetch_all(MYSQLI_ASSOC);
+		header("Content-Type: application/json");
+		if (session_status() === PHP_SESSION_NONE) {
+			session_start();
+		}
+		$res = $this->con->query("SELECT send_at FROM MMS WHERE chat_id = {$_SESSION["chat"]["id"]} ORDER BY id DESC");
+		echo json_encode($res->fetch_assoc());
 	}
 }

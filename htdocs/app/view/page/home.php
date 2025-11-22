@@ -2,6 +2,7 @@
 
 <meta name="description" content="Site qui met en relation les clients avec les vendeurs d'automobiles.">
 <link rel="stylesheet" href="/asset/style/cover.css">
+<link rel="stylesheet" href="/asset/style/footer.css">
 <title>Ça Roule | Page d'accueil</title>
 
 <?php include rpath("/app/view/partial/header.html") ?>
