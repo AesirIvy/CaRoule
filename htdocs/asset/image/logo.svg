@@ -1,0 +1,85 @@
+<svg width="128" height="48" xmlns="http://www.w3.org/2000/svg">
+<style>
+	text { fill: #333; font-family: sans-serif; dominant-baseline: ideographic; }
+	.blue { fill: url(#gradientBlue) }
+	.red { fill: url(#gradientRed) }
+	.black { fill: url(#gradientBlack) }
+	.darker { fill: #222 }
+	.giant { font-size: 20px }
+	.big { font-size: 16px }
+	.small { font-size: 11px }
+	.smoll { font-size: 9px }
+	@media (prefers-color-scheme: dark) {
+		text { fill: #AAA }
+		.blue { fill: url(#gradientNavy) }
+		.red {fill: url(#gradientBlood) }
+		.black { fill: url(#gradientSilver) }
+		.darker { fill: #999 }
+	}
+</style>
+
+<path d="M 2,10
+Q 16,10 30,6
+Q 58,-2 80,10
+Q 50,4 25,11
+Q 32,16 65,19
+Q 36,20 22,15
+Q 15,13 7,15
+Q 8,17 6,23
+L 12,23
+Q 19,17 26,22
+Q 12,18 13,32
+Q 4,32 2,29
+L 2,29
+Q 0,26 3,20
+Q 5,17 2,10" class="blue" />
+
+<path d="M 45,15
+Q 60,16 97,15
+Q 114,14 119,25
+Q 114,16 97,17
+Q 60,18 45,15" class="red" />
+
+<path d="M 27,23
+Q 30,24 32,29
+Q 94,29 96,31
+L 96,31
+L 29,31
+Q 30,27 27,23" class="black" />
+
+<linearGradient id="gradientBlue">
+	<stop offset="0%" stop-color="blue" />
+	<stop offset="100%" stop-color="cyan" />
+</linearGradient>
+
+<linearGradient id="gradientRed">
+	<stop offset="0%" stop-color="red" />
+	<stop offset="100%" stop-color="pink" />
+</linearGradient>
+
+<linearGradient id="gradientNavy">
+	<stop offset="0%" stop-color="navy" />
+	<stop offset="100%" stop-color="blue" />
+</linearGradient>
+
+<linearGradient id="gradientBlood">
+	<stop offset="0%" stop-color="blood" />
+	<stop offset="100%" stop-color="red" />
+</linearGradient>
+
+<linearGradient id="gradientBlack">
+	<stop offset="0%" stop-color="#222" />
+	<stop offset="100%" stop-color="#333" />
+</linearGradient>
+
+<linearGradient id="gradientSilver">
+	<stop offset="0%" stop-color="#999" />
+	<stop offset="100%" stop-color="#AAA" />
+</linearGradient>
+
+<text x="15" y="37" class="big darker">Ç</text>
+<text x="19" y="32" class="smoll darker">a</text>
+<text x="95" y="35" class="giant">r</text>
+<text x="100" y="37" class="big">O</text>
+<text x="112" y="36" class="small">ule</text>
+</svg>

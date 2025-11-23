@@ -9,6 +9,7 @@ session_start();
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" as="font" type="font/woff2" href="/asset/font/DejaVuLGCSans.woff2" crossorigin>
 
 <style>
 <?php include rpath("/asset/style/master.css") ?>

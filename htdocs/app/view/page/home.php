@@ -1,8 +1,12 @@
 <?php include $_SERVER['DOCUMENT_ROOT'] . "/app/util/global.php" ?>
 
 <meta name="description" content="Site qui met en relation les clients avec les vendeurs d'automobiles.">
-<link rel="stylesheet" href="/asset/style/cover.css">
-<link rel="stylesheet" href="/asset/style/footer.css">
+<?php
+	echo "<style>";
+	include rpath("/asset/style/cover.css");
+	include rpath("/asset/style/footer.css");
+	echo "</style>";
+?>
 <title>Ça Roule | Page d'accueil</title>
 
 <?php include rpath("/app/view/partial/header.html") ?>

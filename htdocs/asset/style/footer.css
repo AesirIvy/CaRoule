@@ -10,6 +10,10 @@ footer {
 	justify-content: space-between;
 }
 
+.main-footer h1 {
+	margin: 0;
+}
+
 .sub-footer-left {
 	display: flex;
 	gap: 1em;
@@ -22,7 +26,11 @@ footer {
 .sub-footer-right {
 	display: flex;
 	justify-content: space-around;
-	min-width: 50%;
+	gap: 4em;
+}
+
+.margin-bottom {
+	margin-bottom: 1em !important;
 }
 
 @media (max-width: 640px) {
