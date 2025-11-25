@@ -58,6 +58,18 @@ table(FAQ) {
     column(answer)
 }
 
+table(ToS) {
+    primary_key(article)
+    column(content)
+    column(pub_at)
+}
+
+table(LegalNotice) {
+    primary_key(article)
+    column(content)
+    column(pub_at)
+}
+
 table(Attachment) {
     foreign_key(message_id)
     column(type)

@@ -30,7 +30,7 @@ class MessagingService
 		if (!empty($_FILES['doc']['name'][0])) {
 			foreach ($_FILES['doc']['tmp_name'] as $key => $tmp_name) {
 				if ($_FILES['doc']['error'][$key] === UPLOAD_ERR_OK) {
-					$file_name = uniqid() . '_' . $_FILES['doc']['name'][$key];
+					$file_name = uniqid(more_entropy: true) . '_' . $_FILES['doc']['name'][$key];
 					if (move_uploaded_file($tmp_name, $user_dir . "document/" . $file_name)) {
 						$uploaded_files["doc"][] = $file_name;
 					}
@@ -41,7 +41,7 @@ class MessagingService
 		if (!empty($_FILES['img']['name'][0])) {
 			foreach ($_FILES['img']['tmp_name'] as $key => $tmp_name) {
 				if ($_FILES['img']['error'][$key] === UPLOAD_ERR_OK) {
-					$file_name = uniqid() . '_' . $_FILES['img']['name'][$key];
+					$file_name = uniqid(more_entropy: true) . '_' . $_FILES['img']['name'][$key];
 					if (move_uploaded_file($tmp_name, $user_dir . "image/" . $file_name)) {
 						$uploaded_files["img"][] = $file_name;
 					}
@@ -52,7 +52,7 @@ class MessagingService
 		if (!empty($_FILES['vid']['name'][0])) {
 			foreach ($_FILES['vid']['tmp_name'] as $key => $tmp_name) {
 				if ($_FILES['vid']['error'][$key] === UPLOAD_ERR_OK) {
-					$file_name = uniqid() . '_' . $_FILES['vid']['name'][$key];
+					$file_name = uniqid(more_entropy: true) . '_' . $_FILES['vid']['name'][$key];
 					if (move_uploaded_file($tmp_name, $user_dir . "document/" . $file_name)) {
 						$uploaded_files["vid"] = $file_name;
 					}
@@ -98,6 +98,19 @@ class MessagingService
 		$res_seller = $this->con->query("SELECT id, is_active FROM Chat WHERE seller_email = '{$UID}'");
 		$res_buyer = $this->con->query("SELECT id, is_active FROM Chat WHERE buyer_email = '{$UID}'");
 		return ["seller" => $res_seller->fetch_assoc(), "buyer" => $res_buyer->fetch_assoc()];
+	}
+
+	public function get_interlocutor_profile($UID, $chat_id)
+	{
+		$res = $this->con->query("SELECT seller_email, buyer_email FROM Chat WHERE id = {$chat_id}");
+		$res = $res->fetch_assoc();
+		if ($res["seller_email"] === $UID) {
+			$interlocutor_ID = $res["buyer_email"];
+		} else {
+			$interlocutor_ID = $res["seller_email"];
+		}
+		$res = $this->con->query("SELECT email, pp_path FROM user where email = '{$interlocutor_ID}'");
+		return $res->fetch_assoc();
 	}
 
 	public function get_chat_info($UID, $from_seller)

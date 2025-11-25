@@ -1,3 +1,6 @@
+UPDATE User
+	SET pp_path = 'koenigsegg-logo.png'
+	WHERE email = 'koenimail';
 INSERT INTO Ad (id, seller_email, is_used, make, model)
 	VALUES (1, 'koenimail', FALSE, 'Koenigsegg', 'Agera RS');
 INSERT INTO Chat (id, ad_id, seller_email, buyer_email)

@@ -47,7 +47,15 @@
 <?php
 	if (isset($_SESSION["chat"]["id"]))
 	{
-		echo "<div id='inbox-header'>{$_SESSION["chat"]["username"]}</div>";
+		echo "<div id='inbox-header'>";
+		$interlocutor = $MessagingService->get_interlocutor_profile($_SESSION["UID"], $_SESSION["chat"]["id"]);
+		if ($interlocutor["pp_path"] === "/asset/image/default.jpg") {
+			echo "<img class='pp' alt='interlocutor profile picture' src='{$interlocutor["pp_path"]}'>";
+		} else {
+			echo "<img class='pp' alt='interlocutor profile picture' src='/user/{$interlocutor["email"]}/image/{$interlocutor["pp_path"]}'>";
+		}
+		echo $_SESSION["chat"]["username"];
+		echo "</div>";
 		echo "<div id='inbox'>";
 		foreach ($MessagingService->get_chat_content($_SESSION["chat"]["id"]) as $msg)
 		{

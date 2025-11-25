@@ -10,7 +10,7 @@ try {
 	console_log("[INFO] MySQL connected successfully");
 
 	if ($ini["demo"]) {
-		$con->query("DROP DATABASE {$ini["dbname"]}");
+		$con->query("DROP DATABASE IF EXISTS {$ini["dbname"]}");
 	}
 
 	if ($con->query("CREATE DATABASE IF NOT EXISTS {$ini["dbname"]}") === false) {

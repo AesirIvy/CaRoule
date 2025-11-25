@@ -17,6 +17,11 @@ main {
 	margin: 0;
 }
 
+.pp {
+	height: 2em;
+	width: 2em;
+}
+
 .chat-select {
 	cursor: pointer;
 	user-select: none;
