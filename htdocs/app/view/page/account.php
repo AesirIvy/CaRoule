@@ -4,6 +4,7 @@ require_once rpath("/app/controller/Account.php");
 ?>
 
 <link rel="stylesheet" href="/asset/style/account.css">
+<script async src="/asset/script/account.js"></script>
 <title>Ça Roule | Compte</title>
 
 <?php include rpath("/app/view/partial/header.html") ?>
@@ -18,16 +19,24 @@ $account = $AccountManager->get_account_info();
 	<?php echo "<img class='profile-picture' src={$account["pp_path"]}>" ?>
 	<div>
 		<p class="label">Nom</p>
-		<div class="value">
+		<div id="username" class="value">
 			<?php echo "<p>{$account["username"]}</p>" ?>
 			<button onclick="editProfile('username')"><img class="icon" src="/asset/image/icon/edit.svg" alt=""></button>
+			<div class="edit hidden" method="POST">
+				<input id="username-input" class="line-edit" type="text">
+				<button onclick="sendModification('username')"><img class="icon" src="/asset/image/icon/check.svg" alt=""></button>
+			</div>
 		</div>
 	</div>
 	<div>
 		<p class="label">Email</p>
-		<div class="value">
+		<div id="email" class="value">
 			<?php echo "<p>{$account["email"]}</p>" ?>
 			<button onclick="editProfile('email')"><img class="icon" src="/asset/image/icon/edit.svg" alt=""></button>
+			<form class="edit hidden" method="POST">
+				<input id="email-input" class="line-edit" type="text">
+				<button onclick="sendModification('email')"><img class="icon" src="/asset/image/icon/check.svg" alt=""></button>
+			</form>
 		</div>
 	<div>
 </div>

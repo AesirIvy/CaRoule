@@ -4,6 +4,23 @@ $path = parse_url($request, PHP_URL_PATH);
 $segments = explode("/", trim($path, "/"));
 
 switch($segments[0] ?? "") {
+	case "account":
+		require "app/controller/Account.php";
+
+		$controller = new AccountManager();
+		$action = $segments[1];
+
+		if ($_SERVER['REQUEST_METHOD'] === "POST")
+		{
+			switch ($action) {
+				case "modify":
+					$controller->modify_account_info($_POST["field"], $_POST["datum"]);
+					break;
+			}
+		}
+
+		break;
+
 	case "auth":
 		require "app/controller/Auth.php";
 

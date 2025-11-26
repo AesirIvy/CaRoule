@@ -9,9 +9,24 @@ main {
 	flex-direction: column;
 	align-items: center;
 	padding: 1em;
-	gap: 1em;
+	gap: 1.2em;
 
 	min-width: 16em;
+}
+
+#accountModView div {
+	width: 100%;
+}
+
+#accountModView button {
+	border: none;
+	padding: 0;
+}
+
+#accountModView input[type="text"] {
+	border: none;
+	margin: 1em 0;
+	width: 100%;
 }
 
 #accountModView .profile-picture {
@@ -30,11 +45,13 @@ main {
 	justify-content: space-between;
 }
 
-#accountModView button {
-	border: none;
-	padding: 0;
+#accountModView .edit {
+	display: flex;
+	justify-content: space-between;
+	gap: 0.5em;
+	border-bottom: 1px solid var(--front-color-dim);
 }
 
-#accountModView div {
-	width: 100%;
+#accountModView .edit:focus {
+	border-bottom: 1px solid var(--red);
 }
