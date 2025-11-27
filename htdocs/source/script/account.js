@@ -7,6 +7,10 @@ function editProfile(field) {
 
 async function sendModification(field) {
 	const datum = document.getElementById(`${field}-input`).value.trim();
+	if (!datum || datum == document.getElementById(`current-${field}`).innerText) {
+		editProfile(field);
+		return;
+	}
 	await fetch("/account/modify", {
 		method: "POST",
 		headers: {"Content-Type": "application/x-www-form-urlencoded"},

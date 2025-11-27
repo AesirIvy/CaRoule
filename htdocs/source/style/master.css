@@ -86,6 +86,8 @@ input {
 	color: var(--front-color);
 	border: 1px solid var(--front-color);
 	outline: none;
+
+	font-family: "DejaVu Sans";
 }
 
 input[type="number"]:focus {
