@@ -3,13 +3,13 @@
 <meta name="description" content="Site qui met en relation les clients avec les vendeurs d'automobiles.">
 <?php
 	echo "<style>";
-	include rpath("/asset/style/cover.css");
-	include rpath("/asset/style/footer.css");
+	include rpath("/source/style/cover.css");
+	include rpath("/source/style/footer.css");
 	echo "</style>";
 ?>
 <title>Ça Roule | Page d'accueil</title>
 
-<?php include rpath("/app/view/partial/header.html") ?>
+<?php include rpath("/source/hypertext/header.html") ?>
 
 <div class="cover">
 	<div class="main-utility">
@@ -36,4 +36,4 @@
 	<div id="featured">
 		<p class="center-text">Slide promotionnelle pour les ventes promues.</p>
 </main>
-<?php include rpath("/app/view/partial/footer.html") ?>
+<?php include rpath("/source/hypertext/footer.html") ?>

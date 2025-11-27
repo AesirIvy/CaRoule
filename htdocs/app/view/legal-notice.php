@@ -1,6 +1,6 @@
 <?php include $_SERVER['DOCUMENT_ROOT'] . "/app/util/global.php" ?>
 
-<link rel="stylesheet" href="/asset/style/footer.css">
+<link rel="stylesheet" href="/source/style/footer.css">
 <title>Ça Roule | Mentions légales</title>
 
 <style>
@@ -12,7 +12,7 @@ li {
 }
 </style>
 
-<?php include rpath("/app/view/partial/header.html") ?>
+<?php include rpath("/source/hypertext/header.html") ?>
 
 <main>
 <h1>Mentions Légales du site Ça Roule</h1>
@@ -50,7 +50,7 @@ Le site Ça Roule n'intervient pas dans les transactions entre utilisateurs et n
 	Toute reproduction sans autorisation est interdite.</p>
 
 <h2>Conditions générales</h2>
-<p>L'utilisation du site implique l'acceptation pleine et entière des <a href="/app/view/page/tos.php">Conditions Générales d'Utilisation</a>.</p>
+<p>L'utilisation du site implique l'acceptation pleine et entière des <a href="/app/view/tos.php">Conditions Générales d'Utilisation</a>.</p>
 </main>
 
-<?php include rpath("/app/view/partial/footer.html") ?>
+<?php include rpath("/source/hypertext/footer.html") ?>

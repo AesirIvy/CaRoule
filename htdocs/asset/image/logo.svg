@@ -5,10 +5,8 @@
 	.red { fill: url(#gradientRed) }
 	.black { fill: url(#gradientBlack) }
 	.darker { fill: #222 }
-	.giant { font-size: 20px }
 	.big { font-size: 16px }
 	.small { font-size: 11px }
-	.smoll { font-size: 9px }
 	@media (prefers-color-scheme: dark) {
 		text { fill: #AAA }
 		.blue { fill: url(#gradientNavy) }
@@ -26,9 +24,8 @@ Q 32,16 65,19
 Q 36,20 22,15
 Q 15,13 7,15
 Q 8,17 6,23
-L 12,23
-Q 19,17 26,22
-Q 12,18 13,32
+Q 12,23 15,22
+Q 13,26 16,32
 Q 4,32 2,29
 L 2,29
 Q 0,26 3,20
@@ -40,12 +37,12 @@ Q 114,14 119,25
 Q 114,16 97,17
 Q 60,18 45,15" class="red" />
 
-<path d="M 27,23
-Q 30,24 32,29
+<path d="M 28,22
+Q 31,24 31,29
 Q 94,29 96,31
 L 96,31
-L 29,31
-Q 30,27 27,23" class="black" />
+L 28,31
+Q 30,27 28,22" class="black" />
 
 <linearGradient id="gradientBlue">
 	<stop offset="0%" stop-color="blue" />
@@ -77,9 +74,9 @@ Q 30,27 27,23" class="black" />
 	<stop offset="100%" stop-color="#AAA" />
 </linearGradient>
 
-<text x="15" y="37" class="big darker">Ç</text>
-<text x="19" y="32" class="smoll darker">a</text>
-<text x="95" y="35" class="giant">r</text>
+<text x="15" y="36" class="darker" style="font-size: 18px">Ç</text>
+<text x="19" y="31" class="small darker">a</text>
+<text x="95" y="35" style="font-size: 20px">r</text>
 <text x="100" y="37" class="big">O</text>
 <text x="112" y="36" class="small">ule</text>
 </svg>

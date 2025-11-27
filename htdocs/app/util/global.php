@@ -12,9 +12,9 @@ session_start();
 <link rel="preload" as="font" type="font/woff2" href="/asset/font/DejaVuLGCSans.woff2" crossorigin>
 
 <style>
-<?php include rpath("/asset/style/master.css") ?>
+<?php include rpath("/source/style/master.css") ?>
 <?php
-	// include rpath("/asset/style/debug.css")
+	// include rpath("/source/style/debug.css")
 ?>
 
 <?php
@@ -31,4 +31,4 @@ session_start();
 
 </style>
 
-<script async src="/asset/script/main.js"></script>
+<script async src="/source/script/main.js"></script>

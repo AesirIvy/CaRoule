@@ -107,7 +107,7 @@ class MessagingService
 		} else {
 			$interlocutor_ID = $res["seller_email"];
 		}
-		$res = $this->con->query("SELECT email, pp_path FROM user where email = '{$interlocutor_ID}'");
+		$res = $this->con->query("SELECT email, pp_path, is_company FROM user where email = '{$interlocutor_ID}'");
 		return $res->fetch_assoc();
 	}
 

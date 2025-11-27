@@ -1,9 +1,9 @@
 <?php include $_SERVER['DOCUMENT_ROOT'] . "/app/util/global.php" ?>
 
-<link rel="stylesheet" href="/asset/style/footer.css">
+<link rel="stylesheet" href="/source/style/footer.css">
 <title>Ça Roule | Conditions générales</title>
 
-<?php include rpath("/app/view/partial/header.html") ?>
+<?php include rpath("/source/hypertext/header.html") ?>
 
 <main>
 <h1>Conditions Générales d'Utilisation du site Ça Roule</h1>
@@ -147,4 +147,4 @@ Le Vendeur garantit et déclare :
 	<a href="mailto:mail&commat;ca&dash;roule&period;rf&period;gd">mail&commat;ca&dash;roule&period;rf&period;gd</a>.</p>
 </main>
 
-<?php include rpath("/app/view/partial/footer.html") ?>
+<?php include rpath("/source/hypertext/footer.html") ?>

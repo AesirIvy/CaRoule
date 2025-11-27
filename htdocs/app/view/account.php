@@ -3,11 +3,11 @@ require_once $_SERVER['DOCUMENT_ROOT'] . "/app/util/global.php";
 require_once rpath("/app/controller/Account.php");
 ?>
 
-<link rel="stylesheet" href="/asset/style/account.css">
-<script async src="/asset/script/account.js"></script>
-<title>Ça Roule | Compte</title>
+<link rel="stylesheet" href="/source/style/account.css">
+<script async src="/source/script/account.js"></script>
+<title>Ça Roule | Gestionnaire de compte</title>
 
-<?php include rpath("/app/view/partial/header.html") ?>
+<?php include rpath("/source/hypertext/header.html") ?>
 
 <?php
 $AccountManager = new AccountManager();
@@ -22,10 +22,10 @@ $account = $AccountManager->get_account_info();
 		<div id="username" class="value">
 			<?php echo "<p>{$account["username"]}</p>" ?>
 			<button onclick="editProfile('username')"><img class="icon" src="/asset/image/icon/edit.svg" alt=""></button>
-			<div class="edit hidden" method="POST">
+			<form class="edit hidden" method="POST">
 				<input id="username-input" class="line-edit" type="text">
 				<button onclick="sendModification('username')"><img class="icon" src="/asset/image/icon/check.svg" alt=""></button>
-			</div>
+			</form>
 		</div>
 	</div>
 	<div>

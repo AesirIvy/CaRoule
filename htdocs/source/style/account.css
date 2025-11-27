@@ -14,7 +14,7 @@ main {
 	min-width: 16em;
 }
 
-#accountModView div {
+#accountModView div, form {
 	width: 100%;
 }
 

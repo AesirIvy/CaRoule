@@ -44,10 +44,6 @@ switch($segments[0] ?? "") {
 
 		break;
 
-	case "page":
-		include "app/view/page/{$segments[1]}";
-		break;
-
 	case "message":
 		require "app/controller/Message.php";
 
@@ -89,5 +85,5 @@ switch($segments[0] ?? "") {
 		}
 
 	default:
-		include "app/view/page/home.php";
+		include "app/view/home.php";
 }
