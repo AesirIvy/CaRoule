@@ -1,6 +1,6 @@
 <?php include $_SERVER['DOCUMENT_ROOT'] . "/app/util/global.php" ?>
 
-<link rel="stylesheet" href="/asset/style/registration.css">
+<link rel="stylesheet" href="/source/style/registration.css">
 <title>Ça Roule | Inscription</title>
 
 <a href="/index.php"><img class="logo" src="/asset/image/logo.avif"></a>
@@ -31,8 +31,8 @@
 	<div class="checkbox">
 		<input required type="checkbox" name="ToS">
 		<label class="term" for="ToS">
-			J'ai lu et j'accepte les <a href="/page/cgu.php" target="_blank">conditions d'utilisation</a><br>
-			et les <a href="/page/tos.php" taraget="_blank">mentions légales</a> de CaRoule.
+			J'ai lu et j'accepte les <a href="/app/view/cgu.php" target="_blank">conditions d'utilisation</a><br>
+			et les <a href="/app/view/tos.php" taraget="_blank">mentions légales</a> de CaRoule.
 		</label>
 	</div>
 	<input type="submit" name="register" value="Confirmer">

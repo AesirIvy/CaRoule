@@ -24,7 +24,7 @@ function login() {
 	<input required type="text" name="email">\
 	<label for="login-password">Mot de passe</label>
 	<input required type="password" name="password">
-	<p>Vous n'avez pas de compte ?<br><a href="/app/view/page/registration.php">Créez-en un maintenant.</a></p>
+	<p>Vous n'avez pas de compte ?<br><a href="/app/view/registration.php">Créez-en un maintenant.</a></p>
 	<input type="submit" name="login" value="Confirmer">
 	`
 	form.addEventListener("submit", async (event) => {
@@ -59,7 +59,7 @@ function logout() {
 	form.setAttribute("id", "connect-form");
 	form.setAttribute("method", "POST");
 	form.innerHTML = `
-	<a class="input" href="/page/account.php">Gérer</a>
+	<a class="input" href="/app/view/account.php">Gérer</a>
 	<input type="submit" name="logout" value="Se déconnecter">
 	<button type="button" onclick="quitForm()">Annuler</button>
 	`
@@ -77,7 +77,7 @@ function logout() {
 		const data = await response.json();
 		if (data.status == "success") {
 			const container = document.getElementById("nav-tool");
-			location.href = "/page/home.php";
+			location.href = "/app/view/home.php";
 			container.classList.toggle("hidden");
 			form.remove()
 		} else if (data.status == "error") {

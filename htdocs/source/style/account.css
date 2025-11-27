@@ -1,0 +1,83 @@
+main {
+	flex-direction: row;
+	flex-grow: 1;
+	justify-content: space-around;
+	align-items: center;
+	max-width: 80vw;
+}
+
+#accountModView {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 1em;
+	gap: 1.2em;
+
+	min-width: 16em;
+}
+
+#accountModView div, form {
+	width: 100%;
+}
+
+#accountModView button {
+	border: none;
+	padding: 0;
+}
+
+#accountModView input[type="text"] {
+	border: none;
+	margin: 1em 0;
+	width: 100%;
+
+	font-size: 1em;
+}
+
+#accountModView .profile-picture {
+	border-radius: 50%;
+	height: 8em;
+	width: 8em;
+}
+
+#accountModView .label {
+	color: var(--red-x-highlight);
+	margin-bottom: 0;
+}
+
+#accountModView .value {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	height: 4em;
+	width: 16em;
+}
+
+#accountModView .edit {
+	display: flex;
+	justify-content: space-between;
+	gap: 0.5em;
+	border-bottom: 1px solid var(--front-color-dim);
+}
+
+#accountModView .edit:focus {
+	border-bottom: 1px solid var(--red);
+}
+
+#stat {
+	display: flex;
+	flex-wrap: wrap;
+}
+
+#stat .field {
+	border: 1px solid var(--front-color-dim);
+	border-radius: 1em;
+	padding: 1em;
+	margin: 2em;
+}
+
+@media(max-width: 480px) {
+	main {
+		flex-direction: column;
+		max-width: 100vw;
+	}
+}

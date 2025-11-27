@@ -57,9 +57,8 @@ class AuthController {
 		$username = htmlspecialchars($_POST["username"]);
 		$stmt->bind_param("sssi", $_POST["email"], $username, $hashed_password, $is_company);
 		$stmt->execute();
-		$this->con->commit();
 
 		$_SESSION["UID"] = $_POST["email"];
-		echo json_encode(["status" => "success", "redirect" => "/app/view/page/account.php"]);
+		echo json_encode(["status" => "success", "redirect" => "/app/view/account.php"]);
 	}
 }

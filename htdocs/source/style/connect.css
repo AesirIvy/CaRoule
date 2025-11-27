@@ -21,6 +21,7 @@
 	right: 0;
 	gap: 0.5em;
 	z-index: 2;
+	width: fit-content;
 
 	border-radius: 1em;
 	margin: 1em;

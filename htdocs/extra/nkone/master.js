@@ -50,7 +50,7 @@ class Game {
 	async loadTrackTextures() {
 		const textureLoader = new THREE.TextureLoader();
 		try {
-			const diffuseMap = await textureLoader.loadAsync("/asset/nkone/texture/asphalt.jpg");
+			const diffuseMap = await textureLoader.loadAsync("/asset/extra/asset/texture/asphalt.jpg");
 			this.createTrack(diffuseMap);
 		} catch (error) {
 			console.error("Failed to load track textures:", error);
@@ -171,11 +171,11 @@ class Game {
 
 		// Set up DRACO loader for compressed models
 		const dracoLoader = new DRACOLoader();
-		dracoLoader.setDecoderPath('/three/addons/libs/draco/');
+		dracoLoader.setDecoderPath('/extra/three/addons/libs/draco/');
 		loader.setDRACOLoader(dracoLoader);
 
 		try {
-			const gltf = await loader.loadAsync("/asset/nkone/model/koenigsegg.glb");
+			const gltf = await loader.loadAsync("/extra/asset/model/koenigsegg.glb");
 			this.car = gltf.scene;
 
 			// Position car at starting point on track

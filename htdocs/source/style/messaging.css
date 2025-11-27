@@ -20,6 +20,11 @@ main {
 .pp {
 	height: 2em;
 	width: 2em;
+	margin-right: 1em;
+}
+
+.pp-user {
+	border-radius: 100%;
 }
 
 .chat-select {

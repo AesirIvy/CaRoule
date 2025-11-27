@@ -9,26 +9,26 @@ session_start();
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preload" as="font" type="font/woff2" href="/asset/font/DejaVuLGCSans.woff2" crossorigin>
 
 <style>
-<?php include rpath("/asset/style/master.css") ?>
 <?php
-	// include rpath("/asset/style/debug.css")
-?>
+include rpath("/source/style/master.css");
 
-<?php
-	if (isset($_SESSION["UID"])) {
-		echo PHP_EOL, "
+$ini = parse_ini_file(rpath("/config.ini"));
+if ($ini["debug"]) {
+	include rpath("/source/style/debug.css");
+}
+
+if (isset($_SESSION["UID"])) {
+	echo PHP_EOL, "
 .user-only { display: flex }
 .guess-only { display: none !important; }";
-	} else {
-		echo PHP_EOL, "
+} else {
+	echo PHP_EOL, "
 .user-only { display: none !important; }
 .guess-only { display: flex }";
-	}
+}
 ?>
-
 </style>
 
-<script async src="/asset/script/main.js"></script>
+<script async src="/source/script/main.js"></script>

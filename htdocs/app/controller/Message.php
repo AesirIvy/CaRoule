@@ -73,7 +73,6 @@ class MessagingService
 				$stmt->execute();
 			}
 		}
-		$this->con->commit();
 	}
 
 	public function create_chat($seller_email, $buyer_email, $car_id)
@@ -89,7 +88,6 @@ class MessagingService
 		$stmt = $this->con->prepare("INSERT INTO Chat(seller_email, buyer_email, car_id) VALUES (?, ?, ?)");
 		$stmt->bind_param("ssi", $seller_email, $buyer_email, $car_id);
 		$stmt->execute();
-		$this->con->commit();
 		return $this->con->insert_id;
 	}
 
@@ -109,7 +107,7 @@ class MessagingService
 		} else {
 			$interlocutor_ID = $res["seller_email"];
 		}
-		$res = $this->con->query("SELECT email, pp_path FROM user where email = '{$interlocutor_ID}'");
+		$res = $this->con->query("SELECT email, pp_path, is_company FROM user where email = '{$interlocutor_ID}'");
 		return $res->fetch_assoc();
 	}
 

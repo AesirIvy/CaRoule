@@ -21,5 +21,53 @@ then add those lines in `.../xampp/apache/conf/extra/httpd-vhost.conf`
 ```
 And also remember to modify `config.ini` depending on your setup.
 
-Make sure that the old database is deleted.<br>
-Then create a new database with `localhost:<your port>/app/view/database.php`
+Create a new database or reset the old one with `localhost:<your port>/app/model/database.php`
+
+## Project Structure
+
+The root of the website resites inside `htdocs`.
+
+`index.php` manage how http requests are handled
+
+The `app` follow the MVC pattern:
+- the files in `model` define our database
+- the files in `view` descript how a page should be rendered
+- the files in `controller` populate the `view` according to what is found in `model`
+- additionally the files in `util` are often used php codes that is intended to be imported to easy development
+
+The `asset` are the ressources used in the website, such as image and font
+
+The `source` are the HTML|CSS|JS codes that are included inside a view.
+
+The `user` is for storing the files uploaded by the user.
+
+## Template for New Page
+
+```php
+<?php
+require_once $_SERVER["DOCUMENT_ROOT"] . "/app/util/global.php";
+
+// if this page need a controller:
+require_once rpath(path_to_a_controller);
+
+// if you will need a footer
+include rpath("/source/style/footer.css");
+?>
+
+<link rel="stylesheet" href="/source/style/this_page.css">
+<script async src="/source/script/this_page.js"></script>
+
+<title>Ça Roule | This page title</title>
+
+<!--if this page need a header-->
+<?php include rpath("/source/hypertext/header.html") ?>
+
+<main>
+	<!--this page content-->
+</main>
+
+<!--if this page need a footer-->
+<?php include rpath("/source/hypertext/footer.html") ?>
+```
+
+`master.css`, `main.js` and `helper.php` are already included inside `global.php`
