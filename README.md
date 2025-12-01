@@ -35,11 +35,13 @@ The `app` follow the MVC pattern:
 - the files in `controller` populate the `view` according to what is found in `model`
 - additionally the files in `util` are often used php codes that is intended to be imported to easy development
 
-The `asset` are the ressources used in the website, such as image and font
+`asset` directory contains the ressources used in the website, such as image and font
 
-The `source` are the HTML|CSS|JS codes that are included inside a view.
+`extern` directory contains scripts coming from elsewhere
 
-The `user` is for storing the files uploaded by the user.
+`source` directory contains the HTML | CSS | JS codes that are included inside a view
+
+`user` directory is for storing the files uploaded by the user
 
 ## Template for New Page
 

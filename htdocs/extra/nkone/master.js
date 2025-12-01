@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { ExtrudeGeometry } from "three";
-import { DRACOLoader } from "/three/addons/loaders/DRACOLoader.js";
-import { GLTFLoader } from "/three/addons/loaders/GLTFLoader.js";
+import { DRACOLoader } from "/extra/three/addons/loaders/DRACOLoader.js";
+import { GLTFLoader } from "/extra/three/addons/loaders/GLTFLoader.js";
 
 class Game {
 	constructor() {
@@ -50,7 +50,7 @@ class Game {
 	async loadTrackTextures() {
 		const textureLoader = new THREE.TextureLoader();
 		try {
-			const diffuseMap = await textureLoader.loadAsync("/asset/extra/asset/texture/asphalt.jpg");
+			const diffuseMap = await textureLoader.loadAsync("/extra/asset/texture/asphalt.jpg");
 			this.createTrack(diffuseMap);
 		} catch (error) {
 			console.error("Failed to load track textures:", error);

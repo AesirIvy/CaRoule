@@ -32,7 +32,6 @@ function login() {
 
 		const status = document.getElementById("status");
 		const formData = new FormData(form);
-		formData.append('login', 'true');
 
 		const response = await fetch("/auth/login", {
 			method: 'POST',
@@ -68,7 +67,6 @@ function logout() {
 
 		const status = document.getElementById("status");
 		const formData = new FormData(form);
-		formData.append('logout', 'true');
 
 		const response = await fetch("/auth/logout", {
 			method: 'POST',

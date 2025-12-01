@@ -10,11 +10,7 @@ main {
 }
 
 .logo {
-	width: 5em;
-	height: 5em;
-
-	position: absolute;
-	margin: 2em;
+	height: 8vh;
 }
 
 .input {
@@ -36,8 +32,19 @@ main {
 	color: var(--red-x-highlight);
 }
 
+.password-label-field {
+	display: flex;
+	justify-content: space-between;
+}
+
 .term {
 	font-size: 0.6em;
+}
+
+.toggle-password-view {
+	display: flex;
+	align-items: center;
+	padding: 0;
 }
 
 #connect-form {
@@ -50,6 +57,7 @@ main {
 	border-radius: 1em;
 	margin: 1em;
 	padding: 1em;
+	max-width: 20em;
 
 	background-color: var(--back-color-event);
 	font-size: 1.5em;
@@ -78,17 +86,6 @@ main {
 	color: var(--front-color-highlight);
 }
 
-#connect-form button {
-	background-color: transparent;
-	padding: 0.5em;
-	width: 100%;
-}
-
-#connect-form button:hover {
-	background-color: rgba(255, 255, 0, 0.05);
-	color: var(--front-color-highlight);
-}
-
 #connect-form p {
 	margin: 0;
 }
@@ -97,7 +94,7 @@ main {
 	display: none;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 480px) {
 	#connect-form {
 		width: fit-content;
 	}
