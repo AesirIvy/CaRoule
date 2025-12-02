@@ -71,7 +71,7 @@ async function sendMessage()
 		}
 		isEmpty = false;
 	}
-	console.log(isEmpty);
+
 	if (isEmpty) {
 		return;
 	}

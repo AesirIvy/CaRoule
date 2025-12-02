@@ -16,6 +16,9 @@ switch($segments[0] ?? "") {
 				case "modify":
 					$controller->modify_account_info($_POST["field"], $_POST["datum"]);
 					break;
+				case "pp":
+					$controller->pp();
+					break;
 			}
 		}
 

@@ -102,11 +102,7 @@ class MessagingService
 	{
 		$res = $this->con->query("SELECT seller_email, buyer_email FROM Chat WHERE id = {$chat_id}");
 		$res = $res->fetch_assoc();
-		if ($res["seller_email"] === $UID) {
-			$interlocutor_ID = $res["buyer_email"];
-		} else {
-			$interlocutor_ID = $res["seller_email"];
-		}
+		$interlocutor_ID = ($res["seller_email"] === $UID) ? $res["buyer_email"] : $res["seller_email"];
 		$res = $this->con->query("SELECT email, pp_path, is_company FROM user where email = '{$interlocutor_ID}'");
 		return $res->fetch_assoc();
 	}

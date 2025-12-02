@@ -6,6 +6,19 @@ main {
 	max-width: 80vw;
 }
 
+.ppModLabelContainer {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	position: absolute;
+	top: 0;
+	left: 0;
+	height: 100%;
+	width: 80%;
+	margin: 0 10%;
+}
+
 #accountModView {
 	display: flex;
 	flex-direction: column;
@@ -61,6 +74,41 @@ main {
 
 #accountModView .edit:focus {
 	border-bottom: 1px solid var(--red);
+}
+
+#custom-pp-upload {
+	border: none;
+	position: absolute;
+	top: 0;
+	left: 0;
+	height: 100%;
+	width: 100%;
+}
+
+#custom-pp-upload:hover {
+	border-radius: 100%;
+	cursor: pointer;
+}
+
+#containerProfilePicture {
+	height: 8em !important;
+	width: 8em !important;
+	position: relative;
+}
+
+#inputProfilePicture {
+	display: none;
+}
+#ppModIcon {
+	display: none;
+}
+
+#ppModLabel {
+	display: none;
+	text-align: center;
+	vertical-align: middle;
+	line-height: 1em;
+	margin: 0.25em 0;
 }
 
 #stat {

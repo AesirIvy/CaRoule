@@ -16,7 +16,19 @@ $account = $AccountManager->get_account_info();
 
 <main>
 <div id="accountModView">
-	<?php echo "<img class='profile-picture' src={$account["pp_path"]}>" ?>
+	<div id="containerProfilePicture">
+		<label id="custom-pp-upload">
+			<?php
+			[$class, $src] = manageProfileDisplay($account["email"], $account["pp_path"], $account["is_company"]);
+			echo "<img class='profile-picture {$class}' alt='profile picture' src='{$src}'>";
+			?>
+			<span class="ppModLabelContainer">
+				<img id="ppModIcon" class="icon" src="/asset/image/icon/pp.svg">
+				<p id="ppModLabel">changer la photo de profile</p>
+			</span>
+			<input id="inputProfilePicture" type="file" accept="image/*" name="profile-picture">
+		</label>
+	</div>
 	<div>
 		<p class="label">Nom</p>
 		<div id="username" class="value">

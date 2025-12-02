@@ -27,3 +27,34 @@ Array.from(document.getElementsByClassName("line-edit")).forEach(input => {
 		input.parentElement.style.borderBottom = "1px solid var(--red-highlight)";
 	});
 });
+
+const customUpload = document.getElementById("custom-pp-upload");
+const ppModIcon = document.getElementById("ppModIcon");
+const ppModLabel = document.getElementById("ppModLabel");
+
+customUpload.addEventListener("mouseover", () => {
+	const pp = customUpload.children[0];
+	pp.style.filter = "opacity(30%)";
+	ppModIcon.style.display = "inline-block";
+	ppModLabel.style.display = "inline-block";
+})
+
+customUpload.addEventListener("mouseout", () => {
+	const pp = customUpload.children[0];
+	pp.style.filter = "";
+	ppModIcon.style.display = "none";
+	ppModLabel.style.display = "none";
+})
+
+document.getElementById("inputProfilePicture").addEventListener("change", async (event) => {
+	const file = event.target.files[0];
+	if (file) {
+		const formData = new FormData();
+		formData.append("img", file);
+		const response = await fetch("/account/pp", {
+			method: "POST",
+			body: formData
+		});
+		location.reload();
+	}
+})

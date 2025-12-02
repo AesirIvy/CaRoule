@@ -9,19 +9,9 @@ function populateChat($res) {
 	if (!$res) return;
 	foreach ($res as $chat) {
 		$username = $chat["username"];
-		$class = $chat["is_active"]
-			? "chat-select"
-			: "chat-select hidden";
+		$class = $chat["is_active"] ? "chat-select" : "chat-select hidden";
 		echo "<button class='{$class}' onclick=\"syncChatSession('{$chat["id"]}', '{$username}')\">{$username}</button>";
 	}
-}
-
-function manageProfileDisplay($email, $pp_path, $is_company) {
-	$class = $is_company ? "pp" : "pp pp-user";
-	$src = $pp_path === "/asset/image/default_pp.jpg"
-		? $pp_path
-		: "/user/{$email}/image/{$pp_path}";
-	echo "<img class='{$class}' alt='interlocutor profile picture' src='{$src}'>";
 }
 ?>
 
@@ -53,7 +43,8 @@ function manageProfileDisplay($email, $pp_path, $is_company) {
 if (isset($_SESSION["chat"]["id"])) {
 	echo "<div id='inbox-header'>";
 	$interlocutor = $MessagingService->get_interlocutor_profile($_SESSION["UID"], $_SESSION["chat"]["id"]);
-	manageProfileDisplay($interlocutor["email"], $interlocutor["pp_path"], $interlocutor["is_company"]);
+	[$class, $src] = manageProfileDisplay($interlocutor["email"], $interlocutor["pp_path"], $interlocutor["is_company"]);
+	echo "<img class='{$class}' alt='interlocutor profile picture' src='{$src}'>";
 	echo $_SESSION["chat"]["username"];
 	echo "</div>";
 	echo "<div id='inbox'>";
@@ -87,7 +78,7 @@ if (isset($_SESSION["chat"]["id"])) {
 	exit();
 }
 
-include rpath("/source/hypertext/message-input.html");
+include rpath("/source/hypertext/chat-bar.html");
 ?>
 </div>
 </main>
