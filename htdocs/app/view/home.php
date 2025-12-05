@@ -7,6 +7,7 @@
 	include rpath("/source/style/footer.css");
 	echo "</style>";
 ?>
+<link rel="stylesheet" href="/source/style/home.css">
 <title>Ça Roule | Page d'accueil</title>
 
 <?php include rpath("/source/hypertext/header.html") ?>

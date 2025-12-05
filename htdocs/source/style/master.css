@@ -107,13 +107,6 @@ input[type="number"]:focus {
 	width: 2em;
 }
 
-#featured {
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	height: 20vh;
-}
-
 @media (max-width: 640px) {
 	main {
 		margin: 1em;

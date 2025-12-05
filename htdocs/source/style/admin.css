@@ -1,0 +1,22 @@
+main {
+	margin: 0 10%;
+}
+
+nav {
+	display: flex;
+	flex-direction: column;
+	gap: 1em;
+	margin-top: 2em;
+	height: 90vh;
+}
+
+.irreversible {
+	background-color: var(--red-highlight);
+	border-radius: 1em;
+	padding: 1em;
+}
+
+.irreversible:hover {
+	background-color: var(--red-x-highlight);
+	color: var(--front-color-highlight);
+}
