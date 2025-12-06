@@ -1,56 +1,34 @@
-<?php include $_SERVER['DOCUMENT_ROOT'] . "/app/util/global.php" ?>
+<?php
+include $_SERVER['DOCUMENT_ROOT'] . "/app/util/global.php";
+require_once rpath("/app/controller/Admin.php");
+$controller = new AdminPanel();
+?>
 
 <link rel="stylesheet" href="/source/style/footer.css">
 <title>Ça Roule | Mentions légales</title>
 
-<style>
-h2 {
-	margin-bottom: 0;
-}
-li {
-	list-style-type: none;
-}
-</style>
-
 <?php include rpath("/source/hypertext/header.html") ?>
 
 <main>
-<h1>Mentions Légales du site Ça Roule</h1>
-<strong>Date de dernière mise à jour : 24 octobre 2025</strong>
+<div>
+	<h1>Mentions Légales du site Ça Roule</h1>
+	<strong>Date de dernière mise à jour : 24 octobre 2025</strong>
 
-<p>Éditeur du site : Ça Roule SAS<br>
-Email : mail@ca-roule.rf.gd</p>
+<?php
+$article_arr = $controller->get_clause("LegalNotice", -1);
+echo "<strong>Date de dernière mise à jour : {$controller->find_last_modified($article_arr)}</strong>";
+echo "</div>";
 
-<h2>Membres de la publication</h2>
-<ul>
-	<li>Ewan C*</li>
-	<li>Lionel D*</li>
-	<li>Johnny H*</li>
-	<li>Killian K*</li>
-	<li>Angéline T*</li>
-</ul>
+echo "<p>Éditeur du site : Ça Roule SAS<br>Email : mail@ca-roule.rf.gd</p>";
 
-<h2>Hébergeur</h2>
-<p>InfinityFree<br>
-Address : Kwikstaartlaan 42, Unit G1517, 3704 GS Zeist, The Netherlands<br>
-NL CoC Number : 82523878<br>
-EU VAT ID : NL003692975B57</p>
+foreach($article_arr as $row) {
+	echo "<div>";
+	echo "<h2>Article {$row["number"]} &mdash; {$row["header"]}</h2>";
+	echo $row["content"];
+	echo "</div>";
+}
+?>
 
-<h2>Activité</h2>
-<p>Plateforme de mise en relation entre vendeurs et acheteurs de véhicules.<br>
-Le site Ça Roule n'intervient pas dans les transactions entre utilisateurs et n'est pas partie aux contrats de vente.</p>
-
-<h2>Protection des données</h2>
-<p>Conformément au Règlement Général sur la Protection des Données (RGPD) et à la loi Informatique et Libertés,
-	vous disposez d'un droit d'accès, de rectification, de suppression et de portabilité de vos données personnelles.
-	Pour exercer ces droits, contactez-nous à l'adresse <a href="mailto:mail&commat;ca&dash;roule&period;rf&period;gd">mail@ca-roule.rf.gd</a>.</p>
-
-<h2>Propriété intellectuelle</h2>
-<p>L'ensemble des éléments du site (textes, images, logos, structure) est la propriété exclusive de Ça Roule SAS, sauf contenus fournis par les utilisateurs.<br>
-	Toute reproduction sans autorisation est interdite.</p>
-
-<h2>Conditions générales</h2>
-<p>L'utilisation du site implique l'acceptation pleine et entière des <a href="/app/view/tos.php">Conditions Générales d'Utilisation</a>.</p>
 </main>
 
 <?php include rpath("/source/hypertext/footer.html") ?>

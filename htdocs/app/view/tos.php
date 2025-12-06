@@ -10,14 +10,19 @@ $controller = new AdminPanel();
 <?php include rpath("/source/hypertext/header.html") ?>
 
 <main>
-<h1>Conditions Générales d'Utilisation du site Ça Roule</h1>
-<strong>Date de dernière mise à jour : 24 octobre 2025</strong>
+<div>
+	<h1>Conditions Générales d'Utilisation du site Ça Roule</h1>
 
 <?php
-$article_arr = $controller->get_ToS(-1);
+$article_arr = $controller->get_clause("ToS", -1);
+echo "<strong>Date de dernière mise à jour : {$controller->find_last_modified($article_arr)}</strong>";
+echo "</div>";
+
 foreach($article_arr as $row) {
+	echo "<div>";
 	echo "<h2>Article {$row["number"]} &mdash; {$row["header"]}</h2>";
 	echo $row["content"];
+	echo "</div>";
 }
 ?>
 

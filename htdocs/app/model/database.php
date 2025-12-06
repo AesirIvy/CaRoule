@@ -33,6 +33,10 @@ try {
 	$con->multi_query($query);
 	consume_result($con);
 
+	$query = file_get_contents("legal-notice.sql");
+	$con->multi_query($query);
+	consume_result($con);
+
 	echo "<p>Database has been successfully created, check it on <a href='http://localhost/phpmyadmin/'>phpMyAdmin</a></p>";
 
 	if ($ini["demo"]) {
