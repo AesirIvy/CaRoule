@@ -10,29 +10,11 @@
 <link rel="stylesheet" href="/source/style/home.css">
 <title>Ça Roule | Page d'accueil</title>
 
-<?php include rpath("/source/hypertext/header.html") ?>
+<?php
+include rpath("/source/hypertext/header.html");
+include rpath("/source/hypertext/cover.html");
+?>
 
-<div class="cover">
-	<div class="main-utility">
-		<div class="search-form">
-			<div class="top">
-				<button>Tous</button>
-				<button>Neuf</button>
-				<button>Occasion</button>
-			</div>
-			<div class="bot">
-				<button>Marque</button>
-				<button>Modèle</button>
-				<div class="inline-input">
-					<label for="budget">Budget :</label>
-					<input id="budget" type="number"></input>
-				</div>
-				<button id="cover-search">Rechercher<img class="icon" src="/asset/image/icon/search.svg" alt=""></svg></button>
-			</div>
-		</div>
-		<button>Ou vouliez-vous déposer une annonce ?</button>
-	</div>
-</div>
 <main>
 	<div id="featured">
 		<p class="center-text">Slide promotionnelle pour les ventes promues.</p>

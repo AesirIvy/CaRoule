@@ -6,7 +6,7 @@ header {
 	top: 0;
 	z-index: 1;
 
-	height: 10vh;
+	min-height: 10vh;
 
 	background-color: var(--back-color);
 }
@@ -44,6 +44,15 @@ header {
 }
 
 @media (max-width: 640px) {
+	header {
+		flex-direction: column;
+	}
+	#company img {
+		margin: 0;
+	}
+}
+
+@media (max-width: 760px) {
 	#nav-tool a span {
 		display: none;
 	}

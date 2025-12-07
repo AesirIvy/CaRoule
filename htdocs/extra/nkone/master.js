@@ -12,6 +12,8 @@ class Game {
 		this.camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
 		this.renderer = new THREE.WebGLRenderer({ antialias: true });
 
+		this.mapView = false;
+
 		// Add car properties
 		this.car = null;
 		this.carMixer = null;
@@ -227,6 +229,9 @@ class Game {
 			if (event.code === 'KeyS') {
 				this.shiftDown();
 			}
+			if (event.code === "KeyM") {
+				this.mapView = !this.mapView;
+			}
 		});
 
 		window.addEventListener('keyup', (event) => {
@@ -435,8 +440,10 @@ class Game {
 		this.updateCarPhysics();
 		this.updateCarInfo();
 
-		// Make camera follow car
-		if (this.car) {
+		if (this.mapView || !this.car) {
+			this.camera.position.set(0, 8, 15);
+			this.camera.lookAt(0, 0, 0);
+		} else {
 			// Third-person camera behind and above the car
 			const carWorldPosition = new THREE.Vector3();
 			this.car.getWorldPosition(carWorldPosition);
@@ -453,10 +460,6 @@ class Game {
 
 			this.camera.position.copy(cameraPosition);
 			this.camera.lookAt(carWorldPosition);
-		} else {
-			// If car hasn't loaded yet, use a better default view
-			this.camera.position.set(0, 8, 15);
-			this.camera.lookAt(0, 0, 0);
 		}
 
 		this.renderer.render(this.scene, this.camera);

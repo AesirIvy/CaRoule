@@ -39,38 +39,28 @@ async function populateInbox() {
 
 async function sendMessage()
 {
+	function appendFile(type, inputID) {
+		const input = document.getElementById(inputID)
+		if (input.files.length > 0) {
+			for (let i = 0; i < input.files.length; i++) {
+				formData.append(type, input.files[i]);
+			}
+			isEmpty = false;
+		}
+	}
+
 	const formData = new FormData();
 	let isEmpty = true;
 
-	text = document.getElementById("input-message").value.trim();
+	const text = document.getElementById("input-message").value.trim();
 	if (text) {
 		formData.append("txt", text);
 		isEmpty = false;
 	}
 
-	const docInput = document.getElementById("input-document");
-	if (docInput.files.length > 0) {
-		for (let i = 0; i < docInput.files.length; i++) {
-			formData.append("doc[]", docInput.files[i]);
-		}
-		isEmpty = false;
-	}
-
-	const imgInput = document.getElementById("input-image");
-	if (imgInput.files.length > 0) {
-		for (let i = 0; i < imgInput.files.length; i++) {
-			formData.append("img[]", imgInput.files[i]);
-		}
-		isEmpty = false;
-	}
-
-	const vidInput = document.getElementById("input-video");
-	if (vidInput.files.length > 0) {
-		for (let i = 0; i < vidInput.files.length; i++) {
-			formData.append("vid[]", vidInput.files[i]);
-		}
-		isEmpty = false;
-	}
+	appendFile("doc[]", "input-document")
+	appendFile("img[]", "input-image")
+	appendFile("vid[]", "input-video")
 
 	if (isEmpty) {
 		return;
