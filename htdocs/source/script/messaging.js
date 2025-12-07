@@ -32,7 +32,7 @@ function unrollSendOption()
 }
 
 async function populateInbox() {
-	const response = await fetch("/message/populate", { method: "GET" });
+	const response = await fetch("/message/getLastMsgTimestamp", { method: "GET" });
 	json = await response.json();
 	return Date.parse(json.send_at);
 }

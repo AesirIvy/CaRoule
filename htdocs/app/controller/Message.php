@@ -5,60 +5,18 @@ class MessagingService
 {
 	private $con;
 
-	public function __construct()
-	{
+	public function __construct() {
 		$ini = parse_ini_file(rpath("/config.ini"));
 		$this->con = new mysqli($ini["servername"], $ini["username"], $ini["password"], $ini["dbname"]);
 	}
 
-	public function add()
-	{
-		if (session_status() === PHP_SESSION_NONE) {
-			session_start();
-		}
-		$user_dir = "user/{$_SESSION['UID']}/";
-
-		$dirs = ['image', 'video', 'document'];
-		foreach ($dirs as $dir) {
-			if (!is_dir($user_dir . $dir)) {
-				mkdir($user_dir . $dir, 0775, true);
-			}
-		}
+	public function add() {
+		if (session_status() === PHP_SESSION_NONE) { session_start(); }
 
 		$uploaded_files = ["doc" => [], "img" => [], "vid" => []];
-
-		if (!empty($_FILES['doc']['name'][0])) {
-			foreach ($_FILES['doc']['tmp_name'] as $key => $tmp_name) {
-				if ($_FILES['doc']['error'][$key] === UPLOAD_ERR_OK) {
-					$file_name = uniqid(more_entropy: true) . '_' . $_FILES['doc']['name'][$key];
-					if (move_uploaded_file($tmp_name, $user_dir . "document/" . $file_name)) {
-						$uploaded_files["doc"][] = $file_name;
-					}
-				}
-			}
-		}
-
-		if (!empty($_FILES['img']['name'][0])) {
-			foreach ($_FILES['img']['tmp_name'] as $key => $tmp_name) {
-				if ($_FILES['img']['error'][$key] === UPLOAD_ERR_OK) {
-					$file_name = uniqid(more_entropy: true) . '_' . $_FILES['img']['name'][$key];
-					if (move_uploaded_file($tmp_name, $user_dir . "image/" . $file_name)) {
-						$uploaded_files["img"][] = $file_name;
-					}
-				}
-			}
-		}
-
-		if (!empty($_FILES['vid']['name'][0])) {
-			foreach ($_FILES['vid']['tmp_name'] as $key => $tmp_name) {
-				if ($_FILES['vid']['error'][$key] === UPLOAD_ERR_OK) {
-					$file_name = uniqid(more_entropy: true) . '_' . $_FILES['vid']['name'][$key];
-					if (move_uploaded_file($tmp_name, $user_dir . "document/" . $file_name)) {
-						$uploaded_files["vid"] = $file_name;
-					}
-				}
-			}
-		}
+		$this->appendFile("doc", "document");
+		$this->appendFile("img", "image");
+		$this->appendFile("vid", "video");
 
 		$msg_text = $_POST['txt'] ?? '';
 
@@ -68,15 +26,14 @@ class MessagingService
 		$mms_id = $this->con->insert_id;
 		foreach ($uploaded_files as $category => $files) {
 			foreach ($files as $file) {
-				$stmt = $this->con->prepare("INSERT INTO Attachment(mms_id, attachment_type, attachment_name) VALUES (?, ?, ?)");
+				$stmt = $this->con->prepare("INSERT INTO Attachment(mms_id, type, name) VALUES (?, ?, ?)");
 				$stmt->bind_param("iss", $mms_id, $category, $file);
 				$stmt->execute();
 			}
 		}
 	}
 
-	public function create_chat($seller_email, $buyer_email, $car_id)
-	{
+	public function create_chat($seller_email, $buyer_email, $car_id) {
 		$stmt = $this->con->prepare("SELECT id FROM Chat WHERE seller_email = ? AND buyer_email = ? AND car_id = ?");
 		$stmt->bind_param("ssi", $seller_email, $buyer_email, $car_id);
 		$result = $stmt->get_result();
@@ -91,15 +48,13 @@ class MessagingService
 		return $this->con->insert_id;
 	}
 
-	public function get_user_chat($UID)
-	{
+	public function get_user_chat($UID) {
 		$res_seller = $this->con->query("SELECT id, is_active FROM Chat WHERE seller_email = '{$UID}'");
 		$res_buyer = $this->con->query("SELECT id, is_active FROM Chat WHERE buyer_email = '{$UID}'");
 		return ["seller" => $res_seller->fetch_assoc(), "buyer" => $res_buyer->fetch_assoc()];
 	}
 
-	public function get_interlocutor_profile($UID, $chat_id)
-	{
+	public function get_interlocutor_profile($UID, $chat_id) {
 		$res = $this->con->query("SELECT seller_email, buyer_email FROM Chat WHERE id = {$chat_id}");
 		$res = $res->fetch_assoc();
 		$interlocutor_ID = ($res["seller_email"] === $UID) ? $res["buyer_email"] : $res["seller_email"];
@@ -107,33 +62,43 @@ class MessagingService
 		return $res->fetch_assoc();
 	}
 
-	public function get_chat_info($UID, $from_seller)
-	{
+	public function get_chat_info($UID, $from_seller) {
 		$res = $from_seller
 		? $this->con->query("SELECT c.id, c.is_active, u.username FROM Chat c INNER JOIN User u ON c.buyer_email = u.email WHERE c.seller_email = '{$UID}'")
 		: $this->con->query("SELECT c.id, c.is_active, u.username FROM Chat c INNER JOIN User u ON c.seller_email = u.email WHERE c.buyer_email = '{$UID}'");
 		return $res->fetch_all(MYSQLI_ASSOC);
 	}
 
-	public function get_chat_content($chat_id)
-	{
+	public function get_chat_content($chat_id) {
 		$res = $this->con->query("SELECT * FROM MMS WHERE chat_id = {$chat_id}");
 		return $res->fetch_all(MYSQLI_ASSOC);
 	}
 
-	public function get_attachment($mms_id, $attachment_type)
-	{
-		$res = $this->con->query("SELECT attachment_name FROM Attachment WHERE mms_id = {$mms_id} AND attachment_type = '{$attachment_type}'");
+	public function get_attachment($mms_id, $type) {
+		$query = "SELECT name FROM Attachment WHERE mms_id = {$mms_id} AND type = '{$type}'";
+		$res = $this->con->query($query);
 		return $res->fetch_all(MYSQLI_ASSOC);
 	}
 
-	public function populate()
-	{
+	public function get_last_msg_timestamp() {
+		if (session_status() === PHP_SESSION_NONE) { session_start(); }
 		header("Content-Type: application/json");
-		if (session_status() === PHP_SESSION_NONE) {
-			session_start();
-		}
 		$res = $this->con->query("SELECT send_at FROM MMS WHERE chat_id = {$_SESSION["chat"]["id"]} ORDER BY id DESC");
 		echo json_encode($res->fetch_assoc());
+	}
+
+	private function appendFile($type, $folder) {
+		if (empty($_FILES[$type]['name'][0])) { return; }
+
+		$user_dir = "user/{$_SESSION['UID']}";
+		if (!is_dir("{$user_dir}/{$folder}")) { mkdir("{$user_dir}/{$folder}", 0775, true); }
+
+		foreach ($_FILES[$type]['tmp_name'] as $key => $tmp_name) {
+			if ($_FILES[$type]['error'][$key] !== UPLOAD_ERR_OK) { continue; }
+			$file_name = uniqid(more_entropy: true) . '_' . $_FILES[$type]['name'][$key];
+			if (move_uploaded_file($tmp_name, "{$user_dir}/{$folder}/{$file_name}")) {
+				$uploaded_files[$type][] = $file_name;
+			}
+		}
 	}
 }

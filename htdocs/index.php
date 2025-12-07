@@ -56,8 +56,8 @@ switch($segments[0] ?? "") {
 		if ($_SERVER["REQUEST_METHOD"] === "GET")
 		{
 			switch ($action) {
-				case "populate":
-					echo $controller->populate();
+				case "getLastMsgTimestamp":
+					echo $controller->get_last_msg_timestamp();
 					break;
 			}
 		}

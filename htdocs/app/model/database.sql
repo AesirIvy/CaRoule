@@ -71,8 +71,8 @@ CREATE TABLE IF NOT EXISTS MMS (
 
 CREATE TABLE IF NOT EXISTS Attachment (
 	mms_id INT UNSIGNED,
-	attachment_type VARCHAR(32),
-	attachment_name VARCHAR(256),
+	type VARCHAR(32),
+	name VARCHAR(256),
 	FOREIGN KEY (mms_id) REFERENCES MMS(id) ON DELETE CASCADE
 );
 

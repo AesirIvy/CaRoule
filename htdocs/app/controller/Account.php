@@ -7,9 +7,7 @@ class AccountManager
 
 	public function __construct()
 	{
-		if (session_status() === PHP_SESSION_NONE) {
-			session_start();
-		}
+		if (session_status() === PHP_SESSION_NONE) { session_start(); }
 		$ini = parse_ini_file(rpath("/config.ini"));
 		$this->con = new mysqli($ini["servername"], $ini["username"], $ini["password"], $ini["dbname"]);
 	}
@@ -38,13 +36,8 @@ class AccountManager
 	}
 
 	public function pp() {
-		if (session_status() === PHP_SESSION_NONE) {
-			session_start();
-		}
 		$user_dir = "user/{$_SESSION['UID']}/";
-		if (!is_dir($user_dir . "image")) {
-			mkdir($user_dir . "image", 0775, true);
-		}
+		if (!is_dir($user_dir . "image")) { mkdir($user_dir . "image", 0775, true); }
 
 		$uploaded_file = "";
 

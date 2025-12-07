@@ -55,15 +55,15 @@ if (isset($_SESSION["chat"]["id"])) {
 			echo "<div class='external'><div class='MMS'>";
 		}
 		foreach ($MessagingService->get_attachment($msg["id"], "doc") as $attachment) {
-			echo "<a download href='/user/{$msg["sender_email"]}/document/{$attachment["attachment_name"]}'>";
-			echo "<img class='icon' src='/asset/image/icon/document.svg' alt='{$attachment["attachment_name"]}'></a>";
+			echo "<a download href='/user/{$msg["sender_email"]}/document/{$attachment["name"]}'>";
+			echo "<img class='icon' src='/asset/image/icon/document.svg' alt='{$attachment["name"]}'></a>";
 		}
 		foreach ($MessagingService->get_attachment($msg["id"], "img") as $attachment) {
-			echo "<img src='/user/{$msg["sender_email"]}/image/{$attachment["attachment_name"]}' alt='{$attachment["attachment_name"]}'>";
+			echo "<img src='/user/{$msg["sender_email"]}/image/{$attachment["name"]}' alt='{$attachment["name"]}'>";
 		}
 		foreach ($MessagingService->get_attachment($msg["id"], "vid") as $attachment) {
 			echo "<video controls>";
-			echo "<source src='/user/{$msg["sender_email"]}/video/{$attachment["attachment_name"]}'>";
+			echo "<source src='/user/{$msg["sender_email"]}/video/{$attachment["name"]}'>";
 			echo "</video>";
 		}
 		if ($msg["msg_text"]) {

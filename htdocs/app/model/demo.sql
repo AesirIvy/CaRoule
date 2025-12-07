@@ -11,7 +11,7 @@ INSERT INTO MMS (sender_email, chat_id, msg_text)
 	VALUES ('koenimail', 1, "Bonjour et bienvenue chez Koenigsegg Automotive AB.\nComment puis-je vous assister aujourd'hui ?");
 INSERT INTO MMS (sender_email, chat_id, msg_text)
 	VALUES ('limail', 1, "Je voudrai celui, svp.");
-INSERT INTO Attachment (mms_id, attachment_type, attachment_name)
+INSERT INTO Attachment (mms_id, type, name)
 	VALUES (3, 'img', "koenigsegg-agera-rs.png");
 INSERT INTO MMS (sender_email, chat_id, msg_text)
 	VALUES ('koenimail', 1, "Désolé, celui-ci n'est actuellement pas disponible.\nVoulez-vous vous inscrire sur la liste d'attente ?");
