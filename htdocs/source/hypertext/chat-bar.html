@@ -1,7 +1,7 @@
 <div id="cmd">
-	<form id="input-bar" method="POST" enctype="multipart/form-data">
+	<form id="inputBar" method="POST" enctype="multipart/form-data">
 		<button type="button" onclick="unrollSendOption()"><img class="icon" src="/asset/image/icon/plus.svg" alt=""></button>
-		<div id="input-option" class="hidden">
+		<div id="inputOption" class="hidden">
 			<label>
 				<img class="file-upload-icon" src="/asset/image/icon/doc.svg">
 				<input id="input-document" class="included" type="file" accept=".doc, .docx, .htm, .html, .odt, .pdf, .ppt, .pptx, .txt" name="document" multiple>
@@ -15,7 +15,7 @@
 				<input id="input-video" class="included" type="file" accept="video/*" name="video" multiple>
 			</label>
 		</div>
-		<textarea id="input-message" class="included" rows="1" maxlength="65536" placeholder="Entrez un message"></textarea>
+		<textarea id="inputMessage" class="included" rows="1" maxlength="65536" placeholder="Entrez un message"></textarea>
 		<button type="button" onclick="sendMessage()"><img class="icon" style="transform: rotateY(0.5turn)" src="/asset/image/icon/send.svg" alt=""></button>
 	</form>
 </div>

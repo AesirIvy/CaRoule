@@ -83,8 +83,58 @@ class MessagingService
 	public function get_last_msg_timestamp() {
 		if (session_status() === PHP_SESSION_NONE) { session_start(); }
 		header("Content-Type: application/json");
+		if (!isset($_SESSION["chat"]["id"])) { return json_encode("{ send_at: 0 }"); }
 		$res = $this->con->query("SELECT send_at FROM MMS WHERE chat_id = {$_SESSION["chat"]["id"]} ORDER BY id DESC");
-		echo json_encode($res->fetch_assoc());
+		return json_encode($res->fetch_assoc());
+	}
+
+	public function populateChat($res) {
+		if (!$res) return;
+		foreach ($res as $chat) {
+			$username = $chat["username"];
+			$class = $chat["is_active"] ? "chat-select" : "chat-select hidden";
+			echo "<button class='{$class}' onclick=\"syncChatSession('{$chat["id"]}', '{$username}')\">{$username}</button>";
+		}
+	}
+
+	public function populateConv() {
+		if (!isset($_SESSION["chat"]["id"])) {
+			include rpath("/source/hypertext/convholder.html");
+			return;
+		}
+
+			echo "<div id='inboxHeader'>";
+		$interlocutor = $this->get_interlocutor_profile($_SESSION["UID"], $_SESSION["chat"]["id"]);
+		[$class, $src] = manageProfileDisplay($interlocutor["email"], $interlocutor["pp_path"], $interlocutor["is_company"]);
+		echo "<img class='{$class}' alt='interlocutor profile picture' src='{$src}'>";
+		echo "<p>{$_SESSION["chat"]["username"]}</p>";
+		echo "</div>";
+		echo "<div id='inbox'>";
+		foreach ($this->get_chat_content($_SESSION["chat"]["id"]) as $msg) {
+			if ($msg["sender_email"] === $_SESSION["UID"]) {
+				echo "<div class='self'><div class='MMS'>";
+			} else {
+				echo "<div class='external'><div class='MMS'>";
+			}
+			foreach ($this->get_attachment($msg["id"], "doc") as $attachment) {
+				echo "<a download href='/user/{$msg["sender_email"]}/document/{$attachment["name"]}'>";
+				echo "<img class='icon' src='/asset/image/icon/document.svg' alt='{$attachment["name"]}'></a>";
+			}
+			foreach ($this->get_attachment($msg["id"], "img") as $attachment) {
+				echo "<img src='/user/{$msg["sender_email"]}/image/{$attachment["name"]}' alt='{$attachment["name"]}'>";
+			}
+			foreach ($this->get_attachment($msg["id"], "vid") as $attachment) {
+				echo "<video controls>";
+				echo "<source src='/user/{$msg["sender_email"]}/video/{$attachment["name"]}'>";
+				echo "</video>";
+			}
+			if ($msg["msg_text"]) {
+				echo nl2br("<p>{$msg["msg_text"]}</p>");
+			}
+			echo "<p class='timestamp'>{$msg["send_at"]}</p>";
+			echo "</div></div>";
+		}
+		echo "</div>";
 	}
 
 	private function appendFile($type, $folder) {

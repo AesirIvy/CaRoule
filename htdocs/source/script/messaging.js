@@ -1,6 +1,14 @@
 let currentChatActivity = "active"
 let lastMsgTimestamp = Date.now()
 
+window.onload = (event) => {
+	manageViewConflict()
+}
+
+window.onresize = (event) => {
+	manageViewConflict()
+}
+
 function chatActivitySwitch(activity)
 {
 	if (activity == currentChatActivity) return;
@@ -12,26 +20,43 @@ function chatActivitySwitch(activity)
 	}
 }
 
-function toggleChatView(button)
-{
-	container = document.getElementsByTagName("main")[0];
-	chat = document.getElementById("chat");
-	if (chat.classList.toggle("hidden")) {
-		button.innerHTML = ">";
-		container.style.gridTemplateColumns = "auto 1fr";
-	} else {
-		button.innerHTML = "<";
-		container.style.gridTemplateColumns = "20% 80%";
+function leaveConversation() {
+	document.getElementById("chatContainer").style.display = "flex"
+	document.getElementById("chatConversation").style.display = "none"
+}
+
+function manageViewConflict() {
+	if (window.innerWidth > 640) {
+		const inboxHeader = document.getElementById("inboxHeader")
+		if (inboxHeader.children[0].tagName.toLowerCase() == "button") {
+			inboxHeader.children[0].remove()
+		}
+		return
 	}
+	if (document.getElementById("inbox").children[0].innerText == "Pas de conversation en cours") {
+		leaveConversation()
+		return
+	}
+	const inboxHeader = document.getElementById("inboxHeader")
+	if (inboxHeader.children[0].tagName.toLowerCase() == "button") { return }
+	const quitButton = document.createElement("button")
+	quitButton.setAttribute("onclick", "leaveConversation()")
+	const quitButtonIcon = document.createElement("img")
+	quitButtonIcon.setAttribute("class", "icon")
+	quitButtonIcon.setAttribute("src", "/asset/image/icon/quit.svg")
+	quitButton.appendChild(quitButtonIcon)
+	inboxHeader.insertBefore(quitButton, inboxHeader.children[0])
+	const inputMessage = document.getElementById("inputMessage")
+	inputMessage.placeholder = "Message..."
 }
 
 function unrollSendOption()
 {
-	div = document.getElementById("input-option");
+	div = document.getElementById("inputOption");
 	div.classList.toggle("hidden");
 }
 
-async function populateInbox() {
+async function getLastMsgTimestamp() {
 	const response = await fetch("/message/getLastMsgTimestamp", { method: "GET" });
 	json = await response.json();
 	return Date.parse(json.send_at);
@@ -52,7 +77,7 @@ async function sendMessage()
 	const formData = new FormData();
 	let isEmpty = true;
 
-	const text = document.getElementById("input-message").value.trim();
+	const text = document.getElementById("inputMessage").value.trim();
 	if (text) {
 		formData.append("txt", text);
 		isEmpty = false;
@@ -80,12 +105,12 @@ async function syncChatSession(chatID, chatUsername)
 		headers: {"Content-Type": "application/x-www-form-urlencoded"},
 		body: `chat_id=${chatID}&chat_username=${chatUsername}`
 	});
-	await populateInbox();
+	await getLastMsgTimestamp();
 	location.reload();
 }
 
 async function checkForInboxUpdate() {
-	if (lastMsgTimestamp <= await populateInbox()) {
+	if (lastMsgTimestamp <= await getLastMsgTimestamp()) {
 		location.reload();
 	}
 }

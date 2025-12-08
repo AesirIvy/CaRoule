@@ -4,7 +4,6 @@ main {
 	gap: 0;
 
 	height: 90vh;
-	width: 100vw;
 
 	margin: 0;
 }
@@ -20,7 +19,6 @@ main {
 .pp {
 	height: 2em;
 	width: 2em;
-	margin-right: 1em;
 }
 
 .pp-user {
@@ -53,7 +51,7 @@ main {
 }
 
 .MMS img {
-	max-height: 10em;
+	width: 100%;
 }
 
 .self {
@@ -78,22 +76,26 @@ main {
 	text-align: right;
 }
 
-#chat-container {
+#chatContainer {
 	display: flex;
 	justify-content: space-between;
-	width: 20%;
+	width: 20vw;
 }
 
-#chat-container button {
+#chatContainer button {
 	height: 2em;
 	margin: 1em;
+}
+
+#chatList {
+	overflow-y: scroll;
 }
 
 #chatConversation {
 	display: flex;
 	flex-direction: column;
 	height: 90vh;
-	width: 80%;
+	width: 80vw;
 }
 
 #chat {
@@ -102,10 +104,17 @@ main {
 	flex-grow: 1;
 }
 
-#inbox-header {
+#inboxHeader {
 	display: flex;
 	align-items: center;
+	gap: 1em;
 	margin: 1em;
+}
+
+#inboxHeader p {
+	margin: 0;
+	text-wrap: nowrap;
+	overflow: hidden;
 }
 
 #inbox {
@@ -133,7 +142,7 @@ main {
 	outline: none;
 }
 
-#input-bar {
+#inputBar {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
@@ -141,7 +150,7 @@ main {
 	font-size: x-large;
 	border-radius: 1em;
 	padding: 0 1em 0;
-	margin-bottom: 0.5em;
+	margin: 0.5em 0;
 	height: 3em;
 	width: 80%;
 	position: relative;
@@ -149,7 +158,7 @@ main {
 	background-color: var(--back-color-event);
 }
 
-#input-bar button {
+#inputBar button {
 	border: none;
 	border-radius: 1em;
 	background-color: transparent;
@@ -157,12 +166,16 @@ main {
 	height: 3em;
 }
 
-#input-bar button:hover {
+#inputBar button:hover {
 	background-color: var(--back-color-event-highlight);
 	color: var(--front-color-highlight)
 }
 
-#input-option {
+#inputMessage {
+	color: var(--front-color);
+}
+
+#inputOption {
 	display: flex;
 	flex-direction: column;
 	position: absolute;
@@ -176,12 +189,35 @@ main {
 	background-color: var(--back-color-event);
 }
 
-#input-option label {
+#inputOption label {
 	display: flex;
 	justify-content: space-between;
 	gap: 1em;
 }
 
-#input-option label:hover {
+#inputOption label:hover {
 	color: var(--front-color-highlight);
+}
+
+@media (max-width: 640px) {
+	#chatContainer, #chatConversation {
+		width: 100vw;
+	}
+
+	#chatContainer {
+		display: none;
+	}
+
+	#cmd {
+		height: 4em;
+	}
+
+	#inputBar {
+		font-size: 1em;
+	}
+
+	#inputMessage {
+		margin: 0 !important;
+		width: 100%;
+	}
 }
