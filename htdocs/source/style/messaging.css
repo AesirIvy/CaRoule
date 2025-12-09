@@ -8,7 +8,7 @@ main {
 	margin: 0;
 }
 
-.chat-banner {
+#chatBanner {
 	display: flex;
 	justify-content: space-around;
 	align-items: center;
@@ -25,20 +25,25 @@ main {
 	border-radius: 100%;
 }
 
+#chatBanner button {
+	border-radius: 1em;
+	padding: 1em;
+}
+
 .chat-select {
 	cursor: pointer;
 	user-select: none;
 	margin: 0 !important;
+	height: 2em;
 	width: 100%;
-}
-
-.chat-select:hover {
-	background-color: var(--back-color-event);
-	color: var(--front-color-highlight);
 }
 
 .included {
 	border: 0;
+}
+
+.selected {
+	background-color: var(--back-color-event-alt);
 }
 
 .MMS {
@@ -82,9 +87,9 @@ main {
 	width: 20vw;
 }
 
-#chatContainer button {
-	height: 2em;
-	margin: 1em;
+#chatContainer button:hover {
+	background-color: var(--back-color-event-highlight);
+	color: var(--front-color-highlight);
 }
 
 #chatList {

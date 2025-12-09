@@ -1,4 +1,3 @@
-let currentChatActivity = "active"
 let lastMsgTimestamp = Date.now()
 
 window.onload = (event) => {
@@ -9,14 +8,17 @@ window.onresize = (event) => {
 	manageViewConflict()
 }
 
-function chatActivitySwitch(activity)
+function chatActivitySwitch(self, activity)
 {
-	if (activity == currentChatActivity) return;
-	currentChatActivity = activity;
-	chatArr = document.getElementsByClassName("chat-select");
-	for (chat of chatArr)
+	if (self.className == "selected") return
+	const chatBanner = document.getElementById("chatBanner")
+	for (const button of chatBanner.children) {
+		button.classList.toggle("selected")
+	}
+	chatArr = document.getElementsByClassName("chat-select")
+	for (const chat of chatArr)
 	{
-		chat.classList.toggle("hidden");
+		chat.classList.toggle("hidden")
 	}
 }
 
@@ -27,6 +29,7 @@ function leaveConversation() {
 
 function manageViewConflict() {
 	if (window.innerWidth > 640) {
+		if (document.getElementById("inbox").children[0].innerText == "Pas de conversation en cours") { return }
 		const inboxHeader = document.getElementById("inboxHeader")
 		if (inboxHeader.children[0].tagName.toLowerCase() == "button") {
 			inboxHeader.children[0].remove()

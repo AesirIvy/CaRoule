@@ -17,7 +17,7 @@ function fiscal_power($enginePower) {
 
 function manageProfileDisplay($email, $pp_path, $is_company) {
 	$class = $is_company ? "pp" : "pp pp-user";
-	$src = $pp_path === "/asset/image/default_pp.jpg"
+	$src = $pp_path === "/asset/image/default-pp.svg"
 		? $pp_path
 		: "/user/{$email}/image/{$pp_path}";
 	return [$class, $src];
