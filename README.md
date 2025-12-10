@@ -52,8 +52,10 @@ require_once $_SERVER["DOCUMENT_ROOT"] . "/app/util/global.php";
 // if this page need a controller:
 require_once rpath(path_to_a_controller);
 
+echo "<style>";
 // if you will need a footer
 include rpath("/source/style/footer.css");
+echo "</style>";
 ?>
 
 <link rel="stylesheet" href="/source/style/this_page.css">

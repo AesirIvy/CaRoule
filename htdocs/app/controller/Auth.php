@@ -5,9 +5,7 @@ class AuthController {
 	private $con;
 
 	public function __construct() {
-		if (session_status() === PHP_SESSION_NONE) {
-			session_start();
-		}
+		if (session_status() === PHP_SESSION_NONE) { session_start(); }
 		$ini = parse_ini_file(rpath("/config.ini"));
 		$this->con = new mysqli($ini["servername"], $ini["username"], $ini["password"], $ini["dbname"]);
 	}
@@ -19,25 +17,22 @@ class AuthController {
 		$stmt->execute();
 		$res = $stmt->get_result();
 		if (!$res->num_rows) {
-			echo json_encode(["status" => "error", "message" => "Identifiants non valides"]);
-			exit;
+			exit(json_encode(["status" => "error", "message" => "Identifiants non valides"]));
 		}
 
 		$row = $res->fetch_assoc();
-
 		if (!password_verify($_POST["password"], $row["password"])) {
-			echo json_encode(["status" => "error", "message" => "Mot de passe incorrect"]);
-			exit;
+			exit(json_encode(["status" => "error", "message" => "Mot de passe incorrect"]));
 		}
 
 		$_SESSION["UID"] = $_POST["email"];
-		echo json_encode(["status" => "success", "message" => "Connexion réussie"]);
+		exit(json_encode(["status" => "success", "message" => "Connexion réussie"]));
 	}
 
 	public function logout() {
 		header("Content-Type: application/json");
 		session_destroy();
-		echo json_encode(["status" => "success", "message" => "Déconnexion réussie"]);
+		exit(json_encode(["status" => "success", "message" => "Déconnexion réussie"]));
 	}
 
 	public function register() {
@@ -48,17 +43,15 @@ class AuthController {
 		$res = $stmt->get_result();
 
 		if ($res->num_rows) {
-			echo json_encode(["status" => "error", "message" => "Identifiants existant, veuillez-vous connecter."]);
-			exit;
+			exit(json_encode(["status" => "error", "message" => "Identifiants existant, veuillez-vous connecter."]));
 		}
-		$is_company = isset($_POST["is_company"]) ? TRUE : FALSE;
-		$stmt = $this->con->prepare("INSERT INTO User (email, username, password, is_company) VALUES (?, ?, ?, ?)");
+		$stmt = $this->con->prepare("INSERT INTO User (email, username, password) VALUES (?, ?, ?)");
 		$hashed_password = password_hash($_POST["password"], PASSWORD_DEFAULT);
 		$username = htmlspecialchars($_POST["username"]);
-		$stmt->bind_param("sssi", $_POST["email"], $username, $hashed_password, $is_company);
+		$stmt->bind_param("sssi", $_POST["email"], $username, $hashed_password);
 		$stmt->execute();
 
 		$_SESSION["UID"] = $_POST["email"];
-		echo json_encode(["status" => "success", "redirect" => "/app/view/account.php"]);
+		exit(json_encode(["status" => "success", "redirect" => "/app/view/account.php"]));
 	}
 }

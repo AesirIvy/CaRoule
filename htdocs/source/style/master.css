@@ -6,8 +6,9 @@
 
 @media (prefers-color-scheme: dark) {
 	:root {
-		--red: lab(0 63 63);
-		--blue: lab(45 -63 -63);
+		--red: lab(5 60 60);
+		--green: lab(20 -60 0);
+		--blue: lab(45 -60 -60);
 		--front-color: silver;
 		--back-color: black;
 

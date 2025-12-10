@@ -3,6 +3,18 @@ form.addEventListener("submit", async (event) => {
 	event.preventDefault();
 
 	const status = document.getElementById("status");
+
+	// validation
+	const passwordInput = document.getElementById("password")
+	const passwordConfirmationInput = document.getElementById("passwordConfirmation")
+	if (passwordInput.value != passwordConfirmationInput.value) {
+		const passwordConfirmationLabel = document.getElementById("passwordConfirmationLabel")
+		const passwordConfirmationErrorField = document.getElementById("passwordConfirmationErrorField")
+		passwordConfirmationLabel.style.border = "1px solid var(--red)"
+		passwordConfirmationErrorField.innerText = "Le mot de passe ne correspond pas, veuillez revérifier."
+		return
+	}
+
 	const formData = new FormData(form);
 
 	const response = await fetch("/auth/register", {
@@ -33,17 +45,26 @@ for (const button of document.querySelectorAll(".toggle-password-view")) {
 	});
 }
 
-const scoreMap = new Map();
-scoreMap.set(0, "très faible");
-scoreMap.set(1, "faible");
-scoreMap.set(2, "moyenne");
-scoreMap.set(3, "fort");
-scoreMap.set(4, "très forte");
-
-passwordStrenghIndicator = document.getElementById("passwordStrenghIndicator");
-passwordInput = document.getElementById("password");
+passwordStrenghIndicator = document.getElementById("passwordStrenghIndicator")
+passwordInput = document.getElementById("password")
 passwordInput.addEventListener("input", () => {
-	score = zxcvbn(passwordInput.value).score;
-	text = "Force du mot de passe : ";
-	passwordStrenghIndicator.textContent = text + scoreMap.get(score);
+	const username = document.getElementById("username").value
+	const pwd = passwordInput.value
+
+	crackTime = zxcvbn(pwd, user_inputs=[username]).crack_times_display.online_no_throttling_10_per_second
+	content = `<div>Temps pour déchiffrer : ${crackTime}</div>`
+
+	const check_obj = {
+		length: pwd.length >= 8,
+		digit: /\d/.test(pwd),
+		lowercase: /[a-z]/.test(pwd),
+		uppercase: /[A-Z]/.test(pwd),
+		special: /[!@#$€¥%:;,'`~=\^<>&\*\(\)\[\]\{\}_+\-\?\.]/.test(pwd)
+	}
+	content += `<div style="color: ${check_obj.length ? 'var(--green)' : 'var(--red)'}">✓ Au moins 8 characters</div>`
+	content += `<div style="color: ${check_obj.digit ? 'var(--green)' : 'var(--red)'}">✓ Au moins 1 chiffre</div>`
+	content += `<div style="color: ${check_obj.lowercase ? 'var(--green)' : 'var(--red)'}">✓ Au moins 1 lettre minuscule</div>`
+	content += `<div style="color: ${check_obj.uppercase ? 'var(--green)' : 'var(--red)'}">✓ Au moins 1 lettre majuscule</div>`
+	content += `<div style="color: ${check_obj.special ? 'var(--green)' : 'var(--red)'}">✓ Au moins 1 caractère spécial</div>`
+	passwordStrenghIndicator.innerHTML = content
 })
