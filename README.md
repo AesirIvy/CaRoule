@@ -53,7 +53,7 @@ require_once $_SERVER["DOCUMENT_ROOT"] . "/app/util/global.php";
 require_once rpath(path_to_a_controller);
 
 echo "<style>";
-// if you will need a footer
+// if footer.html has been included
 include rpath("/source/style/footer.css");
 echo "</style>";
 ?>
