@@ -36,12 +36,34 @@
 
 .contact_desc_line{
     display: flex;
+    flex-wrap: wrap;
+    width: 100%;
     justify-content: space-between;
     align-items: center;
+    white-space: normal;
     padding: 10px 0;
+    gap: 20px;
 }
 
-.contact_desc_line button{
+.contact_desc_line span{
+    background: #e9eef5;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+.Description_encadre{
+    border: 2px solid #333;
+    padding: 10px 15px;
+    flex: 1 1 0;
+    min-width:0;
+    white-space: normal;
+    max-width: 900px;
+}
+
+.Bouton_contact{
+    margin-left: auto;
+    flex: 0 0 auto;
     background-color: #001f3f;
     color: white;
     border: none;
@@ -52,6 +74,6 @@
     transition: background 0.3s;
 }
 
-.contact_desc_line button:hover {
+.Bouton_contact:hover {
     background-color: #003366;
 }

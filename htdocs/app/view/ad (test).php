@@ -4,9 +4,10 @@ require_once $_SERVER["DOCUMENT_ROOT"] . "/app/util/global.php";
 // if this page need a controller:
 // require_once rpath(path_to_a_controller);
 
+echo "<style>";
 // if you will need a footer
 include rpath("/source/style/footer.css");
-include rpath("/source/style/header.css");
+echo "</style>";
 ?>
 
 <link rel="stylesheet" href="/source/style/ad.css">
@@ -30,7 +31,13 @@ include rpath("/source/style/header.css");
         <button class="prev">&#10094;</button>
         <button class="next">&#10095;</button>
     </div>
-	<p class = "contact_desc_line"> Description <button>Contacter</button></p>
+	<div class = "contact_desc_line">
+        <div class = "Description_encadre">
+            Cette voiture contient un moteur de 18 litres, capable d'aller jusqu'à 150 km/h et a une autonomie d'environ 2 jours.<br> 
+            Un compteur montrant 546 km de fait avec 4 portes et 5 sièges. Elle roule au pétrole.  
+        </div>
+        <button class = "Bouton_contact">Contacter</button></p>
+    </div>    
 
 </main>
 
