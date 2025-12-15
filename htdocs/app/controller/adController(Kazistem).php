@@ -1,5 +1,5 @@
 <?php
-require_once rpath("/app/model/adModel.php");
+require_once rpath("/app/model/adModel(Kazistem).php");
 
 /**
  * 1. Charge les données de l’annonce

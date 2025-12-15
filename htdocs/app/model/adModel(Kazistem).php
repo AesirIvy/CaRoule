@@ -1,5 +1,5 @@
 <?php
-require_once $_SERVER["DOCUMENT_ROOT"] . "/app/util/db.php";
+require_once $_SERVER["DOCUMENT_ROOT"] . "/app/util/db(Kazistem).php";
 
 function getAdById($id) {
     $db = getDatabase();

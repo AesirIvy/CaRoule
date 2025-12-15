@@ -1,10 +1,42 @@
+:root{
+    --blue-main: #2fa4e7;
+    --blue-dark: #1b6fa8;
+    --red-main: #e53935;
+    --black-main: #1a1a1a;
+    --gray-text: #555;
+    --gray-light: #f4f6f8;
+    --border-light: #ddd;
+}
+
+body{
+    font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--black-main);
+    background-color: var(--gray-light);
+    line-height: 1.6;
+}
+
+main h1{
+    font-size: 2rem;
+    font-weight: 600;
+    margin: 20px auto 5px;
+    max-width: 1100px;
+}
+
+main p{
+    max-width: 1100px;
+    margin: 0 auto 20px;
+    color: var(--gray-text);
+}
+
 .carousel {
     position: relative;
-    width: 600px;
-    height: 400px;
+    width: 100%;
+    max-width: 700px;
+    height: 420px;
     overflow: hidden;
-    margin: 20px auto;
-    border-radius: 10px;
+    margin: 30px auto;
+    border-radius: 12px;
+    background: #000;
 }
 
 .carousel-track {
@@ -13,8 +45,8 @@
 }
 
 .carousel img {
-    width: 600px;
-    height: 400px;
+    width: 700px;
+    height: 420px;
     object-fit: cover;
 }
 
@@ -22,27 +54,38 @@
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(0, 0, 0, 0.6);
     color: white;
     border: none;
     padding: 12px;
     cursor: pointer;
-    font-size: 20px;
-    border-radius: 4px;
+    width: 44px;
+    height: 44px;
+    font-size: 18px;
+    border-radius: 50%;
 }
 
 .prev { left: 10px; }
 .next { right: 10px; }
+.prev:hover, .next:hover{
+    background: rgba(0, 0, 0, 0.8);
+}
+
 
 .contact_desc_line{
     display: flex;
     flex-wrap: wrap;
     width: 100%;
+    max-width: 1100px;
+    margin: 30px auto;
     justify-content: space-between;
     align-items: center;
     white-space: normal;
-    padding: 10px 0;
+    padding: 20px;
+    background: white;
     gap: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0, 0.05);
 }
 
 .contact_desc_line span{
@@ -53,8 +96,12 @@
 }
 
 .Description_encadre{
-    border: 2px solid #333;
-    padding: 10px 15px;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    padding: 16px 18px;
+    font-size: 0.95rem;
+    color: #333;
+    background: #fafafa;
     flex: 1 1 0;
     min-width:0;
     white-space: normal;
@@ -64,16 +111,35 @@
 .Bouton_contact{
     margin-left: auto;
     flex: 0 0 auto;
-    background-color: #001f3f;
+    background-color: var(--blue-main);
     color: white;
     border: none;
-    border-radius: 25px;
-    padding: 10px 20px;
-    font-size: 20px;
+    border-radius: 30px;
+    padding: 14px 26px;
+    font-size: 1.05rem;
+    font-weight: 600;
     cursor: pointer;
     transition: background 0.3s;
+    box-shadow: 0 4px 10px rgba(47, 164, 231, 0.3);
 }
 
 .Bouton_contact:hover {
-    background-color: #003366;
+    background-color: var(--blue-dark);
+    transform: translateY(-1px);
+}
+
+button{
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+@media (max-width: 768px){
+    .contact_desc_line{
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .Bouton_contact{
+        width: 100%;
+        text-align: center;
+    }
 }
