@@ -21,33 +21,35 @@ then add those lines in `.../xampp/apache/conf/extra/httpd-vhost.conf`
 ```
 And also remember to modify `config.ini` depending on your setup.
 
-Create a new database or reset the old one with `localhost:<your port>/app/model/database.php`
+Create a new database or reset the old one with `localhost:<your port>/app/models/database.php`
 
 ## Project Structure
 
-The root of the website resites inside `htdocs`.
+The root of the website resites inside `htdocs`. All subdirectories (including static sources like `asset`, `source`, `error`, `extern`, `extra`, `user`, and configuration helpers such as `config.ini`, `debug.*`, `favicon.ico`) are versioned, so they appear intact in any pull request or clone.
 
 `index.php` manage how http requests are handled
 
 The `app` follow the MVC pattern:
-- the files in `model` define our database
-- the files in `view` descript how a page should be rendered
-- the files in `controller` populate the `view` according to what is found in `model`
-- additionally the files in `util` are often used php codes that is intended to be imported to easy development
+- the files in `models` contain data access and persistence helpers
+- the files in `views` describe how a page should be rendered
+- the files in `controllers` populate the `view` according to what is found in `models`
+- additionally the files in `helpers` are reusable PHP utilities that are intended to be imported to ease development
 
-`asset` directory contains the ressources used in the website, such as image and font
+`asset` directory contains the ressources used in the website, such as image and font.
 
-`extern` directory contains scripts coming from elsewhere
+`extern` directory contains scripts coming from elsewhere.
 
-`source` directory contains the HTML | CSS | JS codes that are included inside a view
+`source` directory contains the HTML | CSS | JS codes that are included inside a view.
 
-`user` directory is for storing the files uploaded by the user
+`user` directory is for storing the files uploaded by the user.
+
+`database` directory stores the SQL dumps (structure, legal notices, demo data) that the database initializer imports. Keeping these files hors du répertoire `models` évite de mélanger données et logique tout en les conservant versionnées pour chaque pull request ou clone.
 
 ## Template for New Page
 
 ```php
 <?php
-require_once $_SERVER["DOCUMENT_ROOT"] . "/app/util/global.php";
+require_once $_SERVER["DOCUMENT_ROOT"] . "/app/helpers/global.php";
 
 // if this page need a controller:
 require_once rpath(path_to_a_controller);
@@ -65,7 +67,7 @@ include rpath("/source/style/footer.css");
 <?php include rpath("/source/hypertext/header.html") ?>
 
 <main>
-	<!--this page content-->
+        <!--this page content-->
 </main>
 
 <!--if this page need a footer-->

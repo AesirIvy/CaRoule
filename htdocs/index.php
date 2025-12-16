@@ -1,92 +1,135 @@
 <?php
+require_once __DIR__ . "/app/helpers/helper.php";
+require_once rpath("/app/controllers/PageController.php");
+require_once rpath("/app/controllers/AuthController.php");
+require_once rpath("/app/controllers/SessionController.php");
+require_once rpath("/app/models/MessageModel.php");
+require_once rpath("/app/controllers/AccountController.php");
+
 $request = $_SERVER["REQUEST_URI"];
 $path = parse_url($request, PHP_URL_PATH);
 $segments = explode("/", trim($path, "/"));
 
+$pageController = new PageController();
+
 switch($segments[0] ?? "") {
-	case "account":
-		require "app/controller/Account.php";
+        case "":
+        case "home":
+                $pageController->home();
+                break;
 
-		$controller = new AccountManager();
-		$action = $segments[1];
+        case "account":
+                if ($_SERVER['REQUEST_METHOD'] === "GET") {
+                        $pageController->account();
+                        break;
+                }
 
-		if ($_SERVER['REQUEST_METHOD'] === "POST")
-		{
-			switch ($action) {
-				case "modify":
-					$controller->modify_account_info($_POST["field"], $_POST["datum"]);
-					break;
-				case "pp":
-					$controller->pp();
-					break;
-			}
-		}
+                $controller = new AccountController();
+                $action = $segments[1] ?? "";
 
-		break;
+                if ($_SERVER['REQUEST_METHOD'] === "POST")
+                {
+                        switch ($action) {
+                                case "modify":
+                                        $controller->modify($_POST["field"], $_POST["datum"]);
+                                        break;
+                                case "pp":
+                                        $controller->updateProfilePicture();
+                                        break;
+                        }
+                }
 
-	case "auth":
-		require "app/controller/Auth.php";
+                break;
 
-		$controller = new AuthController();
-		$action = $segments[1] ?? "login";
+        case "auth":
+                $controller = new AuthController();
 
-		if ($_SERVER["REQUEST_METHOD"] === "POST")
-		{
-			switch ($action) {
-				case "login":
-					$controller->login();
-					break;
-				case "logout":
-					$controller->logout();
-					break;
-				case "register":
-					$controller->register();
-					break;
-			}
-		}
+                $action = $segments[1] ?? "login";
 
-		break;
+                if ($_SERVER["REQUEST_METHOD"] === "GET") {
+                        if ($action === "register") {
+                                $pageController->registration();
+                        }
+                }
+                else if ($_SERVER["REQUEST_METHOD"] === "POST")
+                {
+                        switch ($action) {
+                                case "login":
+                                        $controller->login();
+                                        break;
+                                case "logout":
+                                        $controller->logout();
+                                        break;
+                                case "register":
+                                        $controller->register();
+                                        break;
+                        }
+                }
 
-	case "message":
-		require "app/controller/Message.php";
+                break;
 
-		$controller = new MessagingService();
-		$action = $segments[1];
+        case "message":
+                $controller = new MessagingService();
+                $action = $segments[1] ?? "";
 
-		if ($_SERVER["REQUEST_METHOD"] === "GET")
-		{
-			switch ($action) {
-				case "getLastMsgTimestamp":
-					echo $controller->get_last_msg_timestamp();
-					break;
-			}
-		}
-		else if ($_SERVER["REQUEST_METHOD"] === "POST")
-		{
-			switch ($action) {
-				case "add":
-					$controller->add();
-					break;
-			}
-		}
+                if ($_SERVER["REQUEST_METHOD"] === "GET")
+                {
+                        switch ($action) {
+                                case "getLastMsgTimestamp":
+                                        echo $controller->get_last_msg_timestamp();
+                                        break;
+                        }
+                }
+                else if ($_SERVER["REQUEST_METHOD"] === "POST")
+                {
+                        switch ($action) {
+                                case "add":
+                                        $controller->add();
+                                        break;
+                        }
+                }
 
-		break;
+                break;
 
-	case "session":
-		require "app/controller/Session.php";
+        case "session":
+                $controller = new SessionManager();
+                $action = $segments[1] ?? "";
 
-		$controller = new SessionManager();
-		$action = $segments[1];
+                if ($_SERVER["REQUEST_METHOD"] === "POST")
+                {
+                        switch ($action) {
+                                case "chat":
+                                        $controller->update_chat($_POST["chat_id"], $_POST["chat_username"]);
+                                        break;
+                        }
+                }
 
-		if ($_SERVER["REQUEST_METHOD"] === "POST")
-		{
-			switch ($action) {
-				case "chat":
-					$controller->update_chat($_POST["chat_id"], $_POST["chat_username"]);
-					break;
-			}
-		}
+                break;
 
-	default:
-		include "app/view/home.php";
+        case "messaging":
+                $pageController->messaging();
+                break;
+
+        case "favorite":
+                $pageController->favorite();
+                break;
+
+        case "admin":
+                $pageController->admin();
+                break;
+
+        case "legal-notice":
+                $pageController->legalNotice();
+                break;
+
+        case "tos":
+                $pageController->tos();
+                break;
+
+        case "register":
+                $pageController->registration();
+                break;
+
+        default:
+                include rpath("/error/404.html");
 }
