@@ -2,7 +2,9 @@
 
 <?php
 require_once __DIR__ . "/helper.php";
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 ?>
 
 <html lang="fr">
