@@ -88,6 +88,7 @@ switch($segments[0] ?? "") {
 		}
 
 	case "":
+	case "index.php":
 		include "app/view/home.php";
 		break;
 

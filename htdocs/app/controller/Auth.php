@@ -48,7 +48,7 @@ class AuthController {
 		$stmt = $this->con->prepare("INSERT INTO User (email, username, password) VALUES (?, ?, ?)");
 		$hashed_password = password_hash($_POST["password"], PASSWORD_DEFAULT);
 		$username = htmlspecialchars($_POST["username"]);
-		$stmt->bind_param("sssi", $_POST["email"], $username, $hashed_password);
+		$stmt->bind_param("sss", $_POST["email"], $username, $hashed_password);
 		$stmt->execute();
 
 		$_SESSION["UID"] = $_POST["email"];

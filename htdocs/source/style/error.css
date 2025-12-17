@@ -1,7 +1,7 @@
 @font-face {
 	font-display: swap;
 	font-family: "DejaVu Mono";
-	src: url("/asset/font/DejaVuLGCMono.woff2");
+	src: local("DejaVu Sans Mono"), url("/asset/font/DejaVuLGCMono.woff2");
 }
 
 body {

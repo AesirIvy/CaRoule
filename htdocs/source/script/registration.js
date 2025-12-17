@@ -21,7 +21,7 @@ form.addEventListener("submit", async (event) => {
 		method: 'POST',
 		body: formData
 	});
-	const data = await response.json();
+	const data = await response.json()
 	if (data.status == "success") {
 		location.href = data.redirect;
 	} else if (data.status === "error") {

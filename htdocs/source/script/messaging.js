@@ -30,6 +30,8 @@ function leaveConversation() {
 function manageViewConflict() {
 	if (window.innerWidth > 640) {
 		if (document.getElementById("inbox").children[0].innerText == "Pas de conversation en cours") { return }
+
+		// remove button useful only on small as channel list is always opened on wide device
 		const inboxHeader = document.getElementById("inboxHeader")
 		if (inboxHeader.children[0].tagName.toLowerCase() == "button") {
 			inboxHeader.children[0].remove()
@@ -51,6 +53,11 @@ function manageViewConflict() {
 	inboxHeader.insertBefore(quitButton, inboxHeader.children[0])
 	const inputMessage = document.getElementById("inputMessage")
 	inputMessage.placeholder = "Message..."
+}
+
+function scaleHeight(element) {
+	element.style.height = 'auto'
+	element.style.height = element.scrollHeight - 5 + "px"
 }
 
 function unrollSendOption()

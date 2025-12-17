@@ -14,7 +14,10 @@ class Game {
 		this.renderer = new THREE.WebGLRenderer({ antialias: true });
 
 		this.track = new Nurburgring(this.scene)
-		this.trackView = false;
+		this.trackView = false
+		this.cameraXPos = 0
+		this.cameraYPos = 8
+		this.cameraZPos = 15
 
 		// Add car properties
 		this.car = new Koenigsegg(this.scene);
@@ -36,6 +39,26 @@ class Game {
 
 	setupInput() {
 		window.addEventListener('keydown', (event) => {
+			if (this.trackView) {
+				// TODO change key code to arrows
+				if (event.code === 'KeyA') {
+					this.cameraXPos -= 1
+				}
+				if (event.code === 'KeyD') {
+					this.cameraXPos += 1
+				}
+				if (event.code === 'KeyW') {
+					this.cameraYPos += 1
+				}
+				if (event.code === 'KeyS') {
+					this.cameraYPos -= 1
+				}
+				if (event.code === "KeyV") {
+					this.scene.remove(this.gridHelper)
+					this.scene.remove(this.axesHelper)
+					this.trackView = false;
+				}
+			}
 			if (event.code === 'ShiftLeft' || event.code === 'ShiftRight') {
 				this.keys.shift = true;
 			}
@@ -56,17 +79,11 @@ class Game {
 				this.car.shiftDown();
 			}
 			if (event.code === "KeyV") {
-				if (!this.trackView) {
-					this.scene.add(this.gridHelper)
-					this.scene.add(this.axesHelper);
-				}
-				else {
-					this.scene.remove(this.gridHelper)
-					this.scene.remove(this.axesHelper);
-				}
-				this.trackView = !this.trackView;
+				this.scene.add(this.gridHelper)
+				this.scene.add(this.axesHelper)
+				this.trackView = true;
 			}
-		});
+		})
 
 		window.addEventListener('keyup', (event) => {
 			if (event.code === 'ShiftLeft' || event.code === 'ShiftRight') {
@@ -165,7 +182,7 @@ class Game {
 		this.updateCarInfo();
 
 		if (this.trackView || !this.car.carScene) {
-			this.camera.position.set(0, 8, 15);
+			this.camera.position.set(this.cameraXPos, this.cameraYPos, this.cameraZPos);
 			this.camera.lookAt(0, 0, 0);
 		} else {
 			// Third-person camera behind and above the car
