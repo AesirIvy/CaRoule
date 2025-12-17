@@ -1,19 +1,21 @@
 @font-face {
 	font-display: swap;
 	font-family: "DejaVu Sans";
-	src: url("/asset/font/DejaVuLGCSans.woff2");
+	src: local("DejaVu Sans"), url("/asset/font/DejaVuLGCSans.woff2");
 }
 
 @media (prefers-color-scheme: dark) {
 	:root {
-		--red: lab(0 63 63);
-		--blue: lab(45 -63 -63);
+		--red: lab(5 60 60);
+		--green: lab(20 -60 0);
+		--blue: lab(45 -60 -60);
 		--front-color: silver;
 		--back-color: black;
 
 		--red-highlight: lab(0 125 125);
 		--red-x-highlight: lab(15 125 125);
 		--back-color-event: lab(5 0 0);
+		--back-color-event-alt: lab(20 0 32);
 		--back-color-event-highlight: lab(15 0 0);
 		--front-color-dim: lab(50 0 0);
 		--front-color-highlight: white;
@@ -27,6 +29,7 @@
 @media (prefers-color-scheme: light) {
 	:root {
 		--red: #e22648;
+		--green: #1ce850;
 		--blue: #1f8be4;
 		--front-color: #1C1C1C;
 		--back-color: snow;

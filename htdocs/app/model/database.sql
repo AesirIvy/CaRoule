@@ -2,7 +2,7 @@ CREATE TABLE IF NOT EXISTS User (
 	email VARCHAR(256) PRIMARY KEY,
 	username VARCHAR(64) NOT NULL,
 	password VARCHAR(256) NOT NULL,
-	pp_path VARCHAR(256) DEFAULT '/asset/image/default_pp.jpg',
+	pp_path VARCHAR(256) DEFAULT '/asset/image/default-pp.svg',
 	is_admin BOOLEAN DEFAULT FALSE,
 	is_company BOOLEAN
 );

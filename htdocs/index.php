@@ -87,6 +87,11 @@ switch($segments[0] ?? "") {
 			}
 		}
 
-	default:
+	case "":
+	case "index.php":
 		include "app/view/home.php";
+		break;
+
+	default:
+		include "error/404.php";
 }

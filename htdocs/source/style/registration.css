@@ -4,13 +4,22 @@ main {
 	flex: 1;
 }
 
+input {
+	padding: 0.25em;
+}
+
 .checkbox {
 	display: flex;
+	align-items: center;
 	gap: 1em;
 }
 
 .logo {
 	height: 8vh;
+}
+
+.indicator {
+	font-size: medium;
 }
 
 .input {
@@ -32,6 +41,10 @@ main {
 	color: var(--red-x-highlight);
 }
 
+.padded {
+	padding: 0.5em;
+}
+
 .password-label-field {
 	display: flex;
 	justify-content: space-between;
@@ -51,7 +64,6 @@ main {
 	display: flex;
 	flex-direction: column;
 	position: relative;
-	gap: 1em;
 	z-index: 2;
 
 	border-radius: 1em;
@@ -61,6 +73,10 @@ main {
 
 	background-color: var(--back-color-event);
 	font-size: 1.5em;
+}
+
+#connect-form input[type="checkbox"] {
+	margin: 0;
 }
 
 #connect-form input[type="text"], #connect-form input[type="password"] {
@@ -90,11 +106,19 @@ main {
 	margin: 0;
 }
 
+#passwordConfirmationErrorField {
+	color: var(--red);
+}
+
+#passwordConfirmationLabel {
+	border-radius: 1em;
+}
+
 #status {
 	display: none;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
 	#connect-form {
 		width: fit-content;
 	}
