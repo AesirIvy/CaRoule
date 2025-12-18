@@ -18,13 +18,12 @@ echo "</style>";
 <!--if this page need a header-->
 <?php include rpath("/source/hypertext/header.html") ?>
 
-//<div class="annonce_gauche">
-
 <main>
     <div class="haut_annonce">
         <div class = "titre">
-	        <h1 class="titre_voiture">(Voiture, marque, modèle)</h1>
-	        <p class="titre_vendeur">Vendu par (utilisateur)</p> 
+	        <h1 class="titre_voiture">Peugeot 208</h1>
+	        <strong class="titre_vendeur">Vendu par koenimail</strong><br>
+            Annonce publiée il y a 3 jours 
         </div>
         <div class="spec_carousel">
             <div class="annonce_gauche">
@@ -51,7 +50,7 @@ echo "</style>";
                     </tr>
                     <tr>
                         <th>Carburant</th>
-                        <td>Essance</td>
+                        <td>Essence</td>
                     </tr>
                     <tr>
                         <th>Boîte</td>
@@ -64,8 +63,11 @@ echo "</style>";
                 </table>
             </div>
         </div>  
-    </div>      
+    </div>    
 	<div class = "contact_desc_line">
+        <div class="boite_prix">
+            <span class="prix">7 900 €</span>
+        </div>
         <div class = "Description_encadre">
             Cette voiture contient un moteur de 18 litres, capable d'aller jusqu'à 150 km/h et a une autonomie d'environ 2 jours.<br> 
             Un compteur montrant 546 km de fait avec 4 portes et 5 sièges. Elle roule au pétrole.  
