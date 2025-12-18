@@ -15,6 +15,11 @@ body{
     line-height: 1.6;
 }
 
+main{
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
 main h1{
     font-size: 2rem;
     font-weight: 600;
@@ -28,26 +33,103 @@ main p{
     color: var(--gray-text);
 }
 
+.titre{
+    flex: 1;
+    max-width: 1100px;
+    margin-bottom: 20px;
+    padding: 0;
+    text-align: left;
+}
+
+.titre_voiture{
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.titre_vendeur{
+    color: var(--gray-text);
+    margin-bottom: 20px;
+}
+
+.haut_annonce{
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.spec_carousel{
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.tableau_spec{
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.tableau_spec th, .tableau_spec td{
+    padding: 12px 14px;
+    text-align: left;
+    font-size: 0.95rem;
+}
+
+.tableau_spec th{
+    background: #f7f9fb;
+    font-weight: 600;
+    width: 40%;
+}
+
+.tableau_spec tr:not(:last-child) {
+    border-bottom: 1px solid var(--border-light);
+}
+
+.annonce_droite{
+    flex: 1;
+}
+
+.annonce_gauche{
+    flex: 2;
+}
+
 .carousel {
+    padding: 0;
+    border: none;
     position: relative;
     width: 100%;
     max-width: 700px;
     height: 420px;
     overflow: hidden;
-    margin: 30px auto;
     border-radius: 12px;
     background: #000;
+}
+
+.carousel, .carousel * {
+    box-sizing: border-box;
 }
 
 .carousel-track {
     display: flex;
     transition: transform 0.5s ease-in-out;
+    height: 100%;
+    gap: 0;
 }
 
-.carousel img {
-    width: 700px;
-    height: 420px;
+.carousel-track img {
+    margin: 0;
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
+    flex-shrink: 0;
 }
 
 .prev, .next {
@@ -85,7 +167,7 @@ main p{
     background: white;
     gap: 20px;
     border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0, 0.05);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .contact_desc_line span{
@@ -141,5 +223,12 @@ button{
     .Bouton_contact{
         width: 100%;
         text-align: center;
+    }
+    .spec_carousel{
+        flex-direction: column;
+    }
+
+    .annonce_droite{
+        margin-top: 20px;
     }
 }

@@ -18,19 +18,53 @@ echo "</style>";
 <!--if this page need a header-->
 <?php include rpath("/source/hypertext/header.html") ?>
 
-<main>
-	<h1>(Voiture, marque, modèle)</h1>
-	<p>Vendu par (utilisateur)</p>
-	<div class="carousel">
-        <div class="carousel-track">
-            <img src="/asset/image/Voitures/voiture_1.jpg" alt="Image 1">
-            <img src="/asset/image/Voitures/voiture_2.jpg" alt="Image 2">
-            <img src="/asset/image/Voitures/voiture_3.jpg" alt="Image 3">
-        </div>
+//<div class="annonce_gauche">
 
-        <button class="prev">&#10094;</button>
-        <button class="next">&#10095;</button>
-    </div>
+<main>
+    <div class="haut_annonce">
+        <div class = "titre">
+	        <h1 class="titre_voiture">(Voiture, marque, modèle)</h1>
+	        <p class="titre_vendeur">Vendu par (utilisateur)</p> 
+        </div>
+        <div class="spec_carousel">
+            <div class="annonce_gauche">
+	            <div class="carousel">
+                    <div class="carousel-track">
+                        <img src="/asset/image/Voitures/voiture_1.jpg" alt="Image 1">
+                        <img src="/asset/image/Voitures/voiture_2.jpg" alt="Image 2">
+                        <img src="/asset/image/Voitures/voiture_3.jpg" alt="Image 3">
+                    </div>    
+
+                    <button class="prev">&#10094;</button>
+                    <button class="next">&#10095;</button>
+                </div>
+            </div>    
+            <div class="annonce_droite">        
+                <table class="tableau_spec">
+                    <tr>
+                        <th>Année</th>
+                        <td>2018</td>
+                    </tr>
+                    <tr>
+                        <th>Kilométrage</th>
+                        <td>54 600 km</td>
+                    </tr>
+                    <tr>
+                        <th>Carburant</th>
+                        <td>Essance</td>
+                    </tr>
+                    <tr>
+                        <th>Boîte</td>
+                        <td>Manuelle</td>
+                    </tr>
+                    <tr>
+                        <th>Portes</th>
+                        <td>5</td>
+                    </tr>
+                </table>
+            </div>
+        </div>  
+    </div>      
 	<div class = "contact_desc_line">
         <div class = "Description_encadre">
             Cette voiture contient un moteur de 18 litres, capable d'aller jusqu'à 150 km/h et a une autonomie d'environ 2 jours.<br> 
