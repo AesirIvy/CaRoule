@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS User (
 CREATE TABLE IF NOT EXISTS Ad (
 	id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 	seller_email VARCHAR(256) NOT NULL,
-	content TEXT,
+	description TEXT,
 	is_used BOOLEAN NOT NULL,
 	mileage INT UNSIGNED,
 	make VARCHAR(32),
@@ -26,7 +26,7 @@ CREATE TABLE IF NOT EXISTS Ad (
 	direct_CO2_emission DECIMAL, # en g/km
 	curb_weight DECIMAL, # en kg
 	fuel_type VARCHAR(32),
-	fuel_consumption DECIMAL, # en L/km
+	fuel_consumption DECIMAL, # en L/100 km
 	battery_type VARCHAR(64),
 	battery_capacity DECIMAL, # en kWh
 	electric_range SMALLINT UNSIGNED, # en km
