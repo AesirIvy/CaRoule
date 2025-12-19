@@ -1,0 +1,67 @@
+<main>
+
+<form>
+<div id="leftPart">
+	<label id="dropBox">Ajouter une image<input id="imageUploader" type="file" accept="image/*" multiple></label>
+	<div id="previewImage"></div>
+</div>
+
+<div class="part" id="centerPart">
+	<div class="group">
+		<p>Général</p>
+		<label id="brandLabel">Marque<span><input type="text" name="brand" list="carBrand"><datalist id="carBrand"></datalist></span></label>
+		<label>Boîte de vitesse
+			<span>
+				<select id="transmission" name="transmission">
+					<option>Automatique</option>
+					<option>Manuelle</option>
+				</select>
+			</span>
+		</label>
+		<label>Occasion<span><input id="occasionCheck" type="checkbox" name="used"></span></label>
+	</div>
+	<div class="group">
+		<p>Dimension</p>
+		<label>Nombre de portes<span><input class="short" type="number"></span></label>
+		<label>Nombre de place<span><input class="short" type="number"></span></label>
+		<label>Volume de coffre<span><input class="short" type="number">&nbsp;L</span></label>
+		<label>Longueur<span><input class="short" type="number">&nbsp;m</span></label>
+		<label>Largeur<span><input class="short" type="number">&nbsp;m</span></label>
+		<label>Hauteur<span><input class="short" type="number">&nbsp;m</span></label>
+		<label>Masse en service<span><input class="short" type="number">&nbsp;kg</span></label>
+	</div>
+	<div class="group">
+		<p>Spécification</p>
+		<label>Énergie
+			<span>
+				<select>
+					<option>Diesel</option>
+					<option>Électrique</option>
+					<option>Essence</option>
+					<option>Hydrogène</option>
+				</select>
+			</span>
+		</label>
+		<label>Puissance fiscale<span><input class="short" type="number"></span></label>
+		<label>Consommation<span><input class="short" type="number" step="0.1" name="consumption">&nbsp;L/100&nbsp;km</span></label>
+		<label>Émission de CO2<span><input class="short" type="number" name="direct_CO2_emission">&nbsp;g/km</span></label>
+	</div>
+	<label>Prix<span><input required type="number" name="price">&nbsp;€</span></label>
+	<input id="submitButton" type="submit" value="publier">
+</div>
+
+<div class="part">
+	<div class="group">
+		<label for="description">Description</label>
+		<textarea name="description"></textarea>
+	</div>
+	<div class="group" id="infoForOccasion">
+		<p>Occasion</p>
+		<label id="mileageLabel">Kilométrage<span><input type="number"></span></label>
+		<label>Date de première<br>mise en circulation<span><input type="date"></span></label>
+		<label>Nombre de propriétaires<span style="left: 13em;"><input class="short" type="number"></span></label>
+	</div>
+</div>
+</form>
+
+</main>
