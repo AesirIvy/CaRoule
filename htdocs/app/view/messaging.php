@@ -16,9 +16,9 @@ $chat_list = $MessagingService->get_user_chat($_SESSION["UID"]);
 <main>
 <div id="chatContainer">
 	<div id="chat">
-		<div class="chat-banner">
-			<button onclick="chatActivitySwitch('active')">Active</button>
-			<button onclick="chatActivitySwitch('inactive')">Fermée</button>
+		<div id="chatBanner">
+			<button class="selected" onclick="chatActivitySwitch(this, 'active')">Active</button>
+			<button onclick="chatActivitySwitch(this, 'inactive')">Fermée</button>
 		</div>
 		<div id="chatList">
 			<?php

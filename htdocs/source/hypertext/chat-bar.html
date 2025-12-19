@@ -15,7 +15,9 @@
 				<input id="input-video" class="included" type="file" accept="video/*" name="video" multiple>
 			</label>
 		</div>
-		<textarea id="inputMessage" class="included" rows="1" maxlength="65536" placeholder="Entrez un message"></textarea>
+		<div id="inputMessageContainer">
+			<textarea id="inputMessage" class="included" rows="1" maxlength="65536" placeholder="Entrez un message" oninput="scaleHeight(this)"></textarea>
+		</div>
 		<button type="button" onclick="sendMessage()"><img class="icon" style="transform: rotateY(0.5turn)" src="/asset/image/icon/send.svg" alt=""></button>
 	</form>
 </div>

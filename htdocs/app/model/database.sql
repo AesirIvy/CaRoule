@@ -2,7 +2,7 @@ CREATE TABLE IF NOT EXISTS User (
 	email VARCHAR(256) PRIMARY KEY,
 	username VARCHAR(64) NOT NULL,
 	password VARCHAR(256) NOT NULL,
-	pp_path VARCHAR(256) DEFAULT '/asset/image/default_pp.jpg',
+	pp_path VARCHAR(256) DEFAULT '/asset/image/default-pp.svg',
 	is_admin BOOLEAN DEFAULT FALSE,
 	is_company BOOLEAN
 );
@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS Ad (
 	seller_email VARCHAR(256) NOT NULL,
 	original_price INT UNSIGNED,
 	new_price INT UNSIGNED DEFAULT NULL,
-	content TEXT,
+	description TEXT,
 	is_used BOOLEAN NOT NULL,
 	mileage INT UNSIGNED,
 	make VARCHAR(32),
@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS Ad (
 	direct_CO2_emission DECIMAL, # en g/km
 	curb_weight DECIMAL, # en kg
 	fuel_type VARCHAR(32),
-	fuel_consumption DECIMAL, # en L/km
+	fuel_consumption DECIMAL, # en L/100 km
 	battery_type VARCHAR(64),
 	battery_capacity DECIMAL, # en kWh
 	electric_range SMALLINT UNSIGNED, # en km

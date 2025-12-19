@@ -24,14 +24,25 @@ switch($segments[0] ?? "") {
 
 		break;
 
+	case "advert":
+		require "app/controller/Advert.php";
+		$controller = new Advert();
+		$action = $segments[1];
+
+		if ($_SERVER["REQUEST_METHOD"] === "POST") {
+			switch ($action) {
+				case "add":
+					$controller->add();
+			}
+		}
+
 	case "auth":
 		require "app/controller/Auth.php";
 
 		$controller = new AuthController();
 		$action = $segments[1] ?? "login";
 
-		if ($_SERVER["REQUEST_METHOD"] === "POST")
-		{
+		if ($_SERVER["REQUEST_METHOD"] === "POST") {
 			switch ($action) {
 				case "login":
 					$controller->login();
@@ -87,6 +98,11 @@ switch($segments[0] ?? "") {
 			}
 		}
 
-	default:
+	case "":
+	case "index.php":
 		include "app/view/home.php";
+		break;
+
+	default:
+		include "error/404.php";
 }

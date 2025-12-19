@@ -98,12 +98,13 @@ class MessagingService
 	}
 
 	public function populateConv() {
+		if (session_status() === PHP_SESSION_NONE) { session_start(); }
 		if (!isset($_SESSION["chat"]["id"])) {
 			include rpath("/source/hypertext/convholder.html");
 			return;
 		}
 
-			echo "<div id='inboxHeader'>";
+		echo "<div id='inboxHeader'>";
 		$interlocutor = $this->get_interlocutor_profile($_SESSION["UID"], $_SESSION["chat"]["id"]);
 		[$class, $src] = manageProfileDisplay($interlocutor["email"], $interlocutor["pp_path"], $interlocutor["is_company"]);
 		echo "<img class='{$class}' alt='interlocutor profile picture' src='{$src}'>";
@@ -118,7 +119,7 @@ class MessagingService
 			}
 			foreach ($this->get_attachment($msg["id"], "doc") as $attachment) {
 				echo "<a download href='/user/{$msg["sender_email"]}/document/{$attachment["name"]}'>";
-				echo "<img class='icon' src='/asset/image/icon/document.svg' alt='{$attachment["name"]}'></a>";
+				echo "<img class='icon' src='dicon/document.svg' alt='{$attachment["name"]}'></a>";
 			}
 			foreach ($this->get_attachment($msg["id"], "img") as $attachment) {
 				echo "<img src='/user/{$msg["sender_email"]}/image/{$attachment["name"]}' alt='{$attachment["name"]}'>";
