@@ -97,6 +97,11 @@ switch($segments[0] ?? "") {
 					break;
 			}
 		}
+        break;
+		
+	case "recherche":
+		include "app/view/recherche.php";
+		break;
 
 	case "":
 	case "index.php":
