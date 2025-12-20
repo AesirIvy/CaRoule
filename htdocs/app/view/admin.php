@@ -3,7 +3,7 @@
 <script defer src="/source/script/admin.js"></script>
 <title>Ça Roule | Panneau d'administration</title>
 
-<?php include rpath("/source/hypertext/header.html") ?>
+<?php include rpath("/app/view/partial/header.php") ?>
 
 <main>
 <nav>

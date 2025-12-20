@@ -17,7 +17,7 @@ include $_SERVER['DOCUMENT_ROOT'] . "/app/util/global.php";
 </head>
 <body>
 
-<?php include rpath("/source/hypertext/header.html") ?>
+<?php include rpath("/app/view/partial/header.php") ?>
 
 <main>
 

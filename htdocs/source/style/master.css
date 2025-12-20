@@ -29,12 +29,17 @@
 @media (prefers-color-scheme: light) {
 	:root {
 		--red: #e22648;
-		--green: #1ce850;
+		--green: #0ca820;
 		--blue: #1f8be4;
 		--front-color: #1C1C1C;
 		--back-color: snow;
 
-		--red-highlight: lab(0 127 127);
+		--red-highlight: lab(20 100 100);
+		--red-x-highlight: lab(40 100 100);
+		--back-color-event: lab(80 0 0);
+		--back-color-event-alt: lab(80 0 32);
+		--back-color-event-highlight: lab(60 0 0);
+		--front-color-dim: lab(15 0 0);
 		--front-color-highlight: black;
 	}
 }

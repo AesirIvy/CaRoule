@@ -7,7 +7,7 @@ $controller = new AdminPanel();
 <link rel="stylesheet" href="/source/style/footer.css">
 <title>Ça Roule | Conditions générales</title>
 
-<?php include rpath("/source/hypertext/header.html") ?>
+<?php include rpath("/app/view/partial/header.php") ?>
 
 <main>
 <div>

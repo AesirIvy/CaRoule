@@ -7,7 +7,7 @@ $controller = new AdminPanel();
 <link rel="stylesheet" href="/source/style/footer.css">
 <title>Ça Roule | Mentions légales</title>
 
-<?php include rpath("/source/hypertext/header.html") ?>
+<?php include rpath("/app/view/partial/header.php") ?>
 
 <main>
 <div>
@@ -15,7 +15,7 @@ $controller = new AdminPanel();
 	<strong>Date de dernière mise à jour : 24 octobre 2025</strong>
 
 <?php
-$article_arr = $controller->get_clause("LegalNotice", -1);
+$article_arr = $controller->get_clause("Legal_Notice", -1);
 echo "<strong>Date de dernière mise à jour : {$controller->find_last_modified($article_arr)}</strong>";
 echo "</div>";
 

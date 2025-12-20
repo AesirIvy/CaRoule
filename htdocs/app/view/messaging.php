@@ -9,7 +9,7 @@ $chat_list = $MessagingService->get_user_chat($_SESSION["UID"]);
 <link rel="stylesheet" href="/source/style/messaging.css">
 <script async src="/source/script/messaging.js"></script>
 
-<?php include rpath("/source/hypertext/header.html") ?>
+<?php include rpath("/app/view/partial/header.php") ?>
 
 <title>ÇaRoule | Messagerie</title>
 

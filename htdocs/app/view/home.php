@@ -11,7 +11,7 @@
 <title>Ça Roule | Page d'accueil</title>
 
 <?php
-include rpath("/source/hypertext/header.html");
+include rpath("/app/view/partial/header.php");
 include rpath("/source/hypertext/cover.html");
 ?>
 

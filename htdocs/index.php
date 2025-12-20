@@ -98,6 +98,11 @@ switch($segments[0] ?? "") {
 			}
 		}
 
+	case "page":
+		$type = "list";
+		include "app/controller/Forum.php";
+		break;
+
 	case "":
 	case "index.php":
 		include "app/view/home.php";

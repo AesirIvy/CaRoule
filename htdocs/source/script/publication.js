@@ -9,17 +9,15 @@ async function populateBrand() {
 	}
 }
 
-const submitButton = document.getElementById("submitButton")
-submitButton.addEventListener("submit", async (event) => {
+const form = document.getElementById("form")
+form.addEventListener("submit", async (event) => {
 	event.preventDefault()
 	const formData = new FormData(event.target);
 	const response = await fetch("/advert/add", {
 		method: "POST",
 		body: formData
-	});
-	console.log(await response.text())
-	// redirect to the advert
-	// location.reload();
+	})
+	location.href = "/app/view/ad.php"
 })
 
 window.onload = populateBrand()

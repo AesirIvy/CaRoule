@@ -11,7 +11,7 @@ echo "</style>";
 
 <title>Ça Roule | Annonce de voiture</title>
 
-<?php include rpath("/source/hypertext/header.html") ?>
+<?php include rpath("/app/view/partial/header.php") ?>
 
 <main>
 <?php if ($ad): ?>
@@ -20,12 +20,12 @@ echo "</style>";
 
     <div class="carousel">
         <div class="carousel-track">
-            <?php 
+            <?php
             $images = $ad['images'] ?? [];
             foreach ($images as $img): ?>
                 <img src="<?= htmlspecialchars($img) ?>" alt='image annonce'>
             <?php endforeach; ?>
-        </div>        
+        </div>
         <button class="prev">&#10094;</button>
         <button class="next">&#10095;</button>
     </div>
@@ -38,10 +38,10 @@ echo "</style>";
         <form method="POST">
             <button class="Bouton_contact">Contacter</button>
         </form>
-    </div>  
+    </div>
 <?php else: ?>
     <p>L'annonce n'existe pas.</p>
-<?php endif; ?>  
+<?php endif; ?>
 </main>
 
 <?php include rpath("/source/hypertext/footer.html") ?>

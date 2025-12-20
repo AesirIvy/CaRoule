@@ -7,7 +7,7 @@ require_once rpath("/app/controller/Account.php");
 <script async src="/source/script/account.js"></script>
 <title>Ça Roule | Compte</title>
 
-<?php include rpath("/source/hypertext/header.html") ?>
+<?php include rpath("/app/view/partial/header.php") ?>
 
 <?php
 $AccountManager = new AccountManager();

@@ -25,10 +25,12 @@
 
 	border-radius: 1em;
 	padding: 0.5em;
+
+	background-color: var(--red);
 }
 
 .main-utility button:hover {
-	background-color: var(--red);
+	background-color: var(--red-highlight);
 }
 
 .search-form {

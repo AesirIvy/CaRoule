@@ -18,16 +18,6 @@ $ini = parse_ini_file(rpath("/config.ini"));
 if ($ini["debug"]) {
 	include rpath("/source/style/debug.css");
 }
-
-if (isset($_SESSION["UID"])) {
-	echo PHP_EOL, "
-.user-only { display: flex }
-.guess-only { display: none !important; }";
-} else {
-	echo PHP_EOL, "
-.user-only { display: none !important; }
-.guess-only { display: flex }";
-}
 ?>
 </style>
 

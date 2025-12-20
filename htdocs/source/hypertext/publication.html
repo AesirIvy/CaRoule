@@ -1,6 +1,6 @@
 <main>
 
-<form>
+<form id="form">
 <div id="leftPart">
 	<label id="dropBox">Ajouter une image<input id="imageUploader" type="file" accept="image/*" multiple></label>
 	<div id="previewImage"></div>
@@ -9,7 +9,8 @@
 <div class="part" id="centerPart">
 	<div class="group">
 		<p>Général</p>
-		<label id="brandLabel">Marque<span><input type="text" name="brand" list="carBrand"><datalist id="carBrand"></datalist></span></label>
+		<label id="brandLabel">Marque<span><input required type="text" name="brand" list="carBrand"><datalist id="carBrand"></datalist></span></label>
+		<label required>Modèle<span><input required type="text" name="model"></span></label>
 		<label>Boîte de vitesse
 			<span>
 				<select id="transmission" name="transmission">
@@ -46,14 +47,14 @@
 		<label>Consommation<span><input class="short" type="number" step="0.1" name="consumption">&nbsp;L/100&nbsp;km</span></label>
 		<label>Émission de CO2<span><input class="short" type="number" name="direct_CO2_emission">&nbsp;g/km</span></label>
 	</div>
-	<label>Prix<span><input required type="number" name="price">&nbsp;€</span></label>
-	<input id="submitButton" type="submit" value="publier">
+	<label>Prix<span><input required type="number" name="original_price">&nbsp;€</span></label>
+	<input id="submitButton" type="submit" method="POST" value="publier">
 </div>
 
 <div class="part">
 	<div class="group">
 		<label for="description">Description</label>
-		<textarea name="description"></textarea>
+		<textarea required name="description" rows="8"></textarea>
 	</div>
 	<div class="group" id="infoForOccasion">
 		<p>Occasion</p>
