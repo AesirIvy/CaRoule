@@ -3,10 +3,44 @@ require_once $_SERVER["DOCUMENT_ROOT"] . "/app/util/helper.php";
 
 class DatabaseManager {
 	private $con;
+	private $table;
 
-	public function __construct() {
+	public function __construct($table) {
 		if (session_status() === PHP_SESSION_NONE) { session_start(); }
 		$ini = parse_ini_file(rpath("/config.ini"));
 		$this->con = new mysqli($ini["servername"], $ini["username"], $ini["password"], $ini["dbname"]);
+		$this->table = $table;
+	}
+
+	public function delete($column, $value) {
+		$stmt = $this->con->prepare("DELETE FROM {$this->table} WHERE {$column} = ?");
+		$stmt->bindParam("i", $id);
+	}
+
+	public function insert($values) {
+		switch ($this->table) {
+			case "Forum_Topic":
+			$stmt = $this->con->prepare("INSERT INTO {$this->table} (title, author_email) VALUES (?, ?)");
+			$stmt->bind_param("ss", $values[0], $values[1]);
+			break;
+
+			case "Forum_Response":
+			$stmt = $this->con->prepare("INSERT INTO {$this->table} (content, topic_id, author_email) VALUES (?, ?, ?)");
+			$stmt->bind_param("sis", $values[0], $values[1], $values[2]);
+			break;
+		}
+		$stmt->execute();
+	}
+
+	public function select($target, $value=NULL) {
+		if ($target === "all") {
+			$stmt = $this->con->prepare("SELECT * FROM {$this->table}");
+		} else {
+			$stmt = $this->con->prepare("SELECT * FROM {$this->table} WHERE {$target} = ?");
+			$param = is_int($value) ? "i" : "s";
+			$stmt->bind_param($param, $value);
+		}
+		$stmt->execute();
+		return $stmt->get_result();
 	}
 }

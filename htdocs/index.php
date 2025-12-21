@@ -99,8 +99,12 @@ switch($segments[0] ?? "") {
 		}
 
 	case "page":
-		$type = "list";
-		include "app/controller/Forum.php";
+		$page = $segments[1];
+		switch ($page) {
+			case "forum":
+				include "app/controller/Forum.php";
+				break;
+		}
 		break;
 
 	case "":

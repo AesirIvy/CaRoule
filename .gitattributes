@@ -1,3 +1,4 @@
 htdocs/extra/asset/** linguist-vendored
 htdocs/extra/three/** linguist-vendored
 htdocs/extern/** linguist-vendored
+ISEP/** linguist-vendored
