@@ -43,4 +43,12 @@ class DatabaseManager {
 		$stmt->execute();
 		return $stmt->get_result();
 	}
+
+	public function update($field, $datum, $target, $value) {
+		$stmt = $this->con->prepare("UPDATE {$this->table} SET {$field} = ? WHERE {$target} = ?");
+		$param = is_int($datum) ? "i" : "s";
+		$param = $param . (is_int($value) ? "i" : "s");
+		$stmt->bind_param($param, $datum, $value);
+		$stmt->execute();
+	}
 }

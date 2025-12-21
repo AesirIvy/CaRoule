@@ -110,7 +110,7 @@ async function sendMessage()
 
 async function syncChatSession(chatID, chatUsername)
 {
-	await fetch("/session/chat", {
+	await fetch("/message/chat", {
 		method: "POST",
 		headers: {"Content-Type": "application/x-www-form-urlencoded"},
 		body: `chat_id=${chatID}&chat_username=${chatUsername}`

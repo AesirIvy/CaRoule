@@ -21,7 +21,7 @@ then add those lines in `.../xampp/apache/conf/extra/httpd-vhost.conf`
 ```
 And also remember to modify `config.ini` depending on your setup.
 
-Create a new database or reset the old one with `localhost:<your port>/app/model/database.php`
+Create a new database or reset the old one with `localhost:<your port>/app/model/init_database.php`
 
 ## Project Structure
 
