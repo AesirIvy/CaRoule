@@ -1,284 +1,264 @@
 :root{
-    --blue-main: #2fa4e7;
-    --blue-dark: #1b6fa8;
-    --red-main: #e53935;
-    --black-main: #1a1a1a;
-    --gray-text: #555;
-    --gray-light: #f4f6f8;
-    --border-light: #ddd;
-}
-
-body{
-    font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
-    color: var(--black-main);
-    background-color: var(--gray-light);
-    line-height: 1.6;
-}
-
-main{
-    max-width: 1100px;
-    margin: 30px auto;
+	--blue-main: #2fa4e7;
+	--blue-dark: #1b6fa8;
+	--red-main: #e53935;
+	--black-main: #1a1a1a;
+	--gray-text: #555;
+	--gray-light: #f4f6f8;
+	--border-light: #ddd;
 }
 
 main h1{
-    font-size: 2rem;
-    font-weight: 600;
-    margin: 20px auto 5px;
-    max-width: 1100px;
-}
-
-main p{
-    max-width: 1100px;
-    margin: 0 auto 20px;
-    color: var(--gray-text);
+	font-size: 2rem;
+	font-weight: 600;
+	margin: 20px auto 5px;
+	max-width: 1100px;
 }
 
 .titre{
-    flex: 1;
-    max-width: 1100px;
-    margin-bottom: 20px;
-    padding: 0;
-    text-align: left;
+	flex: 1;
+	max-width: 1100px;
+	margin-bottom: 20px;
+	padding: 0;
+	text-align: left;
 }
 
 .titre_voiture{
-    font-size: 2rem;
-    font-weight: 600;
-    margin-bottom: 5px;
+	font-size: 2rem;
+	font-weight: 600;
+	margin-bottom: 5px;
 }
 
 .titre_vendeur{
-    color: var(--gray-text);
-    margin-bottom: 20px;
+	color: var(--gray-text);
+	margin-bottom: 20px;
 }
 
 .haut_annonce{
-    max-width: 1100px;
-    margin: 30px auto;
-    padding: 0 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
+	max-width: 1100px;
+	margin: 30px auto;
+	padding: 0 20px;
+	display: flex;
+	flex-direction: column;
+	gap: 25px;
 }
 
 .spec_carousel{
-    display: flex;
-    gap: 40px;
-    align-items: flex-start;
+	display: flex;
+	gap: 40px;
+	align-items: flex-start;
 }
 
 .tableau_spec{
-    width: 100%;
-    border-collapse: collapse;
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+	width: 100%;
+	border-collapse: collapse;
+	background: var(--back-color-event-highlight);
+	border-radius: 12px;
+	overflow: hidden;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .tableau_spec th, .tableau_spec td{
-    padding: 12px 14px;
-    text-align: left;
-    font-size: 0.95rem;
+	padding: 12px 14px;
+	text-align: left;
+	font-size: 0.95rem;
 }
 
 .tableau_spec th{
-    color: #444;
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    background: #f7f9fb;
-    font-weight: 600;
-    width: 40%;
+	color: var(--front-color);
+	font-size: 0.85rem;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	background: var(--back-color-event);
+	font-weight: 600;
+	width: 40%;
 }
 
 .tableau_spec td{
-    font-weight: 500;
+	font-weight: 500;
 }
 
 .tableau_spec tr:not(:last-child) {
-    border-bottom: 1px solid var(--border-light);
+	border-bottom: 1px solid var(--border-light);
 }
 
 .tableau_spec tr:hover{
-    background: #f9fbfc;
+	background: #f9fbfc;
 }
 
 .annonce_droite{
-    flex: 1;
+	flex: 1;
 }
 
 .annonce_gauche{
-    flex: 2;
+	flex: 2;
 }
 
 .carousel {
-    padding: 0;
-    border: none;
-    position: relative;
-    width: 100%;
-    max-width: 700px;
-    height: 420px;
-    overflow: hidden;
-    border-radius: 12px;
-    background: #000;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+	padding: 0;
+	border: none;
+	position: relative;
+	width: 100%;
+	max-width: 700px;
+	height: 420px;
+	overflow: hidden;
+	border-radius: 12px;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
 }
 
 .carousel, .carousel * {
-    box-sizing: border-box;
+	box-sizing: border-box;
 }
 
 .carousel-track {
-    display: flex;
-    transition: transform 0.5s ease-in-out;
-    height: 100%;
-    gap: 0;
+	display: flex;
+	transition: transform 0.5s ease-in-out;
+	height: 100%;
+	gap: 0;
 }
 
 .carousel-track img {
-    margin: 0;
-    flex: 0 0 100%;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    flex-shrink: 0;
+	margin: 0;
+	flex: 0 0 100%;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	flex-shrink: 0;
 }
 
 .prev, .next {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background: rgba(0, 0, 0, 0.6);
-    color: white;
-    border: none;
-    padding: 12px;
-    cursor: pointer;
-    width: 44px;
-    height: 44px;
-    font-size: 18px;
-    border-radius: 50%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	background: var(--back-color-event);
+	color: var(--front-color);
+	border: none;
+	padding: 12px;
+	cursor: pointer;
+	width: 44px;
+	height: 44px;
+	font-size: 18px;
+	border-radius: 50%;
 }
 
 .prev { left: 10px; }
 .next { right: 10px; }
 .prev:hover, .next:hover{
-    background: rgba(0, 0, 0, 0.8);
+	background: rgba(0, 0, 0, 0.8);
 }
 
 .carousel button:hover{
-    transform: scale(1.05);
+	transform: scale(1.05);
 }
 
 .contact_desc_line{
-    position: relative;
-    display: flex;
-    flex-wrap: wrap;
-    flex-direction: column;
-    width: 100%;
-    max-width: 1100px;
-    margin: 30px auto;
-    justify-content: space-between;
-    align-items: stretch;
-    white-space: normal;
-    padding: 20px;
-    background: white;
-    gap: 20px;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	flex-direction: column;
+	width: 100%;
+	max-width: 1100px;
+	margin: 30px auto;
+	justify-content: space-between;
+	align-items: stretch;
+	white-space: normal;
+	padding: 20px;
+	background: var(--back-color-event);
+	gap: 20px;
+	border-radius: 12px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .contact_desc_line::before{
-    content: "";
-    position: absolute;
-    top: -15px;
-    left: 0;
-    width: 100%;
-    height: 1px;
-    background: var(--border-light);
+	content: "";
+	position: absolute;
+	top: -15px;
+	left: 0;
+	width: 100%;
+	height: 1px;
+	background: var(--border-light);
 }
 
 .contact_desc_line span{
-    background: #e9eef5;
-    padding: 6px 12px;
-    border-radius: 6px;
-    font-size: 0.9rem;
-}
-
-.boite_prix{
-    width: 100%;
+	background: var(--back-color-event-highlight);
+	padding: 6px 12px;
+	border-radius: 6px;
+	font-size: medium;
 }
 
 .prix{
-    display: inline-block;
-    font-size: clamp(2.6rem, 4vw, 3.2rem);
-    font-weight: 900;
-    color: var(--red-main);
-    margin-bottom: 10px;
-    line-height: 1.1;
+	display: inline-block;
+	font-size: clamp(2.6rem, 4vw, 3.2rem);
+	font-weight: 900;
+	color: var(--red-main);
+	margin-bottom: 10px;
+	line-height: 1.1;
+	width: fit-content;
 }
 
 .Description_encadre{
-    border: 1px solid var(--border-light);
-    border-radius: 8px;
-    padding: 16px 18px;
-    font-size: 0.95rem;
-    color: #333;
-    background: #fafafa;
-    flex: 1 1 0;
-    min-width:0;
-    white-space: normal;
-    max-width: 900px;
+	border: 1px solid var(--border-light);
+	border-radius: 8px;
+	padding: 16px 18px;
+	font-size: 0.95rem;
+	color: var(--front-color);
+	background: var(--back-color-event-highlight);
+	flex: 1 1 0;
+	min-width:0;
+	white-space: normal;
 }
 
 .Bouton_contact{
-    align-self: flex-end;
-    margin-left: auto;
-    flex: 0 0 auto;
-    background-color: var(--blue-main);
-    color: white;
-    border: none;
-    border-radius: 30px;
-    padding: 14px 26px;
-    margin-top: 15px;
-    font-size: 1.1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.3s;
-    box-shadow: 0 4px 10px rgba(47, 164, 231, 0.3);
+	align-self: flex-end;
+	margin-left: auto;
+	flex: 0 0 auto;
+	background-color: var(--blue-main);
+	color: white;
+	border: none;
+	border-radius: 30px;
+	padding: 14px 26px;
+	margin-top: 15px;
+	font-size: 1.1rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background 0.3s;
+	box-shadow: 0 4px 10px rgba(47, 164, 231, 0.3);
 }
 
 .Bouton_contact:hover {
-    background-color: var(--blue-dark);
-    transform: translateY(-1px);
+	background-color: var(--blue-dark);
+	transform: translateY(-1px);
 }
 
 button{
-    transition: background 0.2s ease, transform 0.2s ease;
+	transition: background 0.2s ease, transform 0.2s ease;
 }
 
 @media (max-width: 768px){
-    .contact_desc_line{
-        flex-direction: column;
-        align-items: stretch;
-    }
+	.contact_desc_line{
+		flex-direction: column;
+		align-items: stretch;
+	}
 
-    .Bouton_contact{
-        width: 100%;
-        text-align: center;
-    }
-    .spec_carousel{
-        flex-direction: column;
-    }
+	.Bouton_contact{
+		width: 100%;
+		text-align: center;
+	}
+	.spec_carousel{
+		flex-direction: column;
+	}
 
-    .annonce_droite{
-        margin-top: 20px;
-    }
+	.annonce_droite{
+		margin-top: 20px;
+	}
 }
 
 @media (min-width: 1024px){
-    .annonce_droite{
-        position: sticky;
-        top: 100px;
-    }
+	.annonce_droite{
+		position: sticky;
+		top: 100px;
+	}
 }

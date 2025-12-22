@@ -86,15 +86,6 @@ switch($segments[0] ?? "") {
 
 		break;
 
-	case "page":
-		$page = $segments[1];
-		switch ($page) {
-			case "forum":
-				include "app/controller/Forum.php";
-				break;
-		}
-		break;
-
 	case "":
 	case "index.php":
 		include "app/view/home.php";

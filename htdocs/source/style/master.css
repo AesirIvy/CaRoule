@@ -8,12 +8,13 @@
 	:root {
 		--red: lab(5 60 60);
 		--green: lab(20 -60 0);
-		--blue: lab(45 -60 -60);
+		--blue: lab(30 -60 -60);
 		--front-color: silver;
 		--back-color: black;
 
 		--red-highlight: lab(0 125 125);
 		--red-x-highlight: lab(15 125 125);
+		--blue-highlight: lab(45 -60 -60);
 		--back-color-event: lab(5 0 0);
 		--back-color-event-alt: lab(20 0 32);
 		--back-color-event-highlight: lab(15 0 0);
@@ -65,7 +66,7 @@ main {
 }
 
 a {
-	color: var(--blue);
+	color: var(--blue-highlight);
 	text-decoration: none;
 }
 

@@ -31,11 +31,4 @@ class Advert {
 			);
 		$stmt->execute();
 	}
-
-	public function get($id) {
-		$stmt = $this->con->prepare("SELECT * FROM Ad WHERE id = ?");
-		$stmt->bind_param("i", $id);
-		$stmt->execute();
-		return $stmt->get_result()->fetch_assoc();
-	}
 }

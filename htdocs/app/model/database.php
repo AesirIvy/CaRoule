@@ -12,9 +12,11 @@ class DatabaseManager {
 		$this->table = $table;
 	}
 
-	public function delete($column, $value) {
-		$stmt = $this->con->prepare("DELETE FROM {$this->table} WHERE {$column} = ?");
-		$stmt->bindParam("i", $id);
+	public function delete($target, $value) {
+		$stmt = $this->con->prepare("DELETE FROM {$this->table} WHERE {$target} = ?");
+		$param = is_int($value) ? "i" : "s";
+		$stmt->bind_param($param, $value);
+		$stmt->execute();
 	}
 
 	public function insert($values) {
@@ -33,10 +35,16 @@ class DatabaseManager {
 	}
 
 	public function select($target, $value=NULL) {
-		if ($target === "all") {
-			$stmt = $this->con->prepare("SELECT * FROM {$this->table}");
+		if ($this->table == "Favorite" || $this->table == "Picture") {
+			$join = "INNER JOIN Ad ON ad_id = Ad.id";
 		} else {
-			$stmt = $this->con->prepare("SELECT * FROM {$this->table} WHERE {$target} = ?");
+			$join = "";
+		}
+
+		if ($target === "all") {
+			$stmt = $this->con->prepare("SELECT * FROM {$this->table} {$join}");
+		} else {
+			$stmt = $this->con->prepare("SELECT * FROM {$this->table} {$join} WHERE {$target} = ?");
 			$param = is_int($value) ? "i" : "s";
 			$stmt->bind_param($param, $value);
 		}
