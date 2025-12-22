@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 
 <?php
-require_once "helper.php";
 session_start();
+require_once "helper.php";
 ?>
 
 <html lang="fr">

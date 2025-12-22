@@ -39,7 +39,7 @@ main {
 }
 
 .included {
-	border: 0;
+	border: none;
 }
 
 .selected {

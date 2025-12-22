@@ -30,6 +30,11 @@ class DatabaseManager {
 			$stmt = $this->con->prepare("INSERT INTO {$this->table} (content, topic_id, author_email) VALUES (?, ?, ?)");
 			$stmt->bind_param("sis", $values[0], $values[1], $values[2]);
 			break;
+
+			case "User":
+			$stmt = $this->con->prepare("INSERT INTO {$this->table} (email, username, password) VALUES (?, ?, ?)");
+			$stmt->bind_param("sss", $values[0], $values[1], $values[2]);
+			break;
 		}
 		$stmt->execute();
 	}
@@ -50,6 +55,10 @@ class DatabaseManager {
 		}
 		$stmt->execute();
 		return $stmt->get_result();
+	}
+
+	public function select_ordered($target) {
+		return $this->con->query("SELECT * FROM {$this->table} ORDER BY {$target}");
 	}
 
 	public function update($field, $datum, $target, $value) {

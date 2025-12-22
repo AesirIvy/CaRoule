@@ -1,21 +1,19 @@
 <?php
 require_once $_SERVER["DOCUMENT_ROOT"] . "/app/util/helper.php";
+require_once rpath("/app/model/database.php");
 
 class AuthController {
 	private $con;
+	private $dbman;
 
 	public function __construct() {
 		if (session_status() === PHP_SESSION_NONE) { session_start(); }
-		$ini = parse_ini_file(rpath("/config.ini"));
-		$this->con = new mysqli($ini["servername"], $ini["username"], $ini["password"], $ini["dbname"]);
+		$this->dbman = new DatabaseManager("User");
 	}
 
 	public function login() {
 		header("Content-Type: application/json");
-		$stmt = $this->con->prepare("SELECT password FROM User WHERE email = ?");
-		$stmt->bind_param("s", $_POST["email"]);
-		$stmt->execute();
-		$res = $stmt->get_result();
+		$res = $this->dbman->select("email", $_POST["email"]);
 		if (!$res->num_rows) {
 			exit(json_encode(["status" => "error", "message" => "Identifiants non valides"]));
 		}
@@ -37,19 +35,14 @@ class AuthController {
 
 	public function register() {
 		header("Content-Type: application/json");
-		$stmt = $this->con->prepare("SELECT email FROM User WHERE email = ?");
-		$stmt->bind_param("s", $_POST["email"]);
-		$stmt->execute();
-		$res = $stmt->get_result();
-
+		$res = $this->dbman->select("email", $_POST["email"]);
 		if ($res->num_rows) {
 			exit(json_encode(["status" => "error", "message" => "Identifiants existant, veuillez-vous connecter."]));
 		}
-		$stmt = $this->con->prepare("INSERT INTO User (email, username, password) VALUES (?, ?, ?)");
+
 		$hashed_password = password_hash($_POST["password"], PASSWORD_DEFAULT);
 		$username = htmlspecialchars($_POST["username"]);
-		$stmt->bind_param("sss", $_POST["email"], $username, $hashed_password);
-		$stmt->execute();
+		$stmt = $this->dbman->insert([$_POST["email"], $username, $hashed_password]);
 
 		$_SESSION["UID"] = $_POST["email"];
 		exit(json_encode(["status" => "success", "redirect" => "/app/view/account.php"]));
