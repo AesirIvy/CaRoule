@@ -138,6 +138,11 @@ class MessagingService
 		echo "</div>";
 	}
 
+	public function update_chat() {
+		if (session_status() === PHP_SESSION_NONE) { session_start(); }
+		$_SESSION["chat"] = ["id" => $_POST["chat_id"], "username" => $_POST["chat_username"]];
+	}
+
 	private function appendFile($type, $folder) {
 		if (empty($_FILES[$type]['name'][0])) { return; }
 

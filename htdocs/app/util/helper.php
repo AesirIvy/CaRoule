@@ -7,6 +7,11 @@ function console_log($data) {
 	$output = $data;
 	if (is_array($output)) {
 		$output = json_encode($output);
+	} else if (is_a($data, "mysqli_result")) {
+		$output = "";
+		foreach ($data as $datum) {
+			$output += $datum;
+		}
 	}
 	echo "<script>console.log('{$output}');</script>";
 }

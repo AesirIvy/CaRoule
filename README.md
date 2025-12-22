@@ -21,7 +21,7 @@ then add those lines in `.../xampp/apache/conf/extra/httpd-vhost.conf`
 ```
 And also remember to modify `config.ini` depending on your setup.
 
-Create a new database or reset the old one with `localhost:<your port>/app/model/database.php`
+Create a new database or reset the old one with `localhost:<your port>/app/model/init_database.php`
 
 ## Project Structure
 
@@ -48,16 +48,13 @@ The `app` follow the MVC pattern:
 ```php
 <?php
 require_once $_SERVER["DOCUMENT_ROOT"] . "/app/util/global.php";
-
-// if this page need a controller:
-require_once rpath(path_to_a_controller);
-
-echo "<style>";
-// if footer.html has been included
-include rpath("/source/style/footer.css");
-echo "</style>";
+// example of database for user
+// require_once rpath("/app/model/database.php");
+// $user_dbman = new DatabaseManager("User");
 ?>
 
+<!-- if footer.html has been included -->
+<link rel="stylesheet" href="/source/style/footer.css">
 <link rel="stylesheet" href="/source/style/this_page.css">
 <script async src="/source/script/this_page.js"></script>
 

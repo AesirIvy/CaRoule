@@ -78,22 +78,8 @@ switch($segments[0] ?? "") {
 				case "add":
 					$controller->add();
 					break;
-			}
-		}
-
-		break;
-
-	case "session":
-		require "app/controller/Session.php";
-
-		$controller = new SessionManager();
-		$action = $segments[1];
-
-		if ($_SERVER["REQUEST_METHOD"] === "POST")
-		{
-			switch ($action) {
 				case "chat":
-					$controller->update_chat($_POST["chat_id"], $_POST["chat_username"]);
+					$controller->update_chat();
 					break;
 			}
 		}
@@ -101,6 +87,8 @@ switch($segments[0] ?? "") {
 		
 	case "recherche":
 		include "app/view/recherche.php";
+		break;
+
 		break;
 
 	case "":

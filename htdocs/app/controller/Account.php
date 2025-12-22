@@ -1,38 +1,22 @@
 <?php
 require_once $_SERVER["DOCUMENT_ROOT"] . "/app/util/helper.php";
+require_once rpath("/app/model/database.php");
 
-class AccountManager
-{
-	private $con;
+class AccountManager {
+	private $db_man;
 
-	public function __construct()
-	{
+	public function __construct() {
 		if (session_status() === PHP_SESSION_NONE) { session_start(); }
-		$ini = parse_ini_file(rpath("/config.ini"));
-		$this->con = new mysqli($ini["servername"], $ini["username"], $ini["password"], $ini["dbname"]);
+		$this->db_man = new DatabaseManager("User");
 	}
 
-	public function get_account_info()
-	{
-		$stmt = $this->con->prepare("SELECT * FROM User WHERE email = ?");
-		$stmt->bind_param("s", $_SESSION["UID"]);
-		$stmt->execute();
-		return $stmt->get_result()->fetch_assoc();
+	public function get_account_info() {
+		$res = $this->db_man->select("email", $_SESSION["UID"]);
+		return $res->fetch_assoc();
 	}
 
-	public function get_ad_count()
-	{
-		$stmt = $this->con->prepare("SELECT COUNT (*) FROM Ad WHERE seller_email = ?");
-		$stmt->bind_param("s", $_SESSION["UID"]);
-		$stmt->execute();
-		return $stmt->get_result()->fetch_assoc();
-	}
-
-	public function modify_account_info($field, $datum)
-	{
-		$stmt = $this->con->prepare("UPDATE USER SET {$field} = ? WHERE email = ?");
-		$stmt->bind_param("ss", $datum, $_SESSION["UID"]);
-		$stmt->execute();
+	public function modify_account_info($field, $datum) {
+		$this->db_man->update($field, $datum, "email", $_SESSION["UID"]);
 	}
 
 	public function pp() {
@@ -50,8 +34,6 @@ class AccountManager
 				}
 			}
 		}
-		$stmt = $this->con->prepare("UPDATE User SET pp_path = ? WHERE email = ?");
-		$stmt->bind_param("ss", $uploaded_file, $_SESSION["UID"]);
-		$stmt->execute();
+		$this->db_man->update("pp_path", $uploaded_file, "email", $_SESSION["UID"]);
 	}
 }
