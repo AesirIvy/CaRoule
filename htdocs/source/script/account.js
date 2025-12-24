@@ -11,7 +11,7 @@ async function sendModification(field) {
 		editProfile(field);
 		return;
 	}
-	await fetch("/account/modify", {
+	await fetch("/app/controller/account.php?action=modify", {
 		method: "POST",
 		headers: {"Content-Type": "application/x-www-form-urlencoded"},
 		body: `field=${field}&datum=${datum}`
@@ -51,7 +51,7 @@ document.getElementById("inputProfilePicture").addEventListener("change", async 
 	if (file) {
 		const formData = new FormData();
 		formData.append("img", file);
-		const response = await fetch("/account/pp", {
+		await fetch("/app/controller/account.php?action=change_pp", {
 			method: "POST",
 			body: formData
 		});

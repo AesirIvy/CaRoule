@@ -146,9 +146,6 @@ class MessagingService
 	private function appendFile($type, $folder) {
 		if (empty($_FILES[$type]['name'][0])) { return; }
 
-		$user_dir = "user/{$_SESSION['UID']}";
-		if (!is_dir("{$user_dir}/{$folder}")) { mkdir("{$user_dir}/{$folder}", 0775, true); }
-
 		foreach ($_FILES[$type]['tmp_name'] as $key => $tmp_name) {
 			if ($_FILES[$type]['error'][$key] !== UPLOAD_ERR_OK) { continue; }
 			$file_name = uniqid(more_entropy: true) . '_' . $_FILES[$type]['name'][$key];

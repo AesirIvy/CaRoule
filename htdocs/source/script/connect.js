@@ -61,7 +61,7 @@ function logout() {
 	form.setAttribute("id", "connect-form");
 	form.setAttribute("method", "POST");
 	form.innerHTML = `
-	<a class="input" href="/app/view/account.php">Gérer</a>
+	<a class="input" href="/app/controller/account.php">Gérer</a>
 	<input type="submit" name="logout" value="Se déconnecter">
 	<button type="button" onclick="quitForm()">Annuler</button>
 	`

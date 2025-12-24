@@ -1,28 +1,17 @@
 <?php
-require_once $_SERVER["DOCUMENT_ROOT"] . "/app/util/helper.php";
+require_once $_SERVER["DOCUMENT_ROOT"] . "/app/util/global.php";
 require_once rpath("/app/model/database.php");
 
-class AccountManager {
-	private $db_man;
+if (session_status() === PHP_SESSION_NONE) { session_start(); }
+$user_dbman = new DatabaseManager("User");
 
-	public function __construct() {
-		if (session_status() === PHP_SESSION_NONE) { session_start(); }
-		$this->db_man = new DatabaseManager("User");
+if (isset($_GET["action"])) {
+	if ($_GET["action"] == "modify") {
+		$user_dbman->update($_POST["field"], $_POST["datum"], "email", $_SESSION["UID"]);
+		exit();
 	}
 
-	public function get_account_info() {
-		$res = $this->db_man->select("email", $_SESSION["UID"]);
-		return $res->fetch_assoc();
-	}
-
-	public function modify_account_info($field, $datum) {
-		$this->db_man->update($field, $datum, "email", $_SESSION["UID"]);
-	}
-
-	public function pp() {
-		$user_dir = "user/{$_SESSION['UID']}/";
-		if (!is_dir($user_dir . "image")) { mkdir($user_dir . "image", 0775, true); }
-
+	if ($_GET["action"] == "change_pp") {
 		$uploaded_file = "";
 
 		if (!empty($_FILES['img']['name'])) {
@@ -34,6 +23,66 @@ class AccountManager {
 				}
 			}
 		}
-		$this->db_man->update("pp_path", $uploaded_file, "email", $_SESSION["UID"]);
+		$user_dbman->update("pp_path", $uploaded_file, "email", $_SESSION["UID"]);
+		exit();
 	}
 }
+?>
+
+<link rel="stylesheet" href="/source/style/account.css">
+<script async src="/source/script/account.js"></script>
+<title>Ça Roule | Compte</title>
+
+<?php
+include rpath("/app/view/partial/header.php");
+$account = $user_dbman->select("email", $_SESSION["UID"])->fetch_assoc();
+?>
+
+<main>
+<div id="accountModView">
+	<div id="containerProfilePicture">
+		<label id="custom-pp-upload">
+			<?php
+			[$class, $src] = manageProfileDisplay($account["email"], $account["pp_path"], $account["is_company"]);
+			echo "<img class='profile-picture {$class}' alt='profile picture' src='{$src}'>";
+			?>
+			<span class="ppModLabelContainer">
+				<img id="ppModIcon" class="icon" src="/asset/image/icon/pp.svg">
+				<p id="ppModLabel">changer la photo de profile</p>
+			</span>
+			<input id="inputProfilePicture" type="file" accept="image/*" name="profile-picture">
+		</label>
+	</div>
+	<div>
+		<p class="label">Nom</p>
+		<div id="username" class="value">
+			<?php echo "<p id='current-username'>{$account["username"]}</p>" ?>
+			<button onclick="editProfile('username')"><img class="icon" src="/asset/image/icon/edit.svg" alt=""></button>
+			<form class="edit hidden" method="POST">
+				<?php echo "<input id='username-input' class='line-edit' type='text' placeholder='{$account["username"]}'>" ?>
+				<button type="button" onclick="sendModification('username')"><img class="icon" src="/asset/image/icon/check.svg" alt=""></button>
+			</form>
+		</div>
+	</div>
+	<div>
+		<p class="label">Email</p>
+		<div id="email" class="value">
+			<?php echo "<p id='current-email'>{$account["email"]}</p>" ?>
+			<button onclick="editProfile('email')"><img class="icon" src="/asset/image/icon/edit.svg" alt=""></button>
+			<form class="edit hidden" method="POST">
+				<?php echo "<input id='email-input' class='line-edit' type='text' placeholder='{$account["email"]}'>" ?>
+				<button type="button" onclick="sendModification('email')"><img class="icon" src="/asset/image/icon/check.svg" alt=""></button>
+			</form>
+		</div>
+	</div>
+</div>
+<div id="stat">
+<?php if (!$account["is_company"]) { exit(); } ?>
+	<div class="stat-field">
+		<h1>Nombre de publications</h1>
+	</div>
+	<div class="field">
+		<h1>Note moyenne</h1>
+	</div>
+</div>
+</main>

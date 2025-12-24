@@ -113,9 +113,6 @@ main h1{
 }
 
 .prev, .next {
-	display: flex;
-	justify-content: center;
-	align-items: center;
 	position: absolute;
 	top: 50%;
 	transform: translateY(-50%);
@@ -134,10 +131,6 @@ main h1{
 .next { right: 10px; }
 .prev:hover, .next:hover{
 	background: rgba(0, 0, 0, 0.8);
-}
-
-.carousel button:hover{
-	transform: scale(1.05);
 }
 
 .contact_desc_line{

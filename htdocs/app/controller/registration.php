@@ -49,6 +49,12 @@ if (isset($_GET["action"])) {
 		if ($_POST["code"] == $_SESSION["code"]) {
 			// register
 			$stmt = $dbman->insert([$_SESSION["email"], $_SESSION["username"], $_SESSION["password"]]);
+			// create user directory
+			$user_dir = rpath("/user/{$_SESSION['UID']}");
+			foreach(["document", "image", "video"] as $folder) {
+				if (!is_dir("{$user_dir}/{$folder}")) { mkdir("{$user_dir}/{$folder}", 0775, true); }
+			}
+
 			$_SESSION["UID"] = $_SESSION["email"];
 			exit(json_encode(["status" => "success", "redirect" => "/app/view/account.php"]));
 		} else {

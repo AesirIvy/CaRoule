@@ -25,8 +25,8 @@
 					?>
 				</div>
 
-				<button class="prev">&#10094;</button>
-				<button class="next">&#10095;</button>
+				<button class="ctr prev">&lt;</button>
+				<button class="ctr next">&gt;</button>
 			</div>
 		</div>
 		<div class="annonce_droite">
