@@ -1,4 +1,12 @@
 <?php
+function send_code() {
+	$_SESSION["code"] = rand(100000, 999999);
+	$_SESSION["expire"] = time() + 300;
+	$cmd = "{$_SERVER["DOCUMENT_ROOT"]}/send_mail.py auth@caroule.fr";
+	$msg = "Veuillez ne jamais partager ce code.";
+	return shell_exec("python {$cmd} {$_SESSION["email"]} \"Code de vérification est {$_SESSION["code"]} \" \"{$msg}\" 2>&1");
+}
+
 if (isset($_GET["action"])) {
 	require_once $_SERVER["DOCUMENT_ROOT"] . "/app/model/database.php";
 	$dbman = new DatabaseManager("User");
@@ -14,11 +22,7 @@ if (isset($_GET["action"])) {
 		$_SESSION["password"] = password_hash($_POST["password"], PASSWORD_DEFAULT);
 		$_SESSION["username"] = htmlspecialchars($_POST["username"]);
 
-		$_SESSION["code"] = rand(100000, 999999);
-		$_SESSION["expire"] = time() + 300;
-		$cmd = "{$_SERVER["DOCUMENT_ROOT"]}/send_mail.py auth@caroule.fr";
-		$msg = "Veuillez ne jamais partager ce code.";
-		$result = shell_exec("python {$cmd} {$_POST["email"]} \"Code de vérification est {$_SESSION["code"]} \" {$msg} 2>&1");
+		$result = send_code();
 		if ($result) {
 			exit(json_encode(["status" => "error", "message" => $result]));
 		} else {
@@ -28,11 +32,7 @@ if (isset($_GET["action"])) {
 
 	if ($_GET["action"] == "resend_code") {
 		header("Content-Type: application/json");
-		$_SESSION["code"] = rand(100000, 999999);
-		$_SESSION["expire"] = time() + 300;
-		$cmd = "{$_SERVER["DOCUMENT_ROOT"]}/send_mail.py auth@caroule.fr";
-		$msg = "Veuillez ne jamais partager ce code.";
-		$result = shell_exec("python {$cmd} {$_SESSION["email"]} \"Code de vérification est {$_SESSION["code"]} \" {$msg} 2>&1");
+		$result = send_code();
 		if ($result) {
 			exit(json_encode(["status" => "error", "message" => $result]));
 		} else {

@@ -35,7 +35,12 @@ try:
 	with smtplib.SMTP(SMTP, PORT) as server:
 		server.sendmail(SENDER, RECEIVER, message.as_string())
 except ConnectionRefusedError:
-	email_dir = pathlib.Path("email")
+	cwd = pathlib.Path.cwd()
+	while cwd.parent.name != "htdocs":
+		if cwd.parent == cwd:
+			raise Exception("Where the fuck are you running this script?")
+		cwd = cwd.parent
+	email_dir = cwd / "email"
 	email_dir.mkdir(exist_ok=True)
 	receiver_dir = email_dir / RECEIVER
 	receiver_dir.mkdir(exist_ok=True)
