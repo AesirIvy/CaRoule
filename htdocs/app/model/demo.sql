@@ -2,8 +2,8 @@ UPDATE User
 	SET pp_path = "koenigsegg-logo.png"
 	WHERE email = "koenimail";
 
-INSERT INTO Ad (id, seller_email, is_used, make, model, original_price)
-	VALUES (1, "koenimail", TRUE, "Koenigsegg", "Agera RS", 2000000);
+INSERT INTO Ad (id, seller_email, is_used, make, model, original_price, description)
+	VALUES (1, "koenimail", TRUE, "Koenigsegg", "Agera RS", 2000000, "L'Agera RS est le summum de la polyvalence sur route et sur circuit. Elle offre des performances extrêmes et est entièrement homologuée pour la route, conforme aux normes de sécurité, aux normes d'émissions et aux exigences d'homologation dans le monde entier. Elle utilise une technologie de pointe développée dans le cadre de notre programme Koenigsegg One:1 tout en conservant toutes les fonctionnalités des modèles S et R précédents.");
 INSERT INTO Picture (ad_id, path)
 	VALUES (1, "/user/koenimail/image/koenigsegg-agera-rs.png");
 

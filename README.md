@@ -23,6 +23,9 @@ And also remember to modify `config.ini` depending on your setup.
 
 Create a new database or reset the old one with `localhost:<your port>/app/model/init_database.php`
 
+If you need to send mail, create a virutal environment `python -m venv aiosmtpd`
+and install `pip install aiosmtpd`
+
 ## Project Structure
 
 The root of the website resites inside `htdocs`.

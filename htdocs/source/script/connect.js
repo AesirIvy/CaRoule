@@ -23,7 +23,7 @@ function login() {
 	<input required type="text" name="email">\
 	<label for="login-password">Mot de passe</label>
 	<input required type="password" name="password">
-	<p>Vous n'avez pas de compte ?<br><a href="/app/view/registration.php">Créez-en un maintenant.</a></p>
+	<p>Vous n'avez pas de compte ?<br><a href="/app/controller/registration.php">Créez-en un maintenant.</a></p>
 	<input type="submit" name="login" value="Confirmer">
 	`
 	html = document.getElementsByTagName("html")[0]

@@ -10,7 +10,7 @@
 
 <div class="haut_annonce">
 	<div class = "titre">
-		<h1 class="titre_voiture"><?= $ad["make"] ?></h1>
+		<h1 class="titre_voiture"><?= "{$ad["make"]} {$ad["model"]}" ?></h1>
 		<strong class="titre_vendeur">Vendu par <?= $ad["seller_email"] ?></strong><br>
 		Annonce publiée récemment
 	</div>

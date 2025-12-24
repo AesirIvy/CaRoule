@@ -1,4 +1,4 @@
-const form = document.getElementById("connect-form");
+const form = document.getElementById("connectForm");
 form.addEventListener("submit", async (event) => {
 	event.preventDefault();
 
@@ -17,7 +17,7 @@ form.addEventListener("submit", async (event) => {
 
 	const formData = new FormData(form);
 
-	const response = await fetch("/auth/register", {
+	const response = await fetch("/app/controller/registration.php?action=send_code", {
 		method: 'POST',
 		body: formData
 	});

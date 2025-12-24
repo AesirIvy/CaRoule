@@ -6,10 +6,5 @@
 <?php include rpath("/source/hypertext/recherche.html") ?>
 
 <main>
-<nav>
-	<button class="irreversible">Modify FAQ</button>
-	<button class="irreversible">Modify ToS</button>
-</nav>
-<div id="result">
-</div>
+
 </main>

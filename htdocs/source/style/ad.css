@@ -1,15 +1,4 @@
-:root{
-	--blue-main: #2fa4e7;
-	--blue-dark: #1b6fa8;
-	--red-main: #e53935;
-	--gray-text: #555;
-	--gray-light: #f4f6f8;
-	--border-light: #ddd;
-}
-
 main h1{
-	font-size: 2rem;
-	font-weight: 600;
 	margin: 20px auto 5px;
 	max-width: 1100px;
 }
@@ -25,12 +14,10 @@ main h1{
 .titre_voiture{
 	font-size: 2rem;
 	font-weight: 600;
-	margin-bottom: 5px;
 }
 
 .titre_vendeur{
-	color: var(--gray-text);
-	margin-bottom: 20px;
+	color: var(--front-color-dim);
 }
 
 .haut_annonce{
@@ -78,11 +65,11 @@ main h1{
 }
 
 .tableau_spec tr:not(:last-child) {
-	border-bottom: 1px solid var(--border-light);
+	border-bottom: 1px solid var(--front-color-dim);
 }
 
 .tableau_spec tr:hover{
-	background: #f9fbfc;
+	background: var(--back-color-event-alt);
 }
 
 .annonce_droite{
@@ -192,7 +179,7 @@ main h1{
 	display: inline-block;
 	font-size: clamp(2.6rem, 4vw, 3.2rem);
 	font-weight: 900;
-	color: var(--red-main);
+	color: var(--red-x-highlight);
 	margin-bottom: 10px;
 	line-height: 1.1;
 	width: fit-content;
@@ -214,8 +201,8 @@ main h1{
 	align-self: flex-end;
 	margin-left: auto;
 	flex: 0 0 auto;
-	background-color: var(--blue-main);
-	color: white;
+	background-color: var(--blue);
+	color: var(--front-color-highlight);
 	border: none;
 	border-radius: 30px;
 	padding: 14px 26px;
@@ -228,7 +215,7 @@ main h1{
 }
 
 .Bouton_contact:hover {
-	background-color: var(--blue-dark);
+	background-color: var(--blue-highlight);
 	transform: translateY(-1px);
 }
 

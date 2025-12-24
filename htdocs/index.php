@@ -50,9 +50,6 @@ switch($segments[0] ?? "") {
 				case "logout":
 					$controller->logout();
 					break;
-				case "register":
-					$controller->register();
-					break;
 			}
 		}
 
@@ -83,8 +80,8 @@ switch($segments[0] ?? "") {
 					break;
 			}
 		}
-        break;
-		
+		break;
+
 	case "recherche":
 		include "app/view/recherche.php";
 		break;

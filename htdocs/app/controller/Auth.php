@@ -32,19 +32,4 @@ class AuthController {
 		session_destroy();
 		exit(json_encode(["status" => "success", "message" => "Déconnexion réussie"]));
 	}
-
-	public function register() {
-		header("Content-Type: application/json");
-		$res = $this->dbman->select("email", $_POST["email"]);
-		if ($res->num_rows) {
-			exit(json_encode(["status" => "error", "message" => "Identifiants existant, veuillez-vous connecter."]));
-		}
-
-		$hashed_password = password_hash($_POST["password"], PASSWORD_DEFAULT);
-		$username = htmlspecialchars($_POST["username"]);
-		$stmt = $this->dbman->insert([$_POST["email"], $username, $hashed_password]);
-
-		$_SESSION["UID"] = $_POST["email"];
-		exit(json_encode(["status" => "success", "redirect" => "/app/view/account.php"]));
-	}
 }

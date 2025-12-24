@@ -1,3 +1,5 @@
+aiosmtpd/*
+htdocs/email/*
 htdocs/user/*
 !htdocs/user/limail/
 !htdocs/user/koenimail/
