@@ -21,7 +21,7 @@ footer {
 }
 
 .margin-bottom {
-	margin-bottom: 1rem !important;
+	margin-bottom: 1em !important;
 }
 
 @media (max-width: 640px) {
