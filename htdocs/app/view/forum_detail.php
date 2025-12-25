@@ -1,8 +1,12 @@
-<div class="topic-detail">
-	<h2><?php echo htmlspecialchars($topic['title']); ?></h2>
+<div class="button-group">
+	<a href="/app/controller/forum.php" class="btn-back">Retour aux sujets</a>
+</div>
+
+<div class="topic">
+	<h2><?php echo $topic['title']; ?></h2>
 	<div class="topic-meta">
-		<span class="author">Par : <strong><?php echo htmlspecialchars($topic['author_email']); ?></strong></span>
-		<span class="date"><?php echo htmlspecialchars($topic['created_at']); ?></span>
+		<span class="author">Par : <strong><?php echo $topic['author_email']; ?></strong></span>
+		<span class="date"><?php echo $topic['created_at']; ?></span>
 	</div>
 </div>
 
@@ -33,19 +37,12 @@
 <hr>
 
 <h3>Ajouter une réponse</h3>
-<form method="POST" <?= "action='?action=add_response&id={$topic["id"]}'" ?> class="form-response">
+<form method="POST" <?= "action='?action=add_response&id={$topic["id"]}'" ?> class="form-add">
 	<input type="hidden" name="topic_id" value="<?php echo htmlspecialchars($topic['id']); ?>">
 
 	<?php if (!isset($_SESSION["UID"])) { include rpath("/source/hypertext/email-request.html"); } ?>
 
-	<div class="form-group">
-		<label for="content">Votre réponse:</label>
-		<textarea id="content" name="content" placeholder="Votre réponse..." rows="5" required></textarea>
-	</div>
+	<textarea id="content" name="content" placeholder="Votre réponse..." rows="5" required></textarea>
 
 	<button type="submit" class="btn-submit">Publier la réponse</button>
 </form>
-
-<div class="button-group">
-	<a href="?action=index" class="btn-back">Retour aux sujets</a>
-</div>

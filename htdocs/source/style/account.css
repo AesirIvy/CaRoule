@@ -7,10 +7,6 @@ main {
 }
 
 .ppModLabelContainer {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
 	position: absolute;
 	top: 0;
 	left: 0;
@@ -20,9 +16,6 @@ main {
 }
 
 #accountModView {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
 	padding: 1em;
 	gap: 1.2em;
 

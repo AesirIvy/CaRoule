@@ -1,6 +1,4 @@
 form {
-	display: flex;
-	flex-direction: row;
 	gap: 4em;
 }
 
@@ -80,13 +78,7 @@ input[type=text] {
 	gap: 1em;
 }
 
-#previewImage {
-	display: flex;
-	flex-direction: column;
-	gap: 1em;
-}
-
-.part {
+.part, #previewImage {
 	display: flex;
 	flex-direction: column;
 	gap: 1em;

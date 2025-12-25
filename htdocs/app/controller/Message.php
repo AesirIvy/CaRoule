@@ -104,13 +104,13 @@ class MessagingService
 			return;
 		}
 
-		echo "<div id='inboxHeader'>";
+		echo "<div id='inboxHeader' class='flex'>";
 		$interlocutor = $this->get_interlocutor_profile($_SESSION["UID"], $_SESSION["chat"]["id"]);
 		[$class, $src] = manageProfileDisplay($interlocutor["email"], $interlocutor["pp_path"], $interlocutor["is_company"]);
 		echo "<img class='{$class}' alt='interlocutor profile picture' src='{$src}'>";
 		echo "<p>{$_SESSION["chat"]["username"]}</p>";
 		echo "</div>";
-		echo "<div id='inbox'>";
+		echo "<div id='inbox' class='flex col'>";
 		foreach ($this->get_chat_content($_SESSION["chat"]["id"]) as $msg) {
 			if ($msg["sender_email"] === $_SESSION["UID"]) {
 				echo "<div class='self'><div class='MMS'>";

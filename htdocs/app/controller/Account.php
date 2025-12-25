@@ -39,14 +39,14 @@ $account = $user_dbman->select("email", $_SESSION["UID"])->fetch_assoc();
 ?>
 
 <main>
-<div id="accountModView">
+<div id="accountModView" class="flex col ctr">
 	<div id="containerProfilePicture">
 		<label id="custom-pp-upload">
 			<?php
 			[$class, $src] = manageProfileDisplay($account["email"], $account["pp_path"], $account["is_company"]);
 			echo "<img class='profile-picture {$class}' alt='profile picture' src='{$src}'>";
 			?>
-			<span class="ppModLabelContainer">
+			<span class="flex col ctr ppModLabelContainer">
 				<img id="ppModIcon" class="icon" src="/asset/image/icon/pp.svg">
 				<p id="ppModLabel">changer la photo de profile</p>
 			</span>

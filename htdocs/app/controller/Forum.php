@@ -7,7 +7,7 @@ $responseDataManager = new DatabaseManager("Forum_Response");
 if (isset($_GET["action"])) {
 	if ($_GET["action"] === "create_topic") {
 		$author_email = isset($_POST["author_email"]) ? $_POST["author_email"] : $_SESSION["UID"];
-		$topicDataManager->insert([$_POST["title"], $author_email]);
+		$topicDataManager->insert([htmlspecialchars($_POST["title"]), $author_email]);
 	} else if ($_GET["action"] === "add_response") {
 		$author_email = isset($_POST["author_email"]) ? $_POST["author_email"] : $_SESSION["UID"];
 		$responseDataManager->insert([$_POST["content"], $_POST["topic_id"], $author_email]);
@@ -21,8 +21,12 @@ if (isset($_GET["action"])) {
 
 <?php
 include rpath("/app/view/partial/header.php");
+?>
 
-echo "<div class='container'>";
+<main class="ctr">
+<div id='container' class='flex col'>
+
+<?php
 if (isset($_GET["action"]) && in_array($_GET["action"], ["add_response", "show"])) {
 	$topic = $topicDataManager->select("id", $_GET["id"]);
 	$topic = $topic->fetch_assoc();
@@ -35,19 +39,24 @@ if (isset($_GET["action"]) && in_array($_GET["action"], ["add_response", "show"]
 		echo "<p class='no-topics'>Aucun sujet pour le moment. Soyez le premier à en créer un !</p>";
 	} else {
 		foreach ($topics as $topic) {
-			echo "<div class='topic'>";
-			echo "<div class='topic-header'>";
-			echo "<h3><a href='?action=show&id={$topic["id"]}'>";
+			echo "<a class='topic topic-link' href='?action=show&id={$topic["id"]}'>";
+			echo "<h3>";
 			echo htmlspecialchars($topic["title"]);
-			echo "</a></h3>";
+			echo "</h3>";
+			echo "<div class='flex sb'>";
 			echo "<span class='topic-author'>Par " . htmlspecialchars($topic["author_email"]) . "</span>";
 			echo "<span class='topic-date'>{$topic["created_at"]}</span>";
-			echo "</div></div>";
+			echo "</div>";
+			echo "</a>";
 		}
 	}
 	include rpath("/app/view/forum_add.php");
 }
-echo "</div>";
+?>
 
+</div>
+</main>
+
+<?php
 include rpath("/source/hypertext/footer.html");
 ?>

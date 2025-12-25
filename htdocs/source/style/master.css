@@ -98,16 +98,32 @@ input[type="number"]:focus {
 	border: 1px solid gold;
 }
 
-/* center */
-.ctr {
+textarea {
+	background-color: inherit;
+	font-family: inherit;
+}
+
+.flex {
 	display: flex;
+}
+
+.col {
+	flex-direction: column;
+}
+
+.ctr {
 	justify-content: center;
 	align-items: center;
 }
 
-.center-text {
-	text-align: center;
+.sa {
+	justify-content: space-around;
 }
+
+.sb {
+	justify-content: space-between;
+}
+
 
 .hidden {
 	display: none !important;

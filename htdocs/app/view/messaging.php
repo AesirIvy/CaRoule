@@ -14,9 +14,9 @@ $chat_list = $MessagingService->get_user_chat($_SESSION["UID"]);
 <title>ÇaRoule | Messagerie</title>
 
 <main>
-<div id="chatContainer">
-	<div id="chat">
-		<div id="chatBanner">
+<div id="chatContainer" class="flex sb">
+	<div id="chat" class="flex col">
+		<div id="chatBanner" class="flex ctr sa">
 			<button class="selected" onclick="chatActivitySwitch(this, 'active')">Active</button>
 			<button onclick="chatActivitySwitch(this, 'inactive')">Fermée</button>
 		</div>
@@ -28,7 +28,7 @@ $chat_list = $MessagingService->get_user_chat($_SESSION["UID"]);
 		</div>
 	</div>
 </div>
-<div id="chatConversation">
+<div id="chatConversation" class="flex col">
 <?php
 $MessagingService->populateConv();
 include rpath("/source/hypertext/chat-bar.html");

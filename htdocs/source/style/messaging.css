@@ -1,5 +1,4 @@
 main {
-	display: flex;
 	flex-direction: row;
 	gap: 0;
 
@@ -9,9 +8,6 @@ main {
 }
 
 #chatBanner {
-	display: flex;
-	justify-content: space-around;
-	align-items: center;
 	height: 5em;
 	margin: 0;
 }
@@ -59,16 +55,17 @@ main {
 	width: 100%;
 }
 
-.self {
+.self, .external {
 	display: flex;
-	justify-content: right;
 	margin: 0.5em 1em;
 }
 
+.self {
+	justify-content: end;
+}
+
 .external {
-	display: flex;
-	justify-content: left;
-	margin: 0.5em 1em;
+	justify-content: start;
 }
 
 .file-upload-icon {
@@ -82,8 +79,6 @@ main {
 }
 
 #chatContainer {
-	display: flex;
-	justify-content: space-between;
 	width: 20vw;
 }
 
@@ -97,20 +92,15 @@ main {
 }
 
 #chatConversation {
-	display: flex;
-	flex-direction: column;
 	height: 90vh;
 	width: 80vw;
 }
 
 #chat {
-	display: flex;
-	flex-direction: column;
 	flex-grow: 1;
 }
 
 #inboxHeader {
-	display: flex;
 	align-items: center;
 	gap: 1em;
 	margin: 1em;
@@ -123,8 +113,6 @@ main {
 }
 
 #inbox {
-	display: flex;
-	flex-direction: column;
 	gap: 1em;
 	flex-grow: 1;
 	overflow-y: scroll;
@@ -135,9 +123,6 @@ main {
 }
 
 #inputBar {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
 	gap: 1em;
 	font-size: x-large;
 	border-radius: 1em;
@@ -172,7 +157,6 @@ main {
 #inputMessage {
 	position: absolute;
 	bottom: 0;
-	font-family: inherit;
 	font-size: medium;
 	resize: none;
 	outline: none;
@@ -180,13 +164,10 @@ main {
 	width: 100%;
 	max-height: 30vh;
 
-	background-color: var(--back-color-event);
 	color: var(--front-color);
 }
 
 #inputOption {
-	display: flex;
-	flex-direction: column;
 	position: absolute;
 	top: -5.5em;
 	left: 0em;

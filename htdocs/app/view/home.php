@@ -16,7 +16,7 @@ include rpath("/source/hypertext/cover.html");
 ?>
 
 <main>
-	<div id="featured">
-		<p class="center-text">Slide pour les ventes promues.</p>
+	<div id="featured" class="flex ctr">
+		<p>Slide pour les ventes promues.</p>
 </main>
 <?php include rpath("/source/hypertext/footer.html") ?>
