@@ -1,0 +1,24 @@
+#progressBar {
+	display: flex;
+	width: 20em;
+	gap: 1em;
+
+	margin-top: 1em;
+}
+
+#progressBar div {
+	height: 1em;
+	width: 33%;
+}
+
+.completed {
+	background-color: var(--green);
+}
+
+.current {
+	background-color: var(--back-color-event-alt);
+}
+
+.pending {
+	background-color: var(--back-color-event-highlight);
+}

@@ -8,11 +8,12 @@ from email.mime.text import MIMEText
 
 args_count = len(sys.argv) - 1
 
-if args_count < 3:
+if args_count < 4:
 	args = ["sender_email", "receiver_email", "subject", "message"]
 	print("[ERROR] Missing args, received:")
 	for pos, arg in enumerate(sys.argv[1:]):
 		print(f"{args[pos-1]}: {arg}")
+	exit()
 
 SMTP = "localhost"
 PORT = 8025
@@ -36,7 +37,7 @@ try:
 		server.sendmail(SENDER, RECEIVER, message.as_string())
 except ConnectionRefusedError:
 	cwd = pathlib.Path.cwd()
-	while cwd.parent.name != "htdocs":
+	while cwd.name != "htdocs":
 		if cwd.parent == cwd:
 			raise Exception("Where the fuck are you running this script?")
 		cwd = cwd.parent

@@ -28,3 +28,8 @@ INSERT INTO Favorite (user_email, ad_id)
 	VALUES ("limail", 1);
 INSERT INTO Favorite (user_email, ad_id)
 	VALUES ("limail", 2);
+
+INSERT INTO Forum_Topic(id, author_email, title)
+	VALUES(1, "koenimail", "Qu'en pensez-vous de la nouvel Koenigsegg Jesko Absolut");
+INSERT INTO Forum_Response(id, topic_id, author_email, content)
+	VALUES(1, 1, "limail", "Moins stylé sans les ailerons arrières.")

@@ -3,7 +3,6 @@ require_once $_SERVER["DOCUMENT_ROOT"] . "/app/util/helper.php";
 require_once rpath("/app/model/database.php");
 
 class AuthController {
-	private $con;
 	private $dbman;
 
 	public function __construct() {
@@ -31,5 +30,39 @@ class AuthController {
 		header("Content-Type: application/json");
 		session_destroy();
 		exit(json_encode(["status" => "success", "message" => "Déconnexion réussie"]));
+	}
+
+	public function reset_password() {
+		require_once rpath("/app/util/global.php");
+		include rpath("/source/hypertext/password-reset.html");
+	}
+
+	public function send_code() {
+		if (!isset($_GET["email"]) || empty($_GET["email"])) {
+			exit(json_encode(["status" => "error", "message" => "Un email est requis"]));
+		}
+		$result = send_code($_GET["email"]);
+		if ($result) {
+			exit(json_encode(["status" => "error", "message" => $result]));
+		}
+		exit(json_encode(["status" => "success"]));
+	}
+
+	public function check_code() {
+		if ($_SESSION["expire"] < time()) {
+			exit(json_encode(["status" => "error", "message" => "Le code n'est plus valide."]));
+		}
+
+		if ($_POST["code"] == $_SESSION["code"]) {
+			exit(json_encode(["status" => "success"]));
+		} else {
+			exit(json_encode(["status" => "error", "message" => "Le code saisi est incorrect."]));
+		}
+	}
+
+	public function update_password() {
+		$password = password_hash($_POST["password"], PASSWORD_DEFAULT);
+		$this->dbman->update("password", $password, "email", $_POST["email"]);
+		exit(json_encode(["status" => "success", "redirect" => "/app/view/account.php"]));
 	}
 }

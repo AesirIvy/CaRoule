@@ -1,13 +1,6 @@
 <?php
-function send_code() {
-	$_SESSION["code"] = rand(100000, 999999);
-	$_SESSION["expire"] = time() + 300;
-	$cmd = "{$_SERVER["DOCUMENT_ROOT"]}/send_mail.py auth@caroule.fr";
-	$msg = "Veuillez ne jamais partager ce code.";
-	return shell_exec("python {$cmd} {$_SESSION["email"]} \"Code de vérification est {$_SESSION["code"]} \" \"{$msg}\" 2>&1");
-}
-
 if (isset($_GET["action"])) {
+	require_once $_SERVER["DOCUMENT_ROOT"] . "/app/util/helper.php";
 	require_once $_SERVER["DOCUMENT_ROOT"] . "/app/model/database.php";
 	$dbman = new DatabaseManager("User");
 
@@ -18,7 +11,7 @@ if (isset($_GET["action"])) {
 			exit(json_encode(["status" => "error", "message" => "Identifiants existant, veuillez-vous connecter."]));
 		}
 
-		$_SESSION["email"] = $_POST["email"];
+		$_SESSION["tmp-mail"] = $_POST["email"];
 		$_SESSION["password"] = password_hash($_POST["password"], PASSWORD_DEFAULT);
 		$_SESSION["username"] = htmlspecialchars($_POST["username"]);
 
@@ -32,7 +25,7 @@ if (isset($_GET["action"])) {
 
 	if ($_GET["action"] == "resend_code") {
 		header("Content-Type: application/json");
-		$result = send_code();
+		$result = send_code($_SESSION["tmp-email"]);
 		if ($result) {
 			exit(json_encode(["status" => "error", "message" => $result]));
 		} else {
@@ -48,14 +41,15 @@ if (isset($_GET["action"])) {
 
 		if ($_POST["code"] == $_SESSION["code"]) {
 			// register
+			$_SESSION["email"] = $_SESSION["tmp-mail"];
 			$stmt = $dbman->insert([$_SESSION["email"], $_SESSION["username"], $_SESSION["password"]]);
+			$_SESSION["UID"] = $_SESSION["email"];
 			// create user directory
 			$user_dir = rpath("/user/{$_SESSION['UID']}");
 			foreach(["document", "image", "video"] as $folder) {
 				if (!is_dir("{$user_dir}/{$folder}")) { mkdir("{$user_dir}/{$folder}", 0775, true); }
 			}
 
-			$_SESSION["UID"] = $_SESSION["email"];
 			exit(json_encode(["status" => "success", "redirect" => "/app/view/account.php"]));
 		} else {
 			exit(json_encode(["status" => "error", "message" => "Le code {$_POST["code"]} est incorrect."]));
@@ -79,6 +73,7 @@ if (isset($_GET["confirmation"])) {
 	include rpath("/source/hypertext/email-confirmation.html");
 	echo "</main>";
 	echo "<script src='/source/script/email-confirmation.js'></script>";
+	echo "<script src='/source/script/code-input.js'></script>";
 	exit();
 }
 
@@ -87,5 +82,6 @@ include rpath("/source/hypertext/registration.html");
 
 </main>
 
+<script async src="/extern/zxcvbn.js"></script>
 <script defer src="/source/script/registration.js"></script>
-<script defer src="/extern/zxcvbn.js"></script>
+<script defer src="/source/script/password-strength.js"></script>

@@ -3,3 +3,4 @@ htdocs/email/*
 htdocs/user/*
 !htdocs/user/limail/
 !htdocs/user/koenimail/
+start_local_mail.ps1

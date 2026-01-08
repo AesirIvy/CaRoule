@@ -19,16 +19,14 @@ if (isset($_GET["action"])) {
 <link rel="stylesheet" href="/source/style/forum.css">
 <title>Ça Roule | Forum</title>
 
-<?php
-include rpath("/app/view/partial/header.php");
-?>
+<?php include rpath("/app/view/partial/header.php"); ?>
 
 <main class="ctr">
 <div id='container' class='flex col'>
 
 <?php
 if (isset($_GET["action"]) && in_array($_GET["action"], ["add_response", "show"])) {
-	$topic = $topicDataManager->select("id", $_GET["id"]);
+	$topic = $topicDataManager->select("id", $_GET["topic_id"]);
 	$topic = $topic->fetch_assoc();
 	$responses = $responseDataManager->select("all");
 	include rpath("/app/view/forum_detail.php");
@@ -39,12 +37,10 @@ if (isset($_GET["action"]) && in_array($_GET["action"], ["add_response", "show"]
 		echo "<p class='no-topics'>Aucun sujet pour le moment. Soyez le premier à en créer un !</p>";
 	} else {
 		foreach ($topics as $topic) {
-			echo "<a class='topic topic-link' href='?action=show&id={$topic["id"]}'>";
-			echo "<h3>";
-			echo htmlspecialchars($topic["title"]);
-			echo "</h3>";
-			echo "<div class='flex sb'>";
-			echo "<span class='topic-author'>Par " . htmlspecialchars($topic["author_email"]) . "</span>";
+			echo "<a class='topic topic-link' href='?action=show&topic_id={$topic["id"]}'>";
+			echo "<h3>{$topic["title"]}</h3>";
+			echo "<div class='topic-meta'>";
+			echo "<span class='topic-author'>Auteur : <strong>{$topic["author_email"]}</strong></span>";
 			echo "<span class='topic-date'>{$topic["created_at"]}</span>";
 			echo "</div>";
 			echo "</a>";
@@ -57,6 +53,4 @@ if (isset($_GET["action"]) && in_array($_GET["action"], ["add_response", "show"]
 </div>
 </main>
 
-<?php
-include rpath("/source/hypertext/footer.html");
-?>
+<?php include rpath("/source/hypertext/footer.html"); ?>

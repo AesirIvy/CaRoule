@@ -29,7 +29,7 @@ h2 {
 }
 
 .topic h3 {
-	margin: 0 0 10px 0;
+	margin: 0 0 1rem 0;
 }
 
 .topic h3 a {
@@ -37,20 +37,11 @@ h2 {
 	text-decoration: none;
 }
 
-.topic h3 a:hover {
-	text-decoration: underline;
-}
-
-.topic-author, .topic-date, .author, .date {
-	color: #666;
-	font-size: 0.9em;
-}
-
 .topic-meta {
 	display: flex;
-	gap: 20px;
+	justify-content: space-between;
 	margin-top: 10px;
-	font-size: 0.9em;
+	font-size: small;
 	color: var(--front-color-dim);
 }
 
@@ -70,7 +61,7 @@ h2 {
 	border-radius: 4px;
 	padding: 15px;
 	margin-bottom: 15px;
-	background-color: #fafafa;
+	background-color: var(--back-color-event);
 }
 
 .response-header {
@@ -80,19 +71,8 @@ h2 {
 	margin-bottom: 10px;
 }
 
-.user-info {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-}
-
-.response-content {
-	margin-top: 10px;
-	line-height: 1.6;
-}
-
 .response-content p {
-	margin: 0;
+	margin: 1em 0 0;
 }
 
 .form-add {
@@ -104,8 +84,8 @@ h2 {
 	border-radius: 4px;
 }
 
-input[type="text"],
-input[type="email"],
+.form-add input[type="text"],
+.form-add input[type="email"],
 textarea {
 	flex-grow: 1;
 	padding: 10px;
@@ -116,8 +96,8 @@ textarea {
 	transition: border-color 0.3s ease;
 }
 
-input[type="text"]:focus,
-input[type="email"]:focus,
+.form-add input[type="text"]:focus,
+.form-add input[type="email"]:focus,
 textarea:focus {
 	outline: none;
 	border-color: #667eea;
@@ -130,18 +110,19 @@ textarea {
 
 .btn-submit, .btn-back {
 	background-color: var(--blue);
-	color: #fff;
+	color: var(--front-color);
 	border: none;
 	padding: 12px 24px;
 	cursor: pointer;
 	border-radius: 0.25em;
-	font-size: 1em;
+	font-size: 1rem;
 	transition: background-color 0.3s ease;
 	text-decoration: none;
 	display: inline-block;
 }
 
 .btn-submit:hover, .btn-back:hover {
+	color: var(--front-color-highlight);
 	background-color: var(--blue-highlight);
 }
 
@@ -157,14 +138,6 @@ hr {
 	margin: 30px 0;
 	border: none;
 	border-top: 1px solid #e0e0e0;
-}
-
-.error {
-	color: var(--red-highlight);
-	padding: 15px;
-	background-color: #ffebee;
-	border-left: 4px solid var(--red-highlight);
-	border-radius: 4px;
 }
 
 #container {

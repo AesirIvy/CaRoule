@@ -5,7 +5,7 @@
 <div class="topic">
 	<h2><?php echo $topic['title']; ?></h2>
 	<div class="topic-meta">
-		<span class="author">Par : <strong><?php echo $topic['author_email']; ?></strong></span>
+		<span class="author">Auteur : <strong><?php echo $topic['author_email']; ?></strong></span>
 		<span class="date"><?php echo $topic['created_at']; ?></span>
 	</div>
 </div>
@@ -19,12 +19,8 @@
 		<?php foreach($responses as $response): ?>
 			<div class="response">
 				<div class="response-header">
-					<div class="user-info">
-						<div>
-							<strong><?php echo htmlspecialchars($response['author_email']); ?></strong>
-							<span class="date"><?php echo htmlspecialchars($response['created_at']); ?></span>
-						</div>
-					</div>
+					<strong><?php echo htmlspecialchars($response['author_email']); ?></strong>
+					<span class="date"><?php echo htmlspecialchars($response['created_at']); ?></span>
 				</div>
 				<div class="response-content">
 					<p><?php echo nl2br(htmlspecialchars($response['content'])); ?></p>
@@ -37,10 +33,14 @@
 <hr>
 
 <h3>Ajouter une réponse</h3>
-<form method="POST" <?= "action='?action=add_response&id={$topic["id"]}'" ?> class="form-add">
+<form method="POST" <?= "action='?action=add_response&topic_id={$topic["id"]}'" ?> class="form-add">
 	<input type="hidden" name="topic_id" value="<?php echo htmlspecialchars($topic['id']); ?>">
 
-	<?php if (!isset($_SESSION["UID"])) { include rpath("/source/hypertext/email-request.html"); } ?>
+	<?php
+	if (!isset($_SESSION["UID"])) {
+		echo "<input type='email' id='email' name='author_email' placeholder='votre@email.com' required>";
+	}
+	?>
 
 	<textarea id="content" name="content" placeholder="Votre réponse..." rows="5" required></textarea>
 

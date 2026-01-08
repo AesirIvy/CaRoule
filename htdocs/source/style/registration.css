@@ -4,8 +4,58 @@ main {
 	flex: 1;
 }
 
+form {
+	display: flex;
+	flex-direction: column;
+	position: relative;
+	z-index: 2;
+
+	border-radius: 1em;
+	margin: 1em;
+	padding: 1em;
+	max-width: 20em;
+
+	background-color: var(--back-color-event);
+	font-size: 1.5em;
+}
+
+form input[type="checkbox"] {
+	margin: 0;
+}
+
+form input[type="text"], form input[type="password"] {
+	border: none;
+	border-radius: 0.5em;
+	background-color: var(--back-color-event-highlight);
+	margin: 0.5em 0;
+	width: 100%;
+	font-size: 1em;
+}
+
+form input[type="submit"] {
+	background-color: var(--red);
+	border: none;
+	border-radius: 1em;
+	padding: 0.5em;
+	font-size: inherit;
+	width: 100%;
+}
+
+form input[type="submit"]:hover {
+	background-color: var(--red-highlight);
+	color: var(--front-color-highlight);
+}
+
+form p {
+	margin: 0;
+}
+
 input {
 	padding: 0.25em;
+}
+
+.normal-size {
+	font-size: 1rem;
 }
 
 .checkbox {
@@ -22,7 +72,7 @@ input {
 }
 
 .logo {
-	height: 8vh;
+	width: 20em;
 }
 
 .indicator {
@@ -67,52 +117,6 @@ input {
 	padding: 0;
 }
 
-#connectForm {
-	display: flex;
-	flex-direction: column;
-	position: relative;
-	z-index: 2;
-
-	border-radius: 1em;
-	margin: 1em;
-	padding: 1em;
-	max-width: 20em;
-
-	background-color: var(--back-color-event);
-	font-size: 1.5em;
-}
-
-#connectForm input[type="checkbox"] {
-	margin: 0;
-}
-
-#connectForm input[type="text"], #connectForm input[type="password"] {
-	border: none;
-	border-radius: 0.5em;
-	background-color: var(--back-color-event-highlight);
-	margin: 0.5em 0;
-	width: 100%;
-	font-size: 1em;
-}
-
-#connectForm input[type="submit"] {
-	background-color: var(--red);
-	border: none;
-	border-radius: 1em;
-	padding: 0.5em;
-	font-size: inherit;
-	width: 100%;
-}
-
-#connectForm input[type="submit"]:hover {
-	background-color: var(--red-highlight);
-	color: var(--front-color-highlight);
-}
-
-#connectForm p {
-	margin: 0;
-}
-
 #passwordConfirmationErrorField {
 	color: var(--red);
 }
@@ -126,7 +130,7 @@ input {
 }
 
 @media (max-width: 640px) {
-	#connectForm {
+	form {
 		margin: 0.5em;
 		width: fit-content;
 	}

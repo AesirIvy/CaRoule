@@ -15,14 +15,17 @@ function quitForm() {
 function login() {
 	const container = buildContainer();
 	const form = document.createElement("form")
-	form.setAttribute("id", "connect-form")
+	form.setAttribute("id", "connectForm")
 	form.setAttribute("method", "POST")
 	form.innerHTML = `
 	<p id="status"></p>
-	<label for="login-email">Email</label>
-	<input required type="text" name="email">\
-	<label for="login-password">Mot de passe</label>
-	<input required type="password" name="password">
+	<label>Email
+		<input required type="text" name="email">
+	</label>
+	<label>Mot de passe
+		<input required type="password" name="password">
+	</label>
+	<p>Mot de passe oublié ?<br><a href="/auth?action=reset_password">Recréez-en un nouveau.</a></p>
 	<p>Vous n'avez pas de compte ?<br><a href="/app/controller/registration.php">Créez-en un maintenant.</a></p>
 	<input type="submit" name="login" value="Confirmer">
 	`
@@ -58,7 +61,7 @@ function login() {
 function logout() {
 	const container = buildContainer();
 	const form = document.createElement("form");
-	form.setAttribute("id", "connect-form");
+	form.setAttribute("id", "connectForm");
 	form.setAttribute("method", "POST");
 	form.innerHTML = `
 	<a class="input" href="/app/controller/account.php">Gérer</a>
