@@ -22,11 +22,6 @@ export class Koenigsegg {
 		this.maxSteeringAngle = 0.05;
 		this.steeringSpeed = 0.02;
 		this.steeringFriction = 0.9;
-
-		this.currentGear = 1;
-		this.maxGear = 7;
-		this.gearRatios = [0, 0.3, 0.5, 0.7, 0.9, 1.1, 1.3, 1.5]; // gear 0 is reverse, 1-7 are forward gears
-		this.isReverse = false;
 	}
 
 	async loadCar() {
@@ -69,49 +64,21 @@ export class Koenigsegg {
 		}
 	}
 
-	shiftUp() {
-		if (this.currentGear < this.maxGear) {
-			this.currentGear++;
-			this.updateGearProperties();
-		}
-	}
-
-	shiftDown() {
-		if (this.currentGear > -1) {
-			this.currentGear--;
-			this.updateGearProperties();
-		}
-	}
-
-	updateCarPhysics(keys) {
+	updateCarPhysics(momentum) {
 		if (!this.carScene) return;
 
-		// Acceleration
-		if (keys.shift) {
-			if (this.isReverse) {
-				// In reverse, accelerate backwards
-				this.carSpeed -= this.acceleration;
-			} else {
-				// Normal forward acceleration
-				this.carSpeed += this.acceleration;
-			}
+		if (momentum.accelerate) {
+			this.carSpeed += this.acceleration;
 		}
-
-		// Braking
-		if (keys.space) {
-			// Apply stronger braking when moving in opposite direction to gear
-			if ((this.isReverse && this.carSpeed > 0) || (!this.isReverse && this.carSpeed < 0)) {
-				this.carSpeed *= 0.8; // Strong braking when going opposite to gear direction
-			} else {
-				this.carSpeed -= Math.sign(this.carSpeed) * this.brakePower;
-			}
+		if (momentum.decelerate) {
+			this.carSpeed -= this.brakePower;
 		}
 
 		// Steering
-		if (keys.a) {
+		if (momentum.left) {
 			this.steeringAngle += this.steeringSpeed;
 		}
-		if (keys.d) {
+		if (momentum.right) {
 			this.steeringAngle -= this.steeringSpeed;
 		}
 
@@ -128,12 +95,7 @@ export class Koenigsegg {
 		// Apply friction (gradual slowdown)
 		this.carSpeed *= this.friction;
 
-		// Clamp speed based on current gear
-		if (this.isReverse) {
-			this.carSpeed = THREE.MathUtils.clamp(this.carSpeed, -this.maxSpeed, 0);
-		} else {
-			this.carSpeed = THREE.MathUtils.clamp(this.carSpeed, 0, this.maxSpeed);
-		}
+		this.carSpeed = THREE.MathUtils.clamp(this.carSpeed, -0.1, this.maxSpeed);
 
 		// Apply steering to car rotation
 		this.carScene.rotation.y += this.steeringAngle * this.carSpeed;
@@ -143,20 +105,6 @@ export class Koenigsegg {
 			const direction = new THREE.Vector3(0, 0, 1);
 			direction.applyQuaternion(this.carScene.quaternion);
 			this.carScene.position.add(direction.multiplyScalar(this.carSpeed));
-		}
-	}
-
-	updateGearProperties() {
-		if (this.currentGear === -1) {
-			// Reverse gear
-			this.isReverse = true;
-			this.maxSpeed = 0.5; // Lower max speed for reverse
-			this.acceleration = 0.005; // Slower acceleration in reverse
-		} else {
-			// Forward gears
-			this.isReverse = false;
-			this.maxSpeed = this.gearRatios[this.currentGear];
-			this.acceleration = 0.01 + (this.currentGear * 0.002); // Slightly better acceleration in higher gears
 		}
 	}
 }

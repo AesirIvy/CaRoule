@@ -7,7 +7,6 @@ class Game {
 	constructor() {
 		this.container = document.getElementById("gameContainer");
 		this.speedDisplay = document.getElementById("speedDisplay");
-		this.gearDisplay = document.getElementById("gearDisplay");
 
 		this.scene = new THREE.Scene();
 		this.camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
@@ -25,12 +24,11 @@ class Game {
 		this.gridHelper = new THREE.GridHelper(200, 200, 0x444444, 0x222222);
 		this.axesHelper = new THREE.AxesHelper(5);
 
-		// Input states
-		this.keys = {
-			shift: false,
-			space: false,
-			a: false,
-			d: false
+		this.momentum = {
+			decelerate: false,
+			accelerate: false,
+			turnLeft: false,
+			turnRight: false
 		};
 
 		this.init();
@@ -59,24 +57,17 @@ class Game {
 					this.trackView = false;
 				}
 			}
-			if (event.code === 'ShiftLeft' || event.code === 'ShiftRight') {
-				this.keys.shift = true;
-			}
-			if (event.code === 'Space') {
-				event.preventDefault(); // Prevent page scrolling
-				this.keys.space = true;
-			}
 			if (event.code === 'KeyA') {
-				this.keys.a = true;
+				this.momentum.left = true;
 			}
 			if (event.code === 'KeyD') {
-				this.keys.d = true;
+				this.momentum.right = true;
 			}
 			if (event.code === 'KeyW') {
-				this.car.shiftUp();
+				this.momentum.accelerate = true;
 			}
 			if (event.code === 'KeyS') {
-				this.car.shiftDown();
+				this.momentum.decelerate = true;
 			}
 			if (event.code === "KeyV") {
 				this.scene.add(this.gridHelper)
@@ -86,17 +77,17 @@ class Game {
 		})
 
 		window.addEventListener('keyup', (event) => {
-			if (event.code === 'ShiftLeft' || event.code === 'ShiftRight') {
-				this.keys.shift = false;
-			}
-			if (event.code === 'Space') {
-				this.keys.space = false;
-			}
 			if (event.code === 'KeyA') {
-				this.keys.a = false;
+				this.momentum.left = false;
 			}
 			if (event.code === 'KeyD') {
-				this.keys.d = false;
+				this.momentum.right = false;
+			}
+			if (event.code === 'KeyW') {
+				this.momentum.accelerate = false;
+			}
+			if (event.code === 'KeyS') {
+				this.momentum.decelerate = false;
 			}
 		});
 	}
@@ -117,17 +108,6 @@ class Game {
 		} else {
 			this.speedDisplay.style.color = '#ffffff';
 		}
-
-		// Get gear display text
-		let gearText;
-		if (this.car.currentGear === -1) {
-			gearText = "R";
-		} else if (this.car.currentGear === 0) {
-			gearText = "N";
-		} else {
-			gearText = this.car.currentGear.toString();
-		}
-		this.gearDisplay.textContent = gearText;
 	}
 
 	init() {
@@ -178,7 +158,7 @@ class Game {
 			this.carMixer.update(0.016); // ~60fps
 		}
 
-		this.car.updateCarPhysics(this.keys);
+		this.car.updateCarPhysics(this.momentum);
 		this.updateCarInfo();
 
 		if (this.trackView || !this.car.carScene) {
