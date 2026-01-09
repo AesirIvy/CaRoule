@@ -38,9 +38,13 @@ class AuthController {
 	}
 
 	public function send_code() {
-		$result = send_code($_POST["email"]);
-		if ($result) {
-			exit(json_encode(["status" => "error", "message" => $result]));
+		$res = $this->dbman->select("email", $_POST["email"]);
+		if (!$res->num_rows) {
+			exit(json_encode(["status" => "error", "message" => "Votre email n'existe pas dans notre base de données."]));
+		}
+		$error = send_code($_POST["email"]);
+		if ($error) {
+			exit(json_encode(["status" => "error", "message" => $error]));
 		}
 		exit(json_encode(["status" => "success"]));
 	}
@@ -58,8 +62,9 @@ class AuthController {
 	}
 
 	public function update_password() {
+		$_SESSION["UID"] = $_POST["email"];
 		$password = password_hash($_POST["password"], PASSWORD_DEFAULT);
 		$this->dbman->update("password", $password, "email", $_POST["email"]);
-		exit(json_encode(["status" => "success", "redirect" => "/app/view/account.php"]));
+		exit(json_encode(["status" => "success"]));
 	}
 }

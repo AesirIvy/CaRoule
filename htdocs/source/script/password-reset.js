@@ -19,7 +19,7 @@ emailForm.addEventListener("submit", async (event) => {
 		const emailPlaceholder = document.getElementById("emailPlaceholder")
 		emailPlaceholder.innerText = email
 
-		codeForm.style.display = "flex";
+		codeForm.classList.toggle("hidden");
 	} else {
 		respond(data)
 	}
@@ -36,8 +36,8 @@ codeForm.addEventListener("submit", async (event) => {
 	})
 	const data = await response.json()
 	if (data.status == "success") {
-		codeForm.style.display = "none"
-		passwordForm.style.display = "flex"
+		codeForm.classList.toggle("hidden");
+		passwordForm.classList.toggle("hidden");
 	} else {
 		respond(data)
 	}
@@ -56,19 +56,11 @@ passwordForm.addEventListener("submit", async (event) => {
 	}
 	const formData = new FormData(passwordForm)
 	formData.append("email", emailInput.value.trim())
-	const response = await fetch("/auth/update_password", {
-		method: "POST",
-		body: formData
-	})
-	const data = await response.json()
-	if (data.status == "success") {
-		location.href = data.redirect;
-	} else {
-		respond(data)
-	}
+	await fetch("/auth/update_password", { method: "POST", body: formData })
+	location.href = "/index.php";
 })
 
 function respond(data) {
 	responseField.innerText = data.message;
-	responseField.style.display = "block";
+	responseField.classList.toggle("hidden");
 }

@@ -1,23 +1,16 @@
 let lastMsgTimestamp = Date.now()
 
-window.onload = (event) => {
-	manageViewConflict()
-}
+window.onload = manageViewConflict()
+window.onresize = manageViewConflict()
 
-window.onresize = (event) => {
-	manageViewConflict()
-}
-
-function chatActivitySwitch(self, activity)
-{
+function chatActivitySwitch(self, activity) {
 	if (self.className == "selected") return
 	const chatBanner = document.getElementById("chatBanner")
 	for (const button of chatBanner.children) {
 		button.classList.toggle("selected")
 	}
 	chatArr = document.getElementsByClassName("chat-select")
-	for (const chat of chatArr)
-	{
+	for (const chat of chatArr) {
 		chat.classList.toggle("hidden")
 	}
 }
@@ -60,8 +53,7 @@ function scaleHeight(element) {
 	element.style.height = element.scrollHeight - 5 + "px"
 }
 
-function unrollSendOption()
-{
+function unrollSendOption() {
 	div = document.getElementById("inputOption");
 	div.classList.toggle("hidden");
 }
@@ -72,44 +64,40 @@ async function getLastMsgTimestamp() {
 	return Date.parse(json.send_at);
 }
 
-async function sendMessage()
-{
+async function sendMessage() {
 	function appendFile(type, inputID) {
 		const input = document.getElementById(inputID)
 		if (input.files.length > 0) {
 			for (let i = 0; i < input.files.length; i++) {
-				formData.append(type, input.files[i]);
+				formData.append(type, input.files[i])
 			}
-			isEmpty = false;
+			isEmpty = false
 		}
 	}
 
-	const formData = new FormData();
-	let isEmpty = true;
+	const formData = new FormData()
+	let isEmpty = true
 
 	const text = document.getElementById("inputMessage").value.trim();
 	if (text) {
-		formData.append("txt", text);
-		isEmpty = false;
+		formData.append("text", text)
+		isEmpty = false
 	}
 
-	appendFile("doc[]", "input-document")
-	appendFile("img[]", "input-image")
-	appendFile("vid[]", "input-video")
+	appendFile("document[]", "input-document")
+	appendFile("image[]", "input-image")
+	appendFile("video[]", "input-video")
 
-	if (isEmpty) {
-		return;
-	}
+	if (isEmpty) return
 
 	const response = await fetch("/message/add", {
 		method: "POST",
 		body: formData
-	});
+	})
 	location.reload();
 }
 
-async function syncChatSession(chatID, chatUsername)
-{
+async function syncChatSession(chatID, chatUsername) {
 	await fetch("/message/chat", {
 		method: "POST",
 		headers: {"Content-Type": "application/x-www-form-urlencoded"},

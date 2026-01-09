@@ -28,7 +28,8 @@ switch($segments[0] ?? "") {
 	case "message":
 	require "app/controller/Message.php";
 	$controller = new MessagingService();
-	match ($segments[1]) {
+	match ($segments[1] ?? "page") {
+		"page" => $controller->send_page(),
 		"add" => $controller->add(),
 		"chat" => $controller->update_chat(),
 		"get_last_msg_timestamp" => $controller->get_last_msg_timestamp()

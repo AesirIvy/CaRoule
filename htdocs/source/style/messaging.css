@@ -55,6 +55,10 @@ main {
 	width: 100%;
 }
 
+.MMS video {
+	width: 100%;
+}
+
 .self, .external {
 	display: flex;
 	margin: 0.5em 1em;

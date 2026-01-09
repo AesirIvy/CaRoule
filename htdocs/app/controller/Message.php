@@ -1,24 +1,30 @@
 <?php
 require_once $_SERVER["DOCUMENT_ROOT"] . "/app/util/helper.php";
+require_once rpath("/app/model/database.php");
 
-class MessagingService
-{
+class MessagingService {
 	private $con;
+	private $chat_dbman;
+	private $mms_dbman;
 
 	public function __construct() {
 		$ini = parse_ini_file(rpath("/config.ini"));
 		$this->con = new mysqli($ini["servername"], $ini["username"], $ini["password"], $ini["dbname"]);
+		$this->chat_dbman = new DatabaseManager("Chat");
+		$this->mms_dbman = new DatabaseManager("MMS");
 	}
 
 	public function add() {
 		if (session_status() === PHP_SESSION_NONE) { session_start(); }
 
-		$uploaded_files = ["doc" => [], "img" => [], "vid" => []];
-		$this->appendFile("doc", "document");
-		$this->appendFile("img", "image");
-		$this->appendFile("vid", "video");
+		$uploaded_files = ["document" => [], "image" => [], "video" => []];
+		foreach ($uploaded_files as $type => $files) {
+			if (!empty($_FILES[$type]['name'][0])) {
+				$uploaded_files = $this->appendFile($type, $uploaded_files);
+			}
+		}
 
-		$msg_text = $_POST['txt'] ?? '';
+		$msg_text = $_POST['text'] ?? '';
 
 		$stmt = $this->con->prepare("INSERT INTO MMS(sender_email, chat_id, msg_text) VALUES (?, ?, ?)");
 		$stmt->bind_param("sis", $_SESSION["UID"], $_SESSION["chat"]["id"], $msg_text);
@@ -69,11 +75,6 @@ class MessagingService
 		return $res->fetch_all(MYSQLI_ASSOC);
 	}
 
-	public function get_chat_content($chat_id) {
-		$res = $this->con->query("SELECT * FROM MMS WHERE chat_id = {$chat_id}");
-		return $res->fetch_all(MYSQLI_ASSOC);
-	}
-
 	public function get_attachment($mms_id, $type) {
 		$query = "SELECT name FROM Attachment WHERE mms_id = {$mms_id} AND type = '{$type}'";
 		$res = $this->con->query($query);
@@ -97,8 +98,35 @@ class MessagingService
 		}
 	}
 
-	public function populateConv() {
+	public function send_page() {
+		require_once $_SERVER["DOCUMENT_ROOT"] . "/app/util/global.php";
 		if (session_status() === PHP_SESSION_NONE) { session_start(); }
+		$chat_list = $this->get_user_chat($_SESSION["UID"]);
+?>
+		<link rel="stylesheet" href="/source/style/messaging.css">
+		<script async src="/source/script/messaging.js"></script>
+
+		<?php include rpath("/app/view/partial/header.php") ?>
+
+		<title>ÇaRoule | Messagerie</title>
+
+		<main>
+		<div id="chatContainer" class="flex sb">
+			<div id="chat" class="flex col">
+				<div id="chatBanner" class="flex ctr sa">
+					<button class="selected" onclick="chatActivitySwitch(this, 'active')">Active</button>
+					<button onclick="chatActivitySwitch(this, 'inactive')">Fermée</button>
+				</div>
+				<div id="chatList">
+					<?php
+						$this->populateChat($this->get_chat_info($_SESSION["UID"], TRUE));
+						$this->populateChat($this->get_chat_info($_SESSION["UID"], FALSE));
+					?>
+				</div>
+			</div>
+		</div>
+		<div id="chatConversation" class="flex col">
+<?php
 		if (!isset($_SESSION["chat"]["id"])) {
 			include rpath("/source/hypertext/convholder.html");
 			return;
@@ -111,20 +139,21 @@ class MessagingService
 		echo "<p>{$_SESSION["chat"]["username"]}</p>";
 		echo "</div>";
 		echo "<div id='inbox' class='flex col'>";
-		foreach ($this->get_chat_content($_SESSION["chat"]["id"]) as $msg) {
+		$chat_messages = $this->mms_dbman->select("chat_id", $_SESSION["chat"]["id"])->fetch_all(MYSQLI_ASSOC);
+		foreach ($chat_messages as $msg) {
 			if ($msg["sender_email"] === $_SESSION["UID"]) {
 				echo "<div class='self'><div class='MMS'>";
 			} else {
 				echo "<div class='external'><div class='MMS'>";
 			}
-			foreach ($this->get_attachment($msg["id"], "doc") as $attachment) {
+			foreach ($this->get_attachment($msg["id"], "document") as $attachment) {
 				echo "<a download href='/user/{$msg["sender_email"]}/document/{$attachment["name"]}'>";
 				echo "<img class='icon' src='dicon/document.svg' alt='{$attachment["name"]}'></a>";
 			}
-			foreach ($this->get_attachment($msg["id"], "img") as $attachment) {
+			foreach ($this->get_attachment($msg["id"], "image") as $attachment) {
 				echo "<img src='/user/{$msg["sender_email"]}/image/{$attachment["name"]}' alt='{$attachment["name"]}'>";
 			}
-			foreach ($this->get_attachment($msg["id"], "vid") as $attachment) {
+			foreach ($this->get_attachment($msg["id"], "video") as $attachment) {
 				echo "<video controls>";
 				echo "<source src='/user/{$msg["sender_email"]}/video/{$attachment["name"]}'>";
 				echo "</video>";
@@ -136,6 +165,10 @@ class MessagingService
 			echo "</div></div>";
 		}
 		echo "</div>";
+
+		include rpath("/source/hypertext/chat-bar.html");
+
+		echo "</div></main>";
 	}
 
 	public function update_chat() {
@@ -143,15 +176,14 @@ class MessagingService
 		$_SESSION["chat"] = ["id" => $_POST["chat_id"], "username" => $_POST["chat_username"]];
 	}
 
-	private function appendFile($type, $folder) {
-		if (empty($_FILES[$type]['name'][0])) { return; }
-
-		foreach ($_FILES[$type]['tmp_name'] as $key => $tmp_name) {
+	private function appendFile($type, $uploaded_files) {
+		foreach ($_FILES[$type]["tmp_name"] as $key => $tmp_name) {
 			if ($_FILES[$type]['error'][$key] !== UPLOAD_ERR_OK) { continue; }
 			$file_name = uniqid(more_entropy: true) . '_' . $_FILES[$type]['name'][$key];
-			if (move_uploaded_file($tmp_name, "{$user_dir}/{$folder}/{$file_name}")) {
+			if (move_uploaded_file($tmp_name, rpath("/user/{$_SESSION["UID"]}/{$type}/{$file_name}"))) {
 				$uploaded_files[$type][] = $file_name;
 			}
 		}
+		return $uploaded_files;
 	}
 }

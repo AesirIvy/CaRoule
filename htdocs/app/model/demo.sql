@@ -21,7 +21,7 @@ INSERT INTO MMS (sender_email, chat_id, msg_text)
 INSERT INTO MMS (sender_email, chat_id, msg_text)
 	VALUES ("limail", 1, "Je voudrai celui, svp.");
 INSERT INTO Attachment (mms_id, type, name)
-	VALUES (3, 'img', "koenigsegg-agera-rs.png");
+	VALUES (3, "image", "koenigsegg-agera-rs.png");
 INSERT INTO MMS (sender_email, chat_id, msg_text)
 	VALUES ("koenimail", 1, "Désolé, celui-ci n'est actuellement pas disponible.\nVoulez-vous vous inscrire sur la liste d'attente ?");
 INSERT INTO Favorite (user_email, ad_id)

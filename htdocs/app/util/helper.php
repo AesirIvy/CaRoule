@@ -1,8 +1,4 @@
 <?php
-function alert($msg) {
-	echo "alert({$msg})";
-}
-
 function console_log($data) {
 	$output = $data;
 	if (is_array($output)) {
