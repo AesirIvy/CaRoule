@@ -67,7 +67,7 @@ function unrollSendOption()
 }
 
 async function getLastMsgTimestamp() {
-	const response = await fetch("/message/getLastMsgTimestamp", { method: "GET" });
+	const response = await fetch("/message/get_last_msg_timestamp");
 	json = await response.json();
 	return Date.parse(json.send_at);
 }

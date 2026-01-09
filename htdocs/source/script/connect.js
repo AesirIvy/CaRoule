@@ -25,7 +25,7 @@ function login() {
 	<label>Mot de passe
 		<input required type="password" name="password">
 	</label>
-	<p>Mot de passe oublié ?<br><a href="/auth?action=reset_password">Recréez-en un nouveau.</a></p>
+	<p>Mot de passe oublié ?<br><a href="/auth/reset_password">Recréez-en un nouveau.</a></p>
 	<p>Vous n'avez pas de compte ?<br><a href="/app/controller/registration.php">Créez-en un maintenant.</a></p>
 	<input type="submit" name="login" value="Confirmer">
 	`

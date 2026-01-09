@@ -2,7 +2,7 @@
 <link rel="stylesheet" href="/source/style/connect.css">
 <script async src="/source/script/connect.js"></script>
 
-<header>
+<header class="flex ctr sb">
 
 <div id="company">
 	<a href="/">
@@ -10,7 +10,7 @@
 	</a>
 </div>
 
-<div id="nav-tool">
+<div id="nav-tool" class="flex">
 
 <?php
 if (isset($_SESSION["UID"])) {

@@ -1,3 +1,7 @@
+main {
+	min-height: 90vh;
+}
+
 .favorites-title {
 	text-align: center;
 	margin: 30px 0;

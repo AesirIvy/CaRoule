@@ -83,9 +83,9 @@ class MessagingService
 	public function get_last_msg_timestamp() {
 		if (session_status() === PHP_SESSION_NONE) { session_start(); }
 		header("Content-Type: application/json");
-		if (!isset($_SESSION["chat"]["id"])) { return json_encode("{ send_at: 0 }"); }
+		if (!isset($_SESSION["chat"]["id"])) { exit(json_encode("{ send_at: 0 }")); }
 		$res = $this->con->query("SELECT send_at FROM MMS WHERE chat_id = {$_SESSION["chat"]["id"]} ORDER BY id DESC");
-		return json_encode($res->fetch_assoc());
+		exit(json_encode($res->fetch_assoc()));
 	}
 
 	public function populateChat($res) {

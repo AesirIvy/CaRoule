@@ -5,85 +5,49 @@ $segments = explode("/", trim($path, "/"));
 
 switch($segments[0] ?? "") {
 	case "advert":
-		require "app/controller/Advert.php";
-		$controller = new Advert();
-		$action = $segments[1];
-
-		if ($_SERVER["REQUEST_METHOD"] === "POST") {
-			switch ($action) {
-				case "add":
-					$controller->add();
-			}
-		}
+	require "app/controller/Advert.php";
+	$controller = new Advert();
+	match ($segments[1]) {
+		"add" => $controller->add()
+	};
+	break;
 
 	case "auth":
-		require "app/controller/Auth.php";
-
-		$controller = new AuthController();
-		$action = $segments[1] ?? "login";
-
-		if ($_SERVER["REQUEST_METHOD"] === "GET") {
-			switch ($_GET["action"]) {
-				case "reset_password":
-					$controller->reset_password();
-					break;
-				case "send_code":
-					$controller->send_code();
-					break;
-			}
-		}
-
-		else if ($_SERVER["REQUEST_METHOD"] === "POST") {
-			switch ($action) {
-				case "check_code":
-					$controller->check_code();
-					break;
-				case "update_password":
-					$controller->update_password();
-					break;
-				case "login":
-					$controller->login();
-					break;
-				case "logout":
-					$controller->logout();
-					break;
-			}
-		}
-
-		break;
+	require "app/controller/Auth.php";
+	$controller = new AuthController();
+	match ($segments[1]) {
+		"reset_password" => $controller->reset_password(),
+		"send_code" => $controller->send_code(),
+		"check_code" => $controller->check_code(),
+		"update_password" => $controller->update_password(),
+		"login" => $controller->login(),
+		"logout" => $controller->logout()
+	};
+	break;
 
 	case "message":
-		require "app/controller/Message.php";
+	require "app/controller/Message.php";
+	$controller = new MessagingService();
+	match ($segments[1]) {
+		"add" => $controller->add(),
+		"chat" => $controller->update_chat(),
+		"get_last_msg_timestamp" => $controller->get_last_msg_timestamp()
+	};
+	break;
 
-		$controller = new MessagingService();
-		$action = $segments[1];
-
-		if ($_SERVER["REQUEST_METHOD"] === "GET")
-		{
-			switch ($action) {
-				case "getLastMsgTimestamp":
-					echo $controller->get_last_msg_timestamp();
-					break;
-			}
-		}
-		else if ($_SERVER["REQUEST_METHOD"] === "POST")
-		{
-			switch ($action) {
-				case "add":
-					$controller->add();
-					break;
-				case "chat":
-					$controller->update_chat();
-					break;
-			}
-		}
-		break;
+	case "favorite":
+	require "app/controller/favorite.php";
+	match ($segments[1] ?? "page") {
+		"page" => serve_page(),
+		"delete_favorite" => delete_favorite()
+	};
+	break;
 
 	case "":
 	case "index.php":
-		include "app/view/home.php";
-		break;
+	include "app/view/home.php";
+	break;
 
 	default:
-		include "error/404.php";
+	include "error/404.php";
 }

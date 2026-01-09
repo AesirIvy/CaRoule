@@ -38,10 +38,7 @@ class AuthController {
 	}
 
 	public function send_code() {
-		if (!isset($_GET["email"]) || empty($_GET["email"])) {
-			exit(json_encode(["status" => "error", "message" => "Un email est requis"]));
-		}
-		$result = send_code($_GET["email"]);
+		$result = send_code($_POST["email"]);
 		if ($result) {
 			exit(json_encode(["status" => "error", "message" => $result]));
 		}
