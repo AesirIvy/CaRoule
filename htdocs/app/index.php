@@ -1,76 +1,129 @@
 <?php
-
-require_once 'controllers/ForumController.php';
+require_once $_SERVER["DOCUMENT_ROOT"] . "/app/util/global.php";
+require_once $_SERVER["DOCUMENT_ROOT"] . "/app/model/database.php";
+require_once $_SERVER["DOCUMENT_ROOT"] . "/app/model/ForumModel.php";
+require_once $_SERVER["DOCUMENT_ROOT"] . "/app/controller/ForumController.php";
 
 $action = isset($_GET['action']) ? $_GET['action'] : 'index';
-
 $controller = new ForumController();
+$current_email = isset($_SESSION['email']) ? $_SESSION['email'] : null;
+?>
 
-switch($action) {
-    case 'index':
-        $topics = $controller->index();
-        include 'views/forum_list.php';
-        break;
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Ça Roule | Forum</title>
+	<link rel="stylesheet" href="/source/style/header.css">
+	<link rel="stylesheet" href="/source/style/footer.css">
+	<link rel="stylesheet" href="/source/style/forum.css">
+	<script async src="/source/script/this_page.js"></script>
+	<style>
+		:root {
+			--back-color: #f5f5f5;
+			--front-color: #333;
+			--front-color-highlight: #fff;
+			--red: #e74c3c;
+			--red-highlight: #c0392b;
+		}
+		
+		body {
+			display: flex;
+			flex-direction: column;
+			min-height: 100vh;
+		}
+		
+		main {
+			flex: 1;
+			padding: 2em 5%;
+		}
+	</style>
+</head>
+<body>
+	<?php include rpath("/source/hypertext/header.php") ?>
 
-    case 'show':
-        if(isset($_GET['id'])) {
-            $data = $controller->show($_GET['id']);
-            include 'views/forum_detail.php';
-        } else {
-            header('Location: ?action=index');
-        }
-        break;
+	<main class="container">
+		<?php
+		switch($action) {
+			case 'index':
+				$topics = $controller->index();
+				include rpath("/source/hypertext/views/forum_list.php");
+				break;
 
-    case 'createTopic':
-        if($_SERVER['REQUEST_METHOD'] == 'POST') {
-            $title = isset($_POST['title']) ? $_POST['title'] : '';
-            $email = isset($_POST['email']) ? $_POST['email'] : '';
-            
-            $result = $controller->createTopic($title, $email);
-            
-            if($result['success']) {
-                header('Location: ?action=show&id=' . $result['id']);
-                exit;
-            } else {
-                echo "Erreur: " . htmlspecialchars($result['message']);
-            }
-        }
-        break;
+			case 'show':
+				if(isset($_GET['id'])) {
+					$data = $controller->show($_GET['id']);
+					if($data) {
+						include rpath("/source/hypertext/views/forum_detail.php");
+					} else {
+						echo '<div class="error">Topic non trouvé</div>';
+					}
+				} else {
+					header('Location: /app/index.php?action=index');
+				}
+				break;
 
-    case 'addResponse':
-        if($_SERVER['REQUEST_METHOD'] == 'POST') {
-            $content = isset($_POST['content']) ? $_POST['content'] : '';
-            $id_Topic = isset($_POST['id_Topic']) ? $_POST['id_Topic'] : '';
-            $email = isset($_POST['email']) ? $_POST['email'] : '';
-            
-            $result = $controller->addResponse($content, $id_Topic, $email);
-            
-            if($result['success']) {
-                header('Location: ?action=show&id=' . $id_Topic);
-                exit;
-            } else {
-                echo "Erreur: " . htmlspecialchars($result['message']);
-            }
-        }
-        break;
+			case 'createTopic':
+				if($_SERVER['REQUEST_METHOD'] == 'POST') {
+					$title = isset($_POST['title']) ? trim($_POST['title']) : '';
+					$email = isset($_POST['email']) ? trim($_POST['email']) : '';
+					
+					$result = $controller->createTopic($title, $email);
+					
+					if($result['success']) {
+						header('Location: /app/index.php?action=show&id=' . $result['id']);
+						exit;
+					} else {
+						$error = $result['message'];
+					}
+				}
+				include rpath("/source/hypertext/views/create_topic.php");
+				break;
 
-    case 'deleteTopic':
-        if(isset($_GET['id'])) {
-            $result = $controller->deleteTopic($_GET['id']);
-            header('Location: ?action=index');
-            exit;
-        }
-        break;
+			case 'addResponse':
+				if($_SERVER['REQUEST_METHOD'] == 'POST') {
+					$content = isset($_POST['content']) ? trim($_POST['content']) : '';
+					$id_Topic = isset($_POST['id_Topic']) ? (int)$_POST['id_Topic'] : '';
+					$email = isset($_POST['email']) ? trim($_POST['email']) : '';
+					
+					$result = $controller->addResponse($content, $id_Topic, $email);
+					
+					if($result['success']) {
+						header('Location: /app/index.php?action=show&id=' . $id_Topic);
+						exit;
+					} else {
+						$error = $result['message'];
+						$data = $controller->show($id_Topic);
+						include rpath("/source/hypertext/views/forum_detail.php");
+					}
+				}
+				break;
 
-    case 'deleteResponse':
-        if(isset($_GET['id']) && isset($_GET['topic_id'])) {
-            $result = $controller->deleteResponse($_GET['id']);
-            header('Location: ?action=show&id=' . $_GET['topic_id']);
-            exit;
-        }
-        break;
+			case 'deleteTopic':
+				if(isset($_GET['id'])) {
+					$result = $controller->deleteTopic($_GET['id']);
+					header('Location: /app/index.php?action=index');
+					exit;
+				}
+				break;
 
-    default:
-        header('Location: ?action=index');
-        break;
-}
+			case 'deleteResponse':
+				if(isset($_GET['id']) && isset($_GET['topic_id'])) {
+					$result = $controller->deleteResponse($_GET['id']);
+					header('Location: /app/index.php?action=show&id=' . $_GET['topic_id']);
+					exit;
+				}
+				break;
+
+			default:
+				header('Location: /app/index.php?action=index');
+				break;
+		}
+		?>
+	</main>
+
+	<?php include rpath("/source/hypertext/footer.html") ?>
+	<script async src="/source/script/forum.js"></script>
+</body>
+</html>
