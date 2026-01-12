@@ -1,0 +1,96 @@
+form {
+	display: flex;
+	flex-direction: row;
+	gap: 4em;
+}
+
+form img {
+	width: 16em;
+}
+
+label {
+	position: relative;
+	width: 19em;
+}
+
+label span {
+	position: absolute;
+	left: 10em;
+}
+
+input[type=checkbox] {
+	margin-left: 0;
+}
+
+input[type=file] {
+	display: none;
+}
+
+input[type=number] {
+	width: 8em;
+}
+
+input[type=number] {
+	appearance: textfield;
+}
+
+input[type=submit] {
+	border: none;
+	border-radius: 0.5em;
+	cursor: pointer;
+	font-size: large;
+	background-color: var(--red);
+	padding: 0.5em;
+}
+
+input[type=text] {
+	width: 10em;
+}
+
+.group {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5em;
+	border: 2px solid var(--front-color);
+	border-radius: 1em;
+	padding: 1em;
+	width: fit-content;
+}
+
+.group p {
+	font-size: x-large;
+	margin-top: 0;
+}
+
+.short {
+	width: 4em !important;
+}
+
+#dropBox {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	height: 10em;
+	width: 16em;
+
+	border: 2px solid var(--front-color);
+	border-radius: 1em;
+}
+
+#infoForOccasion {
+	display: none;
+	flex-direction: column;
+	gap: 1em;
+}
+
+#previewImage {
+	display: flex;
+	flex-direction: column;
+	gap: 1em;
+}
+
+.part {
+	display: flex;
+	flex-direction: column;
+	gap: 1em;
+}

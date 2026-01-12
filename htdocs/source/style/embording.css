@@ -1,0 +1,21 @@
+.action {
+	cursor: pointer;
+	user-select: none;
+}
+
+.illustration {
+	width: 100%;
+}
+
+.strongPoint {
+	border-radius: 1em;
+	padding: 1em;
+	width: 30%;
+
+	background-color: var(--back-color-event);
+}
+
+#strongPointContainer {
+	display: flex;
+	justify-content: space-between;
+}

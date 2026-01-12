@@ -1,0 +1,139 @@
+@media (prefers-color-scheme: dark) {
+	#cover::before {
+		background-image: url("/asset/image/koenigsegg-dark.avif");
+		filter: brightness(50%)
+	}
+}
+
+@media (prefers-color-scheme: light) {
+	#cover::before {
+		background-image: url("/asset/image/koenigsegg-light.avif");
+		filter: brightness(80%)
+	}
+}
+
+.main-utility {
+	display: flex;
+	flex-direction: column;
+	flex-grow: 1;
+	justify-content: space-around;
+	align-items: center;
+}
+
+.main-utility button {
+	font-size: x-large;
+
+	border-radius: 1em;
+	padding: 0.5em;
+
+	background-color: var(--red);
+}
+
+.main-utility button:hover {
+	background-color: var(--red-highlight);
+}
+
+.search-form {
+	display: flex;
+	flex-direction: column;
+
+	font-size: large;
+}
+
+.search-form button {
+	display: flex;
+	align-items: center;
+	gap: 1ch;
+
+	border-radius: 1em;
+	padding: 0.5em 1em;
+	background: none;
+	border: none;
+	font-size: large;
+}
+
+.search-form input {
+	font-size: large;
+}
+
+.search-form .top {
+	display: flex;
+	justify-content: space-around;
+}
+
+.search-form .bot {
+	display: flex;
+	gap: 1em;
+	margin: 1em;
+	padding: 1em;
+
+	background-color: var(--back-color);
+	border-radius: 1em;
+}
+
+.inline-input {
+	display: flex;
+	align-items: center;
+	gap: 1ch;
+}
+
+.inline-input::after {
+	content: "€";
+}
+
+#cover {
+	display: flex;
+	flex-direction: column;
+	height: 80vh;
+}
+
+#cover::before {
+	content: "";
+	position: absolute;
+	display: block;
+	z-index: -1;
+	width: 100%;
+	height: 80vh;
+
+	background-position: center;
+	background-size: cover;
+}
+
+#cover-search {
+	background-color: var(--red);
+	text-align: center;
+}
+
+#cover-search:hover {
+	background-color: var(--red-highlight);
+}
+
+@media (max-width: 640px) {
+	.inline-input {
+		display: none;
+	}
+
+	.search-form {
+		max-width: 100vw;
+	}
+
+	.search-form .bot {
+		display: flex;
+		gap: 0.5em;
+		margin: 0.25em;
+		padding: 0.5em;
+
+		background-color: var(--back-color);
+		border-radius: 1em;
+	}
+}
+
+@media (max-width: 760px) {
+	#budget {
+		max-width: 12ch;
+	}
+
+	#cover-search img {
+		display: none;
+	}
+}

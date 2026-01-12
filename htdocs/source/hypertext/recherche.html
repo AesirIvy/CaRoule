@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ça roule – Résultats pour Hayon</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Google Font -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    integrity="sha512-8V4nKXsBpYvydYFfAE3y2N/LYTtC6RjigURkZXgKq3Hvz7oE2RNI3T+74g7iycF1vi6CiHqjK0QImS6r09g1xg=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+  <link rel="stylesheet" href="/source/style/recherche.css">
+  <script async src="/source/script/recherche.js"></script>
+</head>
+
+<body>
+  <div>
+    <!-- HEADER -->
+    <header class="entete-principal">
+      <div class="entete-interieur">
+        <div class="ligne-haut">
+          <div class="marque">
+            <img
+              src="/asset/image/logo.svg"
+              alt="Logo Ça roule"
+              class="image-logo"
+            />
+            <span>Ça roule</span>
+          </div>
+
+          <div class="liens-nav">
+            <a href="#">Accueil</a>
+            <a href="#">Favoris</a>
+            <a href="#">Notifications</a>
+            <button class="pastille-profil" type="button">
+              <span>Mon profil</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bloc-recherche">
+          <div class="barre-recherche">
+            <div class="filtres-recherche">
+              <div class="filtre-recherche">
+                <strong>Voiture d'occasion</strong>
+                <i class="fa-solid fa-chevron-down"></i>
+              </div>
+              <div class="filtre-recherche">
+                <strong>Tous les modèles</strong>
+                <i class="fa-solid fa-chevron-down"></i>
+              </div>
+              <div class="filtre-recherche">
+                <span class="etiquette">Prix :</span>
+                <strong>Tous les prix</strong>
+                <i class="fa-solid fa-chevron-down"></i>
+              </div>
+            </div>
+
+            <button class="bouton-recherche" type="button">Rechercher</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="contenu-principal">
+      <!-- Sélection style -->
+      <h1 class="entete-style">Sélectionnez un style</h1>
+
+      <div class="ligne-styles">
+        <div class="element-style est-actif" data-style="Sedan">
+          <div class="element-style-interieur">
+            <img
+              src="/asset/image/cars/sedan.jpg"
+              alt="Logo Ça roule"
+              class="image-logo"
+            />
+            <div class="libelle-style">Sedan</div>
+          </div>
+        </div>
+
+        <div class="element-style" data-style="Coupe">
+          <div class="element-style-interieur">
+            <img
+              src="/asset/image/cars/coupe.jpg"
+              alt="Logo Ça roule"
+              class="image-logo"
+            />
+            <div class="libelle-style">Coupe</div>
+          </div>
+        </div>
+
+        <div class="element-style" data-style="SUV">
+          <div class="element-style-interieur">
+            <img
+              src="/asset/image/cars/suv.jpg"
+              alt="Logo Ça roule"
+              class="image-logo"
+            />
+            <div class="libelle-style">SUV</div>
+          </div>
+        </div>
+
+        <div class="element-style" data-style="Camion">
+          <div class="element-style-interieur">
+            <img
+              src="/asset/image/cars/truck.jpg"
+              alt="Logo Ça roule"
+              class="image-logo"
+            />
+            <div class="libelle-style">Camion</div>
+          </div>
+        </div>
+
+        <div class="element-style" data-style="Hayon">
+          <div class="element-style-interieur">
+            <img
+              src="/asset/image/cars/hayon.jpg"
+              alt="Logo Ça roule"
+              class="image-logo"
+            />
+            <div class="libelle-style">Hayon</div>
+          </div>
+        </div>
+
+        <div class="element-style" data-style="Convertible">
+          <div class="element-style-interieur">
+            <img
+              src="/asset/image/cars/mini.jpg"
+              alt="Logo Ça roule"
+              class="image-logo"
+            />
+            <div class="libelle-style">Convertible</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Infos -->
+      <div class="haut-liste">
+        <div class="fil-ariane">
+          <a href="#">Accueil</a> / Liste Sedan
+        </div>
+
+        <div class="ligne-haut-liste">
+          <div class="groupe-titre-liste">
+            <h2 data-style-courant>Résultats pour Sedan</h2>
+            <div class="compteur-resultats">1 – 12 de 96 résultats</div>
+          </div>
+
+          <div class="bloc-tri">
+            <span>Trier par :</span>
+            <div class="pastille-tri">
+              <span class="valeur">Plus populaire</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Produits -->
+      <div class="grille-cartes">
+
+        <article class="carte-vehicule">
+          <div class="conteneur-image-vehicule">
+            <span class="badge-carte badge-promo">Sale</span>
+            <button class="bouton-favori" type="button">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+            <img src="/asset/image/cars/car.png" alt="T-Cross 2023" class="image-vehicule" />
+          </div>
+          <div class="corps-carte-vehicule">
+            <div class="ligne-titre-vehicule">
+              <h3 class="nom-vehicule">T-Cross – 2023</h3>
+            </div>
+            <p class="sous-titre-vehicule">
+              4.0 D5 PowerPlus Momentum 5dr AWD Geartronic
+            </p>
+            <div class="meta-vehicule">
+              <div class="item-meta-vehicule">
+                <i class="fa-regular fa-gauge-high"></i> 15 Km
+              </div>
+              <div class="item-meta-vehicule">
+                <i class="fa-solid fa-gas-pump"></i> Pétrole
+              </div>
+              <div class="item-meta-vehicule">
+                <i class="fa-solid fa-gear"></i> CVT
+              </div>
+            </div>
+            <div class="pied-carte-vehicule">
+              <div class="prix">15,000€</div>
+              <button class="lien-details" type="button">
+                Voir les détails <i class="fa-solid fa-arrow-right-long"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="carte-vehicule">
+          <div class="conteneur-image-vehicule">
+            <span class="badge-carte badge-occasion">Occasion</span>
+            <button class="bouton-favori" type="button">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+            <img src="/asset/image/cars/car.png" alt="T-Cross 2023" class="image-vehicule" />
+          </div>
+          <div class="corps-carte-vehicule">
+            <div class="ligne-titre-vehicule">
+              <h3 class="nom-vehicule">BMW X8 – 5.0</h3>
+            </div>
+            <p class="sous-titre-vehicule">
+              4.0 D5 PowerPlus Momentum 5dr AWD Geartronic
+            </p>
+            <div class="meta-vehicule">
+              <div class="item-meta-vehicule">
+                <i class="fa-regular fa-gauge-high"></i> 100 Km
+              </div>
+              <div class="item-meta-vehicule">
+                <i class="fa-solid fa-bolt"></i> Hybride
+              </div>
+              <div class="item-meta-vehicule">
+                <i class="fa-solid fa-gear"></i> CVT
+              </div>
+            </div>
+            <div class="pied-carte-vehicule">
+              <div class="prix">12,000€</div>
+              <button class="lien-details" type="button">
+                Voir les détails <i class="fa-solid fa-arrow-right-long"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="carte-vehicule">
+          <div class="conteneur-image-vehicule">
+            <span class="badge-carte badge-promo">Sale</span>
+            <button class="bouton-favori" type="button">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+            <img src="/asset/image/cars/car.png" alt="T-Cross 2023" class="image-vehicule" />
+          </div>
+          <div class="corps-carte-vehicule">
+            <div class="ligne-titre-vehicule">
+              <h3 class="nom-vehicule">Ranger Black – 2021</h3>
+            </div>
+            <p class="sous-titre-vehicule">
+              3.0 D5 PowerPlus Momentum 5dr 4x4
+            </p>
+            <div class="meta-vehicule">
+              <div class="item-meta-vehicule">
+                <i class="fa-regular fa-gauge-high"></i> 250 Km
+              </div>
+              <div class="item-meta-vehicule">
+                <i class="fa-solid fa-gas-pump"></i> Pétrole
+              </div>
+              <div class="item-meta-vehicule">
+                <i class="fa-solid fa-gears"></i> Manuelle
+              </div>
+            </div>
+            <div class="pied-carte-vehicule">
+              <div class="prix">
+                165,000€
+                <span><s>180,000€</s></span>
+              </div>
+              <button class="lien-details" type="button">
+                Voir les détails <i class="fa-solid fa-arrow-right-long"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="carte-vehicule">
+          <div class="conteneur-image-vehicule">
+            <span class="badge-carte badge-promo">Sale</span>
+            <button class="bouton-favori" type="button">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+            <img src="/asset/image/cars/car.png" alt="T-Cross 2023" class="image-vehicule" />
+          </div>
+          <div class="corps-carte-vehicule">
+            <div class="ligne-titre-vehicule">
+              <h3 class="nom-vehicule">Audi A4 – 2022</h3>
+            </div>
+            <p class="sous-titre-vehicule">
+              2.0 D5 PowerDrive Premium 4dr
+            </p>
+            <div class="meta-vehicule">
+              <div class="item-meta-vehicule">
+                <i class="fa-regular fa-gauge-high"></i> 150 Km
+              </div>
+              <div class="item-meta-vehicule">
+                <i class="fa-solid fa-gas-pump"></i> Diesel
+              </div>
+              <div class="item-meta-vehicule">
+                <i class="fa-solid fa-gear"></i> CVT
+              </div>
+            </div>
+            <div class="pied-carte-vehicule">
+              <div class="prix">120,000€</div>
+              <button class="lien-details" type="button">
+                Voir les détails <i class="fa-solid fa-arrow-right-long"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="carte-vehicule">
+          <div class="conteneur-image-vehicule">
+            <button class="bouton-favori" type="button">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+            <img src="/asset/image/cars/car.png" alt="T-Cross 2023" class="image-vehicule" />
+          </div>
+          <div class="corps-carte-vehicule">
+            <div class="ligne-titre-vehicule">
+              <h3 class="nom-vehicule">T-Cross – 2023</h3>
+            </div>
+            <p class="sous-titre-vehicule">
+              4.0 D5 PowerPlus Momentum 5dr AWD Geartronic
+            </p>
+            <div class="meta-vehicule">
+              <div class="item-meta-vehicule">
+                <i class="fa-regular fa-gauge-high"></i> 19 Km
+              </div>
+              <div class="item-meta-vehicule">
+                <i class="fa-solid fa-gas-pump"></i> Pétrole
+              </div>
+              <div class="item-meta-vehicule">
+                <i class="fa-solid fa-gear"></i> CVT
+              </div>
+            </div>
+            <div class="pied-carte-vehicule">
+              <div class="prix">15,000€</div>
+              <button class="lien-details" type="button">
+                Voir les détails <i class="fa-solid fa-arrow-right-long"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="carte-vehicule">
+          <div class="conteneur-image-vehicule">
+            <button class="bouton-favori" type="button">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+            <img src="/asset/image/cars/car.png" alt="T-Cross 2023" class="image-vehicule" />
+          </div>
+          <div class="corps-carte-vehicule">
+            <div class="ligne-titre-vehicule">
+              <h3 class="nom-vehicule">C-Class – 2023</h3>
+            </div>
+            <p class="sous-titre-vehicule">
+              4.0 D5 PowerPlus Momentum 5dr AMG
+            </p>
+            <div class="meta-vehicule">
+              <div class="item-meta-vehicule">
+                <i class="fa-regular fa-gauge-high"></i> 50 Km
+              </div>
+              <div class="item-meta-vehicule">
+                <i class="fa-solid fa-gas-pump"></i> Pétrole
+              </div>
+              <div class="item-meta-vehicule">
+                <i class="fa-solid fa-gear"></i> Automatique
+              </div>
+            </div>
+            <div class="pied-carte-vehicule">
+              <div class="prix">150,000€</div>
+              <button class="lien-details" type="button">
+                Voir les détails <i class="fa-solid fa-arrow-right-long"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="carte-vehicule">
+          <div class="conteneur-image-vehicule">
+            <span class="badge-carte badge-occasion">Occasion</span>
+            <button class="bouton-favori" type="button">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+            <img src="/asset/image/cars/car.png" alt="T-Cross 2023" class="image-vehicule" />
+          </div>
+          <div class="corps-carte-vehicule">
+            <div class="ligne-titre-vehicule">
+              <h3 class="nom-vehicule">Ford Transit – 2021</h3>
+            </div>
+            <p class="sous-titre-vehicule">
+              4.0 D5 PowerPlus Momentum 5dr AWD
+            </p>
+            <div class="meta-vehicule">
+              <div class="item-meta-vehicule">
+                <i class="fa-regular fa-gauge-high"></i> 25,000 Km
+              </div>
+              <div class="item-meta-vehicule">
+                <i class="fa-solid fa-gas-pump"></i> Diesel
+              </div>
+              <div class="item-meta-vehicule">
+                <i class="fa-solid fa-gear"></i> Manuelle
+              </div>
+            </div>
+            <div class="pied-carte-vehicule">
+              <div class="prix">22,000€</div>
+              <button class="lien-details" type="button">
+                Voir les détails <i class="fa-solid fa-arrow-right-long"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="carte-vehicule">
+          <div class="conteneur-image-vehicule">
+            <span class="badge-carte badge-faible-km">Low Mileage</span>
+            <button class="bouton-favori" type="button">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+            <img src="/asset/image/cars/car.png" alt="T-Cross 2023" class="image-vehicule" />
+          </div>
+          <div class="corps-carte-vehicule">
+            <div class="ligne-titre-vehicule">
+              <h3 class="nom-vehicule">New GLC – 2023</h3>
+            </div>
+            <p class="sous-titre-vehicule">
+              4.0 D5 PowerPlus Momentum 5dr 4Matic
+            </p>
+            <div class="meta-vehicule">
+              <div class="item-meta-vehicule">
+                <i class="fa-regular fa-gauge-high"></i> 50 Km
+              </div>
+              <div class="item-meta-vehicule">
+                <i class="fa-solid fa-gas-pump"></i> Pétrole
+              </div>
+              <div class="item-meta-vehicule">
+                <i class="fa-solid fa-gear"></i> Automatique
+              </div>
+            </div>
+            <div class="pied-carte-vehicule">
+              <div class="prix">95,000€</div>
+              <button class="lien-details" type="button">
+                Voir les détails <i class="fa-solid fa-arrow-right-long"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="pagination">
+        <button class="bouton-page" type="button">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button class="bouton-page" type="button">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+    </main>
+  </div>
+  <script></script>
+</body>
+</html>
