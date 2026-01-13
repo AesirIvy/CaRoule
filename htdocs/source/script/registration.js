@@ -4,7 +4,7 @@ form.addEventListener("submit", async (event) => {
 	const status = document.getElementById("status");
 
 	// validation
-	const passwordInput = document.getElementById("password")
+	const passwordInput = document.getElementById("passwordInput")
 	const passwordConfirmationInput = document.getElementById("passwordConfirmation")
 	if (passwordInput.value != passwordConfirmationInput.value) {
 		const passwordConfirmationLabel = document.getElementById("passwordConfirmationLabel")
@@ -16,7 +16,7 @@ form.addEventListener("submit", async (event) => {
 
 	const formData = new FormData(form);
 
-	const response = await fetch("/app/controller/registration.php?action=send_code", {
+	const response = await fetch("/auth/confirmation", {
 		method: 'POST',
 		body: formData
 	});

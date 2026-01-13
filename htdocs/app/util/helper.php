@@ -27,12 +27,4 @@ function manageProfileDisplay($email, $pp_path, $is_company) {
 function rpath($path) {
 	return $_SERVER['DOCUMENT_ROOT'] . $path;
 }
-
-function send_code($email) {
-	$_SESSION["code"] = rand(100000, 999999);
-	$_SESSION["expire"] = time() + 300;
-	$cmd = "{$_SERVER["DOCUMENT_ROOT"]}/send_mail.py auth@caroule.fr";
-	$msg = "Veuillez ne jamais partager ce code.";
-	return shell_exec("python {$cmd} {$email} \"Code de vérification est {$_SESSION["code"]} \" \"{$msg}\" 2>&1");
-}
 ?>

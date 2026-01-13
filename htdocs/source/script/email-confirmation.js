@@ -6,7 +6,7 @@ form.addEventListener("submit", async (event) => {
 	const formData = new FormData(form)
 	formData.append("code", Array.from(inputs, (input) => input.value).join(""))
 
-	const response = await fetch("/app/controller/registration.php?action=validate", {
+	const response = await fetch("/auth/check_code", {
 		method: 'POST',
 		body: formData
 	})
@@ -21,7 +21,7 @@ form.addEventListener("submit", async (event) => {
 })
 
 async function resend() {
-	const response = await fetch("/app/controller/registration.php?action=resend_code", {
+	const response = await fetch("/auth/resend_code", {
 		method: 'POST'
 	})
 	const data = await response.json()

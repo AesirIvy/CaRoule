@@ -1,6 +1,7 @@
 <?php
 require_once $_SERVER["DOCUMENT_ROOT"] . "/app/util/helper.php";
 require_once rpath("/app/model/database.php");
+require_once rpath("/app/util/store_file.php");
 
 class MessagingService {
 	private $con;
@@ -20,7 +21,7 @@ class MessagingService {
 		$uploaded_files = ["document" => [], "image" => [], "video" => []];
 		foreach ($uploaded_files as $type => $files) {
 			if (!empty($_FILES[$type]['name'][0])) {
-				$uploaded_files = $this->appendFile($type, $uploaded_files);
+				$uploaded_files[$type] = $this->store_file($type, $uploaded_files[$type]);
 			}
 		}
 
@@ -174,16 +175,5 @@ class MessagingService {
 	public function update_chat() {
 		if (session_status() === PHP_SESSION_NONE) { session_start(); }
 		$_SESSION["chat"] = ["id" => $_POST["chat_id"], "username" => $_POST["chat_username"]];
-	}
-
-	private function appendFile($type, $uploaded_files) {
-		foreach ($_FILES[$type]["tmp_name"] as $key => $tmp_name) {
-			if ($_FILES[$type]['error'][$key] !== UPLOAD_ERR_OK) { continue; }
-			$file_name = uniqid(more_entropy: true) . '_' . $_FILES[$type]['name'][$key];
-			if (move_uploaded_file($tmp_name, rpath("/user/{$_SESSION["UID"]}/{$type}/{$file_name}"))) {
-				$uploaded_files[$type][] = $file_name;
-			}
-		}
-		return $uploaded_files;
 	}
 }

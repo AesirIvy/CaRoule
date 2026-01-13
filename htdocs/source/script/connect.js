@@ -26,7 +26,7 @@ function login() {
 		<input required type="password" name="password">
 	</label>
 	<p>Mot de passe oublié ?<br><a href="/auth/reset_password">Recréez-en un nouveau.</a></p>
-	<p>Vous n'avez pas de compte ?<br><a href="/app/controller/registration.php">Créez-en un maintenant.</a></p>
+	<p>Vous n'avez pas de compte ?<br><a href="/auth/register">Créez-en un maintenant.</a></p>
 	<input type="submit" name="login" value="Confirmer">
 	`
 	html = document.getElementsByTagName("html")[0]
@@ -41,7 +41,7 @@ function login() {
 		const response = await fetch("/auth/login", {
 			method: 'POST',
 			body: formData
-		});
+		})
 		const data = await response.json()
 
 		if (data.status == "success") {

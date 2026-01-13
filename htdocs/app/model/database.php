@@ -20,23 +20,36 @@ class DatabaseManager {
 	}
 
 	public function insert($values) {
+		$command = "INSERT INTO {$this->table}";
 		switch ($this->table) {
+			case "Ad":
+			$stmt = $this->con->prepare("{$command} (seller_email, make, model, transmission, description, original_price)" .
+				"VALUES (?, ?, ?, ?, ?, ?)");
+			$stmt->bind_param("sssssi", $values[0], $values[1], $values[2], $values[3], $values[4], $values[5]);
+			break;
+
 			case "Forum_Topic":
-			$stmt = $this->con->prepare("INSERT INTO {$this->table} (title, author_email) VALUES (?, ?)");
+			$stmt = $this->con->prepare("{$command} (title, author_email) VALUES (?, ?)");
 			$stmt->bind_param("ss", $values[0], $values[1]);
 			break;
 
 			case "Forum_Response":
-			$stmt = $this->con->prepare("INSERT INTO {$this->table} (content, topic_id, author_email) VALUES (?, ?, ?)");
+			$stmt = $this->con->prepare("{$command} (content, topic_id, author_email) VALUES (?, ?, ?)");
 			$stmt->bind_param("sis", $values[0], $values[1], $values[2]);
 			break;
 
+			case "Picture":
+			$stmt = $this->con->prepare("{$command} (ad_id, path) VALUES (?, ?)");
+			$stmt->bind_param("is", $values[0], $values[1]);
+			break;
+
 			case "User":
-			$stmt = $this->con->prepare("INSERT INTO {$this->table} (email, username, password) VALUES (?, ?, ?)");
+			$stmt = $this->con->prepare("{$command} (email, username, password) VALUES (?, ?, ?)");
 			$stmt->bind_param("sss", $values[0], $values[1], $values[2]);
 			break;
 		}
 		$stmt->execute();
+		return $stmt->insert_id;
 	}
 
 	public function select($target, $value=NULL) {

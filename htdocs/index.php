@@ -17,11 +17,15 @@ switch($segments[0] ?? "") {
 	$controller = new AuthController();
 	match ($segments[1]) {
 		"reset_password" => $controller->reset_password(),
-		"send_code" => $controller->send_code(),
+		"confirmation" => $controller->confirmation(),
+		"ask_for_code" => $controller->ask_for_code(),
+		"resend_code" => $controller->resend_code(),
 		"check_code" => $controller->check_code(),
 		"update_password" => $controller->update_password(),
 		"login" => $controller->login(),
-		"logout" => $controller->logout()
+		"logout" => $controller->logout(),
+		"register" => $controller->register(),
+		"register_confirmation" => $controller->register("confirmation")
 	};
 	break;
 

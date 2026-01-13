@@ -1,34 +1,27 @@
 <?php
 require_once $_SERVER["DOCUMENT_ROOT"] . "/app/util/helper.php";
+require_once rpath("/app/model/database.php");
+require_once rpath("/app/util/store_file.php");
 
 class Advert {
-	private $con;
+	private $ad_dbman;
 
 	public function __construct() {
-		$ini = parse_ini_file(rpath("/config.ini"));
-		$this->con = new mysqli($ini["servername"], $ini["username"], $ini["password"], $ini["dbname"]);
+		$this->ad_dbman = new DatabaseManager("Ad");
+		$this->picture_dbman = new DatabaseManager("Picture");
 	}
 
 	public function add() {
 		if (session_status() === PHP_SESSION_NONE) { session_start(); }
-		// $user_dir = "user/{$_SESSION['UID']}/";
-		// if (!is_dir($user_dir . "image")) { mkdir($user_dir . "image", 0775, true); }
-
-		// $uploaded_file = "";
-
-		// if (!empty($_FILES['img']['name'])) {
-		// 	$tmp_name = $_FILES['img']['tmp_name'];
-		// 	if ($_FILES['img']['error'] === UPLOAD_ERR_OK) {
-		// 		$file_name = uniqid(more_entropy: true) . '_' . $_FILES['img']['name'];
-		// 		if (move_uploaded_file($tmp_name, $user_dir . "image/" . $file_name)) {
-		// 			$uploaded_file = $file_name;
-		// 		}
-		// 	}
-		// }
-		$stmt = $this->con->prepare("INSERT INTO Ad (seller_email, make, model, transmission, description, original_price) VALUES (?, ?, ?)");
-		$stmt->bind_param("ssi",
-			$_SESSION["UID"], $_POST["make"], $_POST["model"], $_POST["transmission"], $_POST["description"], $_POST["original_price"]
-			);
-		$stmt->execute();
+		$uploaded_images = [];
+		store_file("image", $uploaded_images);
+		$values = [
+			$_SESSION["UID"], $_POST["make"], $_POST["model"], $_POST["transmission"], $_POST["description"],
+			$_POST["original_price"]
+			];
+		$ad_id = $this->ad_dbman->insert($values);
+		foreach ($uploaded_images as $image) {
+			$this->picture_dbman->insert([$image, $ad_id]);
+		}
 	}
 }

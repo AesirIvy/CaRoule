@@ -12,7 +12,7 @@ emailForm.addEventListener("submit", async (event) => {
 	const email = emailInput.value.trim()
 	const formData = new FormData()
 	formData.append("email", email)
-	const response = await fetch("/auth/send_code", { method: "POST", body: formData })
+	const response = await fetch("/auth/ask_for_code", { method: "POST", body: formData })
 	const data = await response.json()
 	if (data.status == "success") {
 		emailForm.style.display = "none";
