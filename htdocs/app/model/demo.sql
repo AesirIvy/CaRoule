@@ -28,3 +28,54 @@ INSERT INTO Favorite (user_email, ad_id)
 	VALUES ("limail", 1);
 INSERT INTO Favorite (user_email, ad_id)
 	VALUES ("limail", 2);
+
+INSERT INTO Ad (
+    id,
+	seller_email,
+    original_price,
+    new_price,
+    description,
+    is_used,
+    mileage,
+    make,
+    model,
+    color,
+    body_type,
+    transmission,
+    engine_type,
+    engine_power,
+    drive_type,
+    door_number,
+    seat_number,
+    fuel_type
+) VALUES (
+	3,
+    'limail',                     -- Doit correspondre à un email existant dans User
+    9500,                         -- Prix original
+    NULL,                         -- Prix neuf, optionnel
+    'Cette voiture est en très bon état, entretenue régulièrement. Idéale pour la ville.', -- Description
+    TRUE,                         -- Voiture d’occasion
+    54600,                        -- Kilométrage
+    'Citroën',                    -- Marque
+    'Traction Avant',             -- Modèle
+    'Noir',                        -- Couleur
+    'Berline à 4 portes',         -- Type de carrosserie
+    'Manuelle',                   -- Boîte de vitesse
+    'Essence',                     -- Type de moteur / carburant
+    52,                            -- Puissance en kW
+    NULL,                          -- Type de transmission (si différent)
+    4,                             -- Nombre de portes
+    4,                             -- Nombre de places
+    'essence'                     -- Carburant
+);
+
+INSERT INTO Picture (ad_id, path)
+	VALUES (3, '/asset/image/Voitures/Traction_1.jpg'), (3, '/asset/image/Voitures/Traction_2.jpg'), (3, '/asset/image/Voitures/Traction_3.jpg');
+
+INSERT INTO FAQ (question, answer) VALUES
+("comment contacter un vendeur",
+ "Cliquez sur le bouton « Contacter » sur l'annonce pour discuter avec le vendeur."),
+("le paiement est-il sécurisé",
+ "CaRoule ne gère pas les paiements. Acheteur et vendeur décident ensemble."),
+("est-ce gratuit",
+ "Oui, publier et consulter des annonces est gratuit sur CaRoule.");

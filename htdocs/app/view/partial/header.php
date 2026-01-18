@@ -23,3 +23,5 @@ if (isset($_SESSION["UID"])) {
 </div>
 
 </header>
+
+<?php include rpath("/app/view/partial/chatbot.php"); ?>

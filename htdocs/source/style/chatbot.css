@@ -1,0 +1,79 @@
+#chatbot-toggle {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--primaire);
+    color: white;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--ombre-carte);
+    z-index: 999;
+}
+
+#chatbot {
+    position: fixed;
+    bottom: 90px;
+    right: 24px;
+    width: 320px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: var(--ombre-carte);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 999;
+}
+
+.chatbot-header {
+    background: var(--fond-entete);
+    color: white;
+    padding: 14px;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+}
+
+#chatbot-messages {
+    padding: 14px;
+    height: 240px;
+    overflow-y: auto;
+    font-size: 12px;
+}
+
+#chatbot-close{
+    cursor: pointer;
+}
+
+.bot {
+    background: var(--panneau-doux);
+    padding: 8px 12px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+}
+
+.chatbot-choices {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-top: 1px solid var(--bordure-douce);
+}
+
+.chatbot-choices button {
+    background: var(--panneau-doux);
+    border: 1px solid var(--bordure-douce);
+    padding: 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.chatbot-choices button:hover {
+    background: var(--primaire);
+    color: white;
+}

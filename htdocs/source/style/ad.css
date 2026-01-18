@@ -17,7 +17,7 @@ main h1{
 }
 
 .titre_vendeur{
-	color: var(--front-color-dim);
+	color: var(--texte-muet);
 }
 
 .haut_annonce{
@@ -36,12 +36,13 @@ main h1{
 }
 
 .tableau_spec{
+	font-size: 11px;
 	width: 100%;
 	border-collapse: collapse;
-	background: var(--back-color-event-highlight);
-	border-radius: 12px;
+	background: var(--panneau-doux);
+	border-radius: 22px;
 	overflow: hidden;
-	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+	box-shadow: var(--ombre-carte);
 }
 
 .tableau_spec th, .tableau_spec td{
@@ -51,11 +52,12 @@ main h1{
 }
 
 .tableau_spec th{
-	color: var(--front-color);
+	color: var(--texte-muet);
 	font-size: 0.85rem;
 	text-transform: uppercase;
 	letter-spacing: 0.03em;
-	background: var(--back-color-event);
+	background: transparent;
+	background: var(--fond-panneau);
 	font-weight: 600;
 	width: 40%;
 }
@@ -65,7 +67,7 @@ main h1{
 }
 
 .tableau_spec tr:not(:last-child) {
-	border-bottom: 1px solid var(--front-color-dim);
+	border-bottom: 1px solid var(--texte-muet);
 }
 
 .tableau_spec tr:hover{
@@ -116,8 +118,8 @@ main h1{
 	position: absolute;
 	top: 50%;
 	transform: translateY(-50%);
-	background: var(--back-color-event);
-	color: var(--front-color);
+	background: var(--fond-panneau);
+	color: var(--texte-principal);
 	border: none;
 	padding: 12px;
 	cursor: pointer;
@@ -144,10 +146,10 @@ main h1{
 	align-items: stretch;
 	white-space: normal;
 	padding: 20px;
-	background: var(--back-color-event);
+	background: var(--fond-panneau);
 	gap: 20px;
-	border-radius: 12px;
-	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+	border-radius: 22px;
+	box-shadow: var(--ombre-carte);
 }
 
 .contact_desc_line::before{
@@ -160,7 +162,7 @@ main h1{
 }
 
 .contact_desc_line span{
-	background: var(--back-color-event-highlight);
+	background: var(--panneau-doux);
 	padding: 6px 12px;
 	border-radius: 6px;
 	font-size: medium;
@@ -170,7 +172,7 @@ main h1{
 	display: inline-block;
 	font-size: clamp(2.6rem, 4vw, 3.2rem);
 	font-weight: 900;
-	color: var(--red-x-highlight);
+	color: #ef4444;
 	margin-bottom: 10px;
 	line-height: 1.1;
 	width: fit-content;
@@ -181,8 +183,8 @@ main h1{
 	border-radius: 8px;
 	padding: 16px 18px;
 	font-size: 0.95rem;
-	color: var(--front-color);
-	background: var(--back-color-event-highlight);
+	color: var(--texte-principal);
+	background: var(--panneau-doux);
 	flex: 1 1 0;
 	min-width:0;
 	white-space: normal;
@@ -192,21 +194,21 @@ main h1{
 	align-self: flex-end;
 	margin-left: auto;
 	flex: 0 0 auto;
-	background-color: var(--blue);
-	color: var(--front-color-highlight);
+	background-color: var(--primaire);
+	color: #fff;
 	border: none;
-	border-radius: 30px;
+	border-radius: 999px;
 	padding: 14px 26px;
 	margin-top: 15px;
-	font-size: 1.1rem;
-	font-weight: 600;
+	font-size: 13px;
+	font-weight: 500;
 	cursor: pointer;
 	transition: background 0.3s;
-	box-shadow: 0 4px 10px rgba(47, 164, 231, 0.3);
+	box-shadow: 0 12px 36px rgba(64, 95, 242, 0.6);
 }
 
 .Bouton_contact:hover {
-	background-color: var(--blue-highlight);
+	background-color: var(--primaire-clair);
 	transform: translateY(-1px);
 }
 

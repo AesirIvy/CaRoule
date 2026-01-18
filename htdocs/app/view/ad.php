@@ -25,7 +25,7 @@ require_once $_SERVER["DOCUMENT_ROOT"] . "/app/util/helper.php";
 				    <div class="carousel-track">
 					    <?php
 					    foreach ($pictures as $picture) {
-						    echo "<img src='{$picture["picture_path"]}' alt='image de la voiture'>";
+						    echo "<img src='{$picture["path"]}' alt='image de la voiture'>";
 					    }
 					    ?>
 				    </div>
@@ -70,7 +70,7 @@ require_once $_SERVER["DOCUMENT_ROOT"] . "/app/util/helper.php";
 
     <div class = "contact_desc_line">
 	    <span class="prix"><?= $ad["original_price"] ?>&nbsp;€</span>
-	    <div class="Description_encadre"><?= $ad["content"] ?></div>
+	    <div class="Description_encadre"><?= $ad["description"] ?></div>
 	    <button class = "Bouton_contact">Contacter</button></p>
     </div>
 
