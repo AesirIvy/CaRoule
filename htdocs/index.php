@@ -84,6 +84,14 @@ switch($segments[0] ?? "") {
 			}
 		}
         break;
+
+		case "search":
+			require "app/controller/SearchController.php";
+			$controller = new SearchController();
+			match ($segments[1] ?? "results") {
+				"results" => $controller->results()
+			};
+			break;		
 		
 	case "recherche":
 		include "app/view/recherche.php";
