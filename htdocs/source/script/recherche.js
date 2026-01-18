@@ -7,7 +7,7 @@
         element.classList.add("est-actif");
 
         const libelle =
-          element.querySelector(".libelle-style")?.textContent?.trim() || "Hayon";
+          element.querySelector(".libelle-style")?.textContent?.trim() || " ";
 
         if (titreStyleCourant) {
           titreStyleCourant.textContent = "Résultats pour " + libelle;

@@ -2,14 +2,8 @@
 <link rel="stylesheet" href="/source/style/recherche.css">
 <script async src="/source/script/recherche.js"></script>
 <title>Ça Roule | Recherche</title>
+<main>
 
 <?php include rpath("/source/hypertext/recherche.html") ?>
-
-<main>
-<nav>
-	<button class="irreversible">Modify FAQ</button>
-	<button class="irreversible">Modify ToS</button>
-</nav>
-<div id="result">
-</div>
 </main>
+

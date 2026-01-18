@@ -35,7 +35,8 @@ try {
 
 	$query = file_get_contents("legal-notice.sql");
 	$con->multi_query($query);
-	consume_result($con);
+	consume_result($con);	
+
 
 	echo "<p>Database has been successfully created, check it on <a href='http://localhost/phpmyadmin/'>phpMyAdmin</a></p>";
 
@@ -48,8 +49,13 @@ try {
 		$query = file_get_contents("demo.sql");
 		$con->multi_query($query);
 		consume_result($con);
+		$query = file_get_contents("ad.sql");
+		$con->multi_query($query);
+		consume_result($con);	
 		echo "<p>Demo value as been inserted into the database.</p>";
 	}
+
+
 } catch (Exception $error) {
 	echo $error;
 }
