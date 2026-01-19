@@ -14,7 +14,11 @@
 
 <?php
 if (isset($_SESSION["UID"])) {
-	include "nav_user.html";
+	if ($_SESSION["is_admin"] == 1) {
+    	include "nav_admin.html";
+	} else {
+		include "nav_user.html";
+}
 } else {
 	include "nav_anonymous.html";
 }

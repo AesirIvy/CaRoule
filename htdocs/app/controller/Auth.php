@@ -24,6 +24,7 @@ class AuthController {
 		}
 
 		$_SESSION["UID"] = $_POST["email"];
+		$_SESSION["is_admin"] = $row["is_admin"];
 		exit(json_encode(["status" => "success", "message" => "Connexion réussie"]));
 	}
 

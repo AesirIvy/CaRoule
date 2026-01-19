@@ -48,6 +48,9 @@ try {
 		$query = file_get_contents("demo.sql");
 		$con->multi_query($query);
 		consume_result($con);
+		$query = file_get_contents("ad.sql");
+		$con->multi_query($query);
+		consume_result($con);	
 		echo "<p>Demo value as been inserted into the database.</p>";
 	}
 } catch (Exception $error) {
