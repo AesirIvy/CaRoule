@@ -4,7 +4,6 @@ require_once rpath("/app/model/database.php");
 
 class AuthController {
 	private $user_dbman;
-
 	public function __construct() {
 		if (session_status() === PHP_SESSION_NONE) { session_start(); }
 		$this->user_dbman = new DatabaseManager("User");
