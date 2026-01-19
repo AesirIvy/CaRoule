@@ -320,6 +320,25 @@ a {
     color: var(--texte-muet);
 }
 
+.select-tri {
+	border-radius: 999px;
+	border: 1px solid var(--bordure-douce);
+	padding: 8px 14px;
+	background: #ffffff;
+	font-size: 11px;
+	color: var(--texte-principal);
+	font-weight: 500;
+	box-shadow: 0 2px 6px rgba(148, 163, 184, 0.3);
+	cursor: pointer;
+	outline: none;
+}
+
+.select-tri:focus {
+	border-color: var(--bordure-douce);
+	box-shadow: 0 2px 6px rgba(148, 163, 184, 0.3);
+}
+
+
 .pastille-tri {
     border-radius: 999px;
     border: 1px solid var(--bordure-douce);

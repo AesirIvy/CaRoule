@@ -53,3 +53,17 @@ document.addEventListener("DOMContentLoaded", () => {
 		});
 	});
 });
+<<<<<<< HEAD
+=======
+
+// TRI
+const sortSelect = document.getElementById("sortSelect");
+if (sortSelect) {
+	sortSelect.addEventListener("change", () => {
+		const url = new URL(window.location.href);
+		url.searchParams.set("sort", sortSelect.value);
+		url.searchParams.set("page", "1"); // reset pagination
+		window.location.href = url.toString();
+	});
+}
+>>>>>>> 51eb4cf (commit)

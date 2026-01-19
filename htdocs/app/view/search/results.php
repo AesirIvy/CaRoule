@@ -7,6 +7,20 @@ $perPage = (int)($data["perPage"] ?? 12);
 $start = ($total === 0) ? 0 : (($page - 1) * $perPage + 1);
 $end = min($page * $perPage, $total);
 
+<<<<<<< HEAD
+=======
+$sort = $_GET["sort"] ?? "popular";
+
+$sortLabelMap = [
+	"popular" => "Plus populaire",
+	"price_asc" => "Prix croissant",
+	"price_desc" => "Prix décroissant",
+	"km_asc" => "Kilométrage croissant",
+	"km_desc" => "Kilométrage décroissant",
+];
+$sortLabel = $sortLabelMap[$sort] ?? "Plus populaire";
+
+>>>>>>> 51eb4cf (commit)
 $currentStyle = strtolower($_GET["body_type"] ?? "sedan"); // ex "hayon"
 $displayStyle = ucfirst($currentStyle);
 
@@ -64,8 +78,14 @@ function fuel_icon($fuel_type) {
 				</div>
 
 				<div class="liens-nav">
+<<<<<<< HEAD
 					<a href="#">Accueil</a>
 					<a href="#">Favoris</a>
+=======
+					<a a href="/">Accueil</a>
+					<a href="/app/controller/favorite.php">Favoris</a>
+					<a href="/app/view/messaging.php">Messages</a>
+>>>>>>> 51eb4cf (commit)
 					<a href="#">Notifications</a>
 					<button class="pastille-profil" type="button">
 						<span>Mon profil</span>
@@ -159,12 +179,26 @@ function fuel_icon($fuel_type) {
 				</div>
 
 				<div class="bloc-tri">
+<<<<<<< HEAD
 					<span>Trier par :</span>
 					<div class="pastille-tri">
 						<span class="valeur">Plus populaire</span>
 						<i class="fa-solid fa-chevron-down"></i>
 					</div>
 				</div>
+=======
+	<span>Trier par :</span>
+
+	<select id="sortSelect" class="select-tri">
+		<option value="popular" <?= $sort === "popular" ? "selected" : "" ?>><?= h($sortLabelMap["popular"]) ?></option>
+		<option value="price_asc" <?= $sort === "price_asc" ? "selected" : "" ?>><?= h($sortLabelMap["price_asc"]) ?></option>
+		<option value="price_desc" <?= $sort === "price_desc" ? "selected" : "" ?>><?= h($sortLabelMap["price_desc"]) ?></option>
+		<option value="km_asc" <?= $sort === "km_asc" ? "selected" : "" ?>><?= h($sortLabelMap["km_asc"]) ?></option>
+		<option value="km_desc" <?= $sort === "km_desc" ? "selected" : "" ?>><?= h($sortLabelMap["km_desc"]) ?></option>
+	</select>
+</div>
+
+>>>>>>> 51eb4cf (commit)
 			</div>
 		</div>
 
@@ -236,7 +270,11 @@ function fuel_icon($fuel_type) {
 							</div>
 
 							<button class="lien-details" type="button"
+<<<<<<< HEAD
 								onclick="location.href='/advert/details?id=<?= (int)$ad['id'] ?>'">
+=======
+								onclick="location.href='/app/controller/publication.php?id=<?= (int)$ad['id'] ?>'">		
+>>>>>>> 51eb4cf (commit)
 								Voir les détails <i class="fa-solid fa-arrow-right-long"></i>
 							</button>
 						</div>
