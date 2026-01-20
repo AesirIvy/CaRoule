@@ -7,8 +7,6 @@ $perPage = (int)($data["perPage"] ?? 12);
 $start = ($total === 0) ? 0 : (($page - 1) * $perPage + 1);
 $end = min($page * $perPage, $total);
 
-<<<<<<< HEAD
-=======
 $sort = $_GET["sort"] ?? "popular";
 
 $sortLabelMap = [
@@ -20,7 +18,6 @@ $sortLabelMap = [
 ];
 $sortLabel = $sortLabelMap[$sort] ?? "Plus populaire";
 
->>>>>>> 51eb4cf (commit)
 $currentStyle = strtolower($_GET["body_type"] ?? "sedan"); // ex "hayon"
 $displayStyle = ucfirst($currentStyle);
 
@@ -58,11 +55,10 @@ function fuel_icon($fuel_type) {
 	<link
 		rel="stylesheet"
 		href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-		integrity="sha512-8V4nKXsBpYvydYFfAE3y2N/LYTtC6RjigURkZXgKq3Hvz7oE2RNI3T+74g7iycF1vi6CiHqjK0QImS6r09g1xg=="
 		crossorigin="anonymous"
 		referrerpolicy="no-referrer"
 	/>
-	<link rel="stylesheet" href="/source/style/recherche.css">
+<link rel="stylesheet" href="/source/style/recherche.css?v=<?= filemtime($_SERVER['DOCUMENT_ROOT'].'/source/style/recherche.css') ?>">
 	<script defer src="/source/script/recherche.js"></script>
 </head>
 
@@ -78,14 +74,9 @@ function fuel_icon($fuel_type) {
 				</div>
 
 				<div class="liens-nav">
-<<<<<<< HEAD
-					<a href="#">Accueil</a>
-					<a href="#">Favoris</a>
-=======
-					<a a href="/">Accueil</a>
+					<a href="/">Accueil</a>
 					<a href="/app/controller/favorite.php">Favoris</a>
 					<a href="/app/view/messaging.php">Messages</a>
->>>>>>> 51eb4cf (commit)
 					<a href="#">Notifications</a>
 					<button class="pastille-profil" type="button">
 						<span>Mon profil</span>
@@ -125,42 +116,42 @@ function fuel_icon($fuel_type) {
 		<div class="ligne-styles">
 			<div class="element-style <?= $currentStyle === "sedan" ? "est-actif" : "" ?>" data-style="sedan">
 				<div class="element-style-interieur">
-					<img src="/asset/image/Voitures/recherche/sedanNoir.png" alt="Sedan" class="image-logo" />
+					<img src="/asset/image/Voitures/recherche/sedanNoir.png" alt="Sedan" class="image-style" />
 					<div class="libelle-style">Sedan</div>
 				</div>
 			</div>
 
 			<div class="element-style <?= $currentStyle === "coupe" ? "est-actif" : "" ?>" data-style="coupe">
 				<div class="element-style-interieur">
-					<img src="/asset/image/Voitures/recherche/coupeNoir.png" alt="Coupe" class="image-logo" />
+					<img src="/asset/image/Voitures/recherche/coupeNoir.png" alt="Coupe" class="image-style" />
 					<div class="libelle-style">Coupe</div>
 				</div>
 			</div>
 
 			<div class="element-style <?= $currentStyle === "suv" ? "est-actif" : "" ?>" data-style="suv">
 				<div class="element-style-interieur">
-					<img src="/asset/image/Voitures/recherche/suvNoir.png" alt="SUV" class="image-logo" />
+					<img src="/asset/image/Voitures/recherche/suvNoir.png" alt="SUV" class="image-style" />
 					<div class="libelle-style">SUV</div>
 				</div>
 			</div>
 
 			<div class="element-style <?= $currentStyle === "camion" ? "est-actif" : "" ?>" data-style="camion">
 				<div class="element-style-interieur">
-					<img src="/asset/image/Voitures/recherche/camionNoir.png" alt="Camion" class="image-logo" />
+					<img src="/asset/image/Voitures/recherche/camionNoir.png" alt="Camion" class="image-style" />
 					<div class="libelle-style">Camion</div>
 				</div>
 			</div>
 
 			<div class="element-style <?= $currentStyle === "hayon" ? "est-actif" : "" ?>" data-style="hayon">
 				<div class="element-style-interieur">
-					<img src="/asset/image/Voitures/recherche/hayonNoir.png" alt="Hayon" class="image-logo" />
+					<img src="/asset/image/Voitures/recherche/hayonNoir.png" alt="Hayon" class="image-style" />
 					<div class="libelle-style">Hayon</div>
 				</div>
 			</div>
 
 			<div class="element-style <?= $currentStyle === "convertible" ? "est-actif" : "" ?>" data-style="convertible">
 				<div class="element-style-interieur">
-					<img src="/asset/image/Voitures/recherche/convertibleNoir.png" alt="Convertible" class="image-logo" />
+					<img src="/asset/image/Voitures/recherche/convertibleNoir.png" alt="Convertible" class="image-style" />
 					<div class="libelle-style">Convertible</div>
 				</div>
 			</div>
@@ -179,14 +170,6 @@ function fuel_icon($fuel_type) {
 				</div>
 
 				<div class="bloc-tri">
-<<<<<<< HEAD
-					<span>Trier par :</span>
-					<div class="pastille-tri">
-						<span class="valeur">Plus populaire</span>
-						<i class="fa-solid fa-chevron-down"></i>
-					</div>
-				</div>
-=======
 	<span>Trier par :</span>
 
 	<select id="sortSelect" class="select-tri">
@@ -198,7 +181,6 @@ function fuel_icon($fuel_type) {
 	</select>
 </div>
 
->>>>>>> 51eb4cf (commit)
 			</div>
 		</div>
 
@@ -214,10 +196,21 @@ function fuel_icon($fuel_type) {
 					$isSale = ($new !== null && $original !== null && $new < $original);
 					$isUsed = ((int)($ad["is_used"] ?? 0) === 1);
 
-					$badgeText = null;
-					$badgeClass = null;
-					if ($isSale) { $badgeText = "Sale"; $badgeClass = "badge-promo"; }
-					else if ($isUsed) { $badgeText = "Occasion"; $badgeClass = "badge-occasion"; }
+$badges = [];
+
+if ($isUsed) {
+    $badges[] = [
+        'text' => 'Occasion',
+        'class' => 'badge-occasion'
+    ];
+}
+
+if ($isSale) {
+    $badges[] = [
+        'text' => 'Bon prix',
+        'class' => 'badge-promo'
+    ];
+}
 
 					$desc = (string)($ad["description"] ?? "");
 					$descShort = mb_strimwidth($desc, 0, 70, "…");
@@ -231,9 +224,17 @@ function fuel_icon($fuel_type) {
 
 				<article class="carte-vehicule">
 					<div class="conteneur-image-vehicule">
-						<?php if ($badgeText): ?>
-							<span class="badge-carte <?= h($badgeClass) ?>"><?= h($badgeText) ?></span>
-						<?php endif; ?>
+						<?php if (!empty($badges)): ?>
+    <div class="groupe-badges">
+        <?php foreach ($badges as $badge): ?>
+            <span class="badge-carte <?= h($badge['class']) ?>">
+                <?= h($badge['text']) ?>
+            </span>
+        <?php endforeach; ?>
+    </div>
+<?php endif; ?>
+
+
 
 						<button class="bouton-favori" type="button">
 							<i class="fa-regular fa-heart"></i>
@@ -270,11 +271,7 @@ function fuel_icon($fuel_type) {
 							</div>
 
 							<button class="lien-details" type="button"
-<<<<<<< HEAD
-								onclick="location.href='/advert/details?id=<?= (int)$ad['id'] ?>'">
-=======
 								onclick="location.href='/app/controller/publication.php?id=<?= (int)$ad['id'] ?>'">		
->>>>>>> 51eb4cf (commit)
 								Voir les détails <i class="fa-solid fa-arrow-right-long"></i>
 							</button>
 						</div>

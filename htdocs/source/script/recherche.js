@@ -53,8 +53,6 @@ document.addEventListener("DOMContentLoaded", () => {
 		});
 	});
 });
-<<<<<<< HEAD
-=======
 
 // TRI
 const sortSelect = document.getElementById("sortSelect");
@@ -66,4 +64,3 @@ if (sortSelect) {
 		window.location.href = url.toString();
 	});
 }
->>>>>>> 51eb4cf (commit)

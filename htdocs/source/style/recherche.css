@@ -264,7 +264,14 @@ a {
     font-weight: 500;
 }
 
-.element-style.est-actif .element-style-interieur {
+
+.image-style {
+    height: 110px;
+    display: block;
+}
+
+
+/* .element-style.est-actif .element-style-interieur {
     border-color: var(--primaire);
     box-shadow: 0 12px 28px rgba(64, 95, 242, 0.35);
     transform: translateY(-2px);
@@ -272,7 +279,7 @@ a {
 
 .element-style.est-actif .libelle-style {
     color: var(--texte-principal);
-}
+} */
 
 /* Infos */
 
@@ -387,7 +394,6 @@ a {
 
 .conteneur-image-vehicule {
     position: relative;
-    overflow: hidden;
 }
 
 .image-vehicule {
@@ -397,15 +403,25 @@ a {
     background: linear-gradient(135deg, #111827, #1f2937);
 }
 
-.badge-carte {
+/* Conteneur des badges */
+.groupe-badges {
     position: absolute;
-    left: 14px;
     top: 14px;
+    left: 14px;
+    display: flex;
+    gap: 6px;
+    z-index: 2;
+}
+
+/* Badge générique */
+.badge-carte {
+    position: static; /* IMPORTANT : annule le absolute */
     font-size: 11px;
     padding: 4px 10px;
     border-radius: 999px;
     color: #ffffff;
     font-weight: 500;
+    white-space: nowrap;
 }
 
 .badge-occasion {

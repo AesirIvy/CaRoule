@@ -4,13 +4,13 @@ INSERT INTO Ad (
   door_number, seat_number, direct_CO2_emission, curb_weight, fuel_type, fuel_consumption,
   battery_type, battery_capacity, electric_range, ac_chargin_time
 ) VALUES
-('koenimail', 18990, 16990, 'Peugeot 208 1.2 PureTech, très propre, entretien à jour, idéale ville.', 1, 62000,
+('koenimail', 18990, NULL, 'Peugeot 208 1.2 PureTech, très propre, entretien à jour, idéale ville.', 1, 62000,
  'Peugeot', '208', 'Blanc', 'Hayon', 'Manuelle', 'Thermique', 74, 'Traction',
  5, 5, 110.0, 1090.0, 'Essence', 5.2,
  NULL, NULL, NULL, NULL),
 
 ('koenimail', 25990, 23990, 'Renault Clio récente, faible kilométrage, parfaite pour trajets quotidiens.', 1, 18000,
- 'Renault', 'Clio', 'Gris', 'Hhayon', 'Manuelle', 'Thermique', 67, 'Traction',
+ 'Renault', 'Clio', 'Gris', 'Hayon', 'Manuelle', 'Thermique', 67, 'Traction',
  5, 5, 118.0, 1130.0, 'Essence', 5.0,
  NULL, NULL, NULL, NULL),
 
@@ -19,7 +19,7 @@ INSERT INTO Ad (
  5, 5, 120.0, 1320.0, 'Diesel', 4.6,
  NULL, NULL, NULL, NULL),
 
-('koenimail', 40990, 38990, 'BMW Série 3, finition soignée, conduite dynamique, historique limpide.', 1, 54000,
+('koenimail', 40990, NULL, 'BMW Série 3, finition soignée, conduite dynamique, historique limpide.', 1, 54000,
  'BMW', 'Série 3', 'Noir', 'Sedan', 'Automatique', 'Thermique', 135, 'Propulsion',
  4, 5, 145.0, 1490.0, 'Essence', 6.6,
  NULL, NULL, NULL, NULL),
@@ -29,22 +29,22 @@ INSERT INTO Ad (
  4, 5, 95.0, 1370.0, 'Hybride', 4.2,
  NULL, NULL, NULL, NULL),
 
-('koenimail', 52990, 49990, 'Peugeot 3008 Hybride rechargeable, confort et silence, recharge à domicile.', 1, 26000,
+('koenimail', 52990, NULL, 'Peugeot 3008 Hybride rechargeable, confort et silence, recharge à domicile.', 0, 26000,
  'Peugeot', '3008', 'Blanc', 'Suv', 'Automatique', 'Hybride', 165, 'Traction',
  5, 5, 35.0, 1760.0, 'Hybride rechargeable', 1.7,
  'Lithium-ion', 13.2, 55, 240),
 
-('koenimail', 21990, 19990, 'Renault Zoé, batterie 52 kWh, autonomie réelle correcte, idéale urbain/péri-urbain.', 1, 41000,
+('koenimail', 21990, NULL, 'Renault Zoé, batterie 52 kWh, autonomie réelle correcte, idéale urbain/péri-urbain.', 0, 41000,
  'Renault', 'Zoe', 'Bleu', 'Hayon', 'Automatique', 'Électrique', 100, 'Traction',
  5, 5, 0.0, 1502.0, 'Électrique', 0.0,
  'Lithium-ion', 52.0, 380, 420),
 
-('koenimail', 32990, 30990, 'Tesla Model 3, très bon état, conduite assistée, charge AC à la maison.', 1, 52000,
+('koenimail', 32990, 30990, 'Tesla Model 3, très bon état, conduite assistée, charge AC à la maison.', 0, 52000,
  'Tesla', 'Model 3', 'Blanc', 'Sedan', 'Automatique', 'Électrique', 208, 'Propulsion',
  4, 5, 0.0, 1760.0, 'Électrique', 0.0,
  'Lithium-ion', 60.0, 430, 480),
 
-('koenimail', 28990, 26990, 'Peugeot e-208, sensation Électrique, entretien léger, parfait pour la ville.', 1, 24000,
+('koenimail', 28990, 26990, 'Peugeot e-208, sensation Électrique, entretien léger, parfait pour la ville.', 0, 24000,
  'Peugeot', 'e-208', 'Jaune', 'Hayon', 'Automatique', 'Électrique', 100, 'Traction',
  5, 5, 0.0, 1455.0, 'Électrique', 0.0,
  'Lithium-ion', 50.0, 340, 420),
@@ -54,7 +54,7 @@ INSERT INTO Ad (
  5, 5, 0.0, 1685.0, 'Électrique', 0.0,
  'Lithium-ion', 64.0, 450, 540),
 
-('koenimail', 58990, 55990, 'Kia EV6, grand confort, très bon état, idéal longs trajets en Électrique.', 1, 29000,
+('koenimail', 58990, NULL, 'Kia EV6, grand confort, très bon état, idéal longs trajets en Électrique.', 0, 29000,
  'Kia', 'EV6', 'Gris', 'Suv', 'Automatique', 'Électrique', 168, 'Propulsion',
  5, 5, 0.0, 1970.0, 'Électrique', 0.0,
  'Lithium-ion', 77.4, 510, 540),
@@ -64,7 +64,7 @@ INSERT INTO Ad (
  4, 5, 125.0, 1360.0, 'Essence', 5.8,
  NULL, NULL, NULL, NULL),
 
-('koenimail', 27990, 25990, 'Ford Focus, comportement routier excellent, entretien complet, pneus récents.', 1, 72000,
+('koenimail', 27990, 25990, 'Ford Focus, comportement routier excellent, entretien complet, pneus récents.', 0, 72000,
  'Ford', 'Focus', 'Gris', 'Hayon', 'Manuelle', 'Thermique', 92, 'Traction',
  5, 5, 115.0, 1285.0, 'Essence', 5.5,
  NULL, NULL, NULL, NULL),
@@ -79,12 +79,12 @@ INSERT INTO Ad (
  2, 2, 142.0, 1050.0, 'Essence', 6.4,
  NULL, NULL, NULL, NULL),
 
-('koenimail', 55990, 52990, 'Toyota Hilux, robuste, parfait chantier/loisir, 4x4, benne propre.', 1, 85000,
+('koenimail', 55990, 52990, 'Toyota Hilux, robuste, parfait chantier/loisir, 4x4, benne propre.', 0, 85000,
  'Toyota', 'Hilux', 'Blanc', 'Camion', 'Manuelle', 'Thermique', 110, '4x4',
  4, 5, 185.0, 2050.0, 'Diesel', 7.9,
  NULL, NULL, NULL, NULL),
 
-('koenimail', 64990, 61990, 'Volvo XC60, SUV familial, sécurité au top, confort premium, entretien suivi.', 1, 52000,
+('koenimail', 64990, 61990, 'Volvo XC60, SUV familial, sécurité au top, confort premium, entretien suivi.', 0, 52000,
  'Volvo', 'XC60', 'Bleu', 'Suv', 'Automatique', 'Hybride', 183, '4x4',
  5, 5, 49.0, 2100.0, 'Hybride rechargeable', 2.1,
  'Lithium-ion', 18.8, 70, 300);

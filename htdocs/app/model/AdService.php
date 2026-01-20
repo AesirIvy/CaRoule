@@ -82,7 +82,7 @@ class AdService {
 		$whereSql = $where ? ("WHERE " . implode(" AND ", $where)) : "";
 
 		// TRI
-		$orderBy = "a.id DESC"; // fallback
+		$orderBy = "a.id DESC";
 		switch ($sort) {
 			case "price_asc":
 				$orderBy = "COALESCE(a.new_price, a.original_price) ASC";
