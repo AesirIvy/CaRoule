@@ -1,0 +1,79 @@
+<div id="home-hero">
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <p class="hero-subtitle">Trouvez la voiture idéale</p>
+    <h1>Recherchez dès maintenant</h1>
+
+    <div class="search-card">
+      <div class="search-tabs">
+        <button class="active">Tous</button>
+        <button>Neuf</button>
+        <button>Occasion</button>
+      </div>
+
+      <div class="search-fields">
+        <select>
+          <option>Toutes les marques</option>
+          <option>Audi</option>
+          <option>BMW</option>
+        </select>
+
+        <select>
+          <option>Tous les modèles</option>
+        </select>
+
+        <input type="number" placeholder="Prix max (€)">
+
+        <button class="search-btn" onclick="location.href='/app/view/recherche.php'">
+          Rechercher
+        </button>
+      </div>
+    </div>
+
+    <button class="cta-publish" onclick="location.href='/app/controller/publication.php'">
+      Voulez-vous déposer une annonce ?
+    </button>
+  </div>
+</div>
+
+<!-- Marques -->
+<section class="brands">
+  <div class="section-header">
+    <h2>Explorez nos marques Premium</h2>
+    <a href="#">Voir toutes les marques →</a>
+  </div>
+
+  <div class="brand-grid">
+    <div class="brand">Audi</div>
+    <div class="brand">BMW</div>
+    <div class="brand">Ford</div>
+    <div class="brand">Mercedes</div>
+    <div class="brand">Peugeot</div>
+    <div class="brand">Volkswagen</div>
+  </div>
+</section>
+
+<!-- Véhicules -->
+<section class="vehicles">
+  <div class="section-header">
+    <h2>Explorez nos véhicules</h2>
+    <a href="#">Voir tous →</a>
+  </div>
+
+  <div class="vehicle-grid">
+    <div class="vehicle-card">
+      <img src="/asset/image/cars/car1.jpg" alt="">
+      <h3>Ford Transit - 2021</h3>
+      <p>Diesel • 2600 km • Manuelle</p>
+      <span class="price">23 900 €</span>
+    </div>
+
+    <div class="vehicle-card">
+      <img src="/asset/image/cars/car2.jpg" alt="">
+      <h3>GLC - 2023</h3>
+      <p>Essence • 60 km • Auto</p>
+      <span class="price">58 000 €</span>
+    </div>
+  </div>
+</section>
