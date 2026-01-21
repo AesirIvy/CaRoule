@@ -1,5 +1,5 @@
 <link rel="stylesheet" href="/source/style/footer.css">
-<link rel="stylesheet" href="/source/style/ad.css">
+<link rel="stylesheet" href="/source/style/ad.css?v=<?= filemtime($_SERVER['DOCUMENT_ROOT'].'/source/style/ad.css') ?>">
 <script async src="/source/script/ad.js"></script>
 
 <title>Ça Roule | Annonce de voiture</title>
@@ -8,60 +8,134 @@
 
 <main>
 
-<div class="haut_annonce">
-	<div class = "titre">
-		<h1 class="titre_voiture"><?= $ad["make"] ?></h1>
-		<strong class="titre_vendeur">Vendu par <?= $ad["seller_email"] ?></strong><br>
-		Annonce publiée récemment
-	</div>
-	<div class="spec_carousel">
-		<div class="annonce_gauche">
-			<div class="carousel">
-				<div class="carousel-track">
-					<?php
-					foreach ($pictures as $picture) {
-						echo "<img src='{$picture["path"]}' alt='image de la voiture'>";
-					}
-					?>
-				</div>
+  <div class="container">
 
-				<button class="prev">&#10094;</button>
-				<button class="next">&#10095;</button>
-			</div>
-		</div>
-		<div class="annonce_droite">
-			<table class="tableau_spec">
-				<tr>
-					<th>Année</th>
-					<td>2018</td>
-				</tr>
-				<tr>
-					<th>Kilométrage</th>
-					<td>54 600 km</td>
-				</tr>
-				<tr>
-					<th>Carburant</th>
-					<td>Essence</td>
-				</tr>
-				<tr>
-					<th>Boîte</td>
-					<td><?= $ad["transmission"] ?></td>
-				</tr>
-				<tr>
-					<th>Portes</th>
-					<td>5</td>
-				</tr>
-			</table>
-		</div>
-	</div>
-</div>
+    <!-- LIEN -->
+    <div class="breadcrumb">
+      Accueil / Annonces / <?= htmlspecialchars($ad["make"]) ?> <?= htmlspecialchars($ad["model"]) ?> <?= htmlspecialchars($ad["color"]) ?>
+    </div>
 
-<div class = "contact_desc_line">
-	<span class="prix"><?= $ad["original_price"] ?>&nbsp;€</span>
-	<div class="Description_encadre"><?= $ad["description"] ?></div>
-	<button class = "Bouton_contact">Contacter</button></p>
-</div>
+    <!-- TITRE -->
+    <h1><?= htmlspecialchars($ad["make"]) ?> <?= htmlspecialchars($ad["model"]) ?> <?= htmlspecialchars($ad["color"]) ?></h1>
+    <p class="subtitle">
+      Vendu par <?= htmlspecialchars($ad["seller_email"]) ?>
+    </p>
+
+    <!-- TAGS -->
+    <div class="tags">
+      <span><?= $ad["make"] ?></span>
+      <span><?= $ad["mileage"] ?> km</span>
+      <span><?= $ad["transmission"] ?></span>
+      <span><?= $ad["fuel_type"] ?></span>
+    </div>
+
+    <section class="content">
+
+      <!-- COLONNE GAUCHE -->
+      <div class="left">
+
+        <!-- CAROUSEL -->
+        <div class="image-wrapper">
+
+          <span class="badge">Annonce</span>
+
+          <div class="carousel">
+            <div class="carousel-track">
+              <?php foreach ($pictures as $picture): ?>
+                <img src="<?= $picture["path"] ?>" alt="image de la voiture">
+              <?php endforeach; ?>
+            </div>
+
+            <button class="prev">&#10094;</button>
+            <button class="next">&#10095;</button>
+          </div>
+
+          <span class="video">Photos</span>
+        </div>
+
+        <!-- CARACTÉRISTIQUES -->
+        <h2>Caractéristiques</h2>
+
+  <div class="overview">
+<?php if (isset($ad["is_used"])): ?>
+  <div><strong>Occasion</strong><span><?= ((int)$ad["is_used"] === 1) ? "Oui" : "Non" ?></span></div>
+<?php endif; ?>
+
+    <div><strong>Marque</strong><span><?= $ad["make"] ?></span></div>
+          <div><strong>Modèle</strong><span><?= $ad["model"] ?></span></div>
+          <div><strong>Couleur</strong><span><?= $ad["color"] ?></span></div>
+		  <div><strong>Style</strong><span><?= $ad["body_type"] ?></span></div>
+          <div><strong>Kilométrage</strong><span><?= $ad["mileage"] ?> km</span></div>
+          <div><strong>Boîte</strong><span><?= $ad["transmission"] ?></span></div>
+          <div><strong>Portes</strong><span><?= $ad["door_number"] ?></span></div>
+          <div><strong>Places</strong><span><?= $ad["seat_number"] ?></span></div>
+  <div><strong>Type de moteur</strong><span><?= $ad["engine_type"] ?></span></div>
+  <div><strong>Puissance</strong><span><?= $ad["engine_power"] ?> ch</span></div>
+  <div><strong>Transmission</strong><span><?= $ad["drive_type"] ?></span></div>
+  <div><strong>Type de carburant</strong><span><?= $ad["fuel_type"] ?></span></div>
+  <div><strong>Consommation</strong><span><?= $ad["fuel_consumption"] ?> L/100km</span></div>
+  <div><strong>Émissions CO₂</strong><span><?= $ad["direct_CO2_emission"] ?> g/km</span></div>
+  <div><strong>Poids à vide</strong><span><?= $ad["curb_weight"] ?> kg</span></div>
+
+
+  <!-- Électrique / hybride -->
+  <?php if (!empty($ad["battery_type"])): ?>
+    <div><strong>Type de batterie</strong><span><?= $ad["battery_type"] ?></span></div>
+  <?php endif; ?>
+
+  <?php if (!empty($ad["battery_capacity"])): ?>
+    <div><strong>Capacité batterie</strong><span><?= $ad["battery_capacity"] ?> kWh</span></div>
+  <?php endif; ?>
+
+  <?php if (!empty($ad["electric_range"])): ?>
+    <div><strong>Autonomie électrique</strong><span><?= $ad["electric_range"] ?> km</span></div>
+  <?php endif; ?>
+
+  <?php if (!empty($ad["ac_chargin_time"])): ?>
+    <div><strong>Temps de charge AC</strong><span><?= $ad["ac_chargin_time"] ?></span></div>
+  <?php endif; ?>
+
+
+        </div>
+
+        <!-- DESCRIPTION -->
+        <h2>Description</h2>
+        <p class="description">
+          <?= nl2br(htmlspecialchars($ad["description"])) ?>
+        </p>
+
+      </div>
+
+      <!-- COLONNE DROITE -->
+      <aside class="right">
+
+        <!-- PRIX -->
+        <div class="price-box">
+          <p class="price">
+            <?= number_format($ad["original_price"], 0, ',', ' ') ?> €
+          </p>
+
+          <button class="primary Bouton_contact">Contacter</button>
+        </div>
+
+        <!-- VENDEUR -->
+        <div class="dealer">
+          <img src="/source/image/avatar-default.png" alt="vendeur">
+
+          <h3><?= htmlspecialchars($ad["seller_email"]) ?></h3>
+          <p>Vendeur</p>
+
+          <button class="primary">Envoyer un message</button>
+
+        </div>
+
+      </aside>
+
+    </section>
+
+  </div>
 
 </main>
+
 
 <?php include rpath("/source/hypertext/footer.html") ?>
