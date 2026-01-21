@@ -1,8 +1,15 @@
 <link rel="stylesheet" href="/source/style/footer.css">
+  	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+	<link
+		rel="stylesheet"
+		href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+		crossorigin="anonymous"
+		referrerpolicy="no-referrer"
+	/>
 <link rel="stylesheet" href="/source/style/ad.css?v=<?= filemtime($_SERVER['DOCUMENT_ROOT'].'/source/style/ad.css') ?>">
 <script async src="/source/script/ad.js"></script>
 
-<title>Ça Roule | Annonce de voiture</title>
+<title><?= htmlspecialchars($ad["make"]) ?> <?= htmlspecialchars($ad["model"]) ?> <?= htmlspecialchars($ad["color"]) ?> | Ça Roule</title>
 
 <?php include rpath("/app/view/partial/header.php") ?>
 
@@ -120,10 +127,9 @@
 
         <!-- VENDEUR -->
         <div class="dealer">
-          <img src="/source/image/avatar-default.png" alt="vendeur">
+          <img src="/asset/image/koenimail.png" alt="vendeur">
 
           <h3><?= htmlspecialchars($ad["seller_email"]) ?></h3>
-          <p>Vendeur</p>
 
           <button class="primary">Envoyer un message</button>
 
