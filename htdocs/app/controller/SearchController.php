@@ -20,6 +20,7 @@ class SearchController {
 			"is_used" => $_GET["is_used"] ?? "",
 			"fuel_type" => $_GET["fuel_type"] ?? "",
 			"transmission" => $_GET["transmission"] ?? "",
+			"q" => trim($_GET["q"] ?? ""), // 👈 AJOUT
 		];
 
 		$sort = $_GET["sort"] ?? "popular";

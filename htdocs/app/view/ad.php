@@ -1,3 +1,10 @@
+<?php
+
+function h($s) { return htmlspecialchars((string)$s, ENT_QUOTES, "UTF-8"); }
+ function fmt_eur($n) {
+	return number_format((int)$n, 0, ",", " ") . "€";
+}
+?>
 <link rel="stylesheet" href="/source/style/footer.css">
   	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 	<link
@@ -118,11 +125,21 @@
 
         <!-- PRIX -->
         <div class="price-box">
-          <p class="price">
-            <?= number_format($ad["original_price"], 0, ',', ' ') ?> €
-          </p>
 
-          <button class="primary Bouton_contact">Contacter</button>
+		  <?php
+    $original = isset($ad["original_price"]) ? (int)$ad["original_price"] : null;
+    $new = isset($ad["new_price"]) ? (int)$ad["new_price"] : null;
+    $price = ($new !== null) ? $new : $original;
+	$save = ($new > $original) ? ($new - $original) : ($original - $new);
+  ?>
+
+      <span class="old"><?= h(fmt_eur($original)) ?></span>
+  <p class="price"><span class="price"><?= h(fmt_eur($price)) ?></span></p>
+
+              <p class="save">Économisez <?= h(fmt_eur($save)) ?></p>
+
+
+          <button class="primary Bouton_contact">Proposez une offre</button>
         </div>
 
         <!-- VENDEUR -->

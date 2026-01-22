@@ -6,7 +6,7 @@
   --panneau-doux: #f5f6fb;
   --primaire: #405ff2;
   --primaire-clair: #6b8bff;
-  --accent-vert: #26c281;
+  --accent-vert: #3D923A;
   --texte-principal: #111827;
   --texte-muet: #6b7280;
   --bordure-douce: #e5e7eb;
@@ -222,21 +222,28 @@ h2 {
 }
 
 .old {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--texte-muet);
   text-decoration: line-through;
 }
 
+
 .price {
-  font-size: 28px;
-  font-weight: 600;
-  margin: 6px 0;
+    font-weight: 600;
+}
+
+.price span {
+    font-size: 25px;
+    margin-left: 2px;
+	margin: 6px 0;
 }
 
 .save {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--accent-vert);
   margin-bottom: 14px;
+  font-weight: 500;
+
 }
 
 .primary {
@@ -280,19 +287,6 @@ h2 {
   font-size: 12px;
   color: var(--texte-muet);
   margin-top: 4px;
-}
-
-.whatsapp {
-  background: #22c55e;
-  color: #fff;
-  border: none;
-  width: 100%;
-  padding: 12px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  margin-top: 10px;
 }
 
 .link {

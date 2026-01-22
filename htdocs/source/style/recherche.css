@@ -6,7 +6,7 @@
     --panneau-doux: #f5f6fb;
     --primaire: #405ff2;
     --primaire-clair: #6b8bff;
-    --accent-vert: #26c281;
+    --accent-vert: #3D923A;
     --accent-bleu-doux: #3b82f6;
     --texte-principal: #111827;
     --texte-muet: #6b7280;
@@ -186,6 +186,19 @@ a {
     background: var(--primaire-clair);
     transform: translateY(-1px);
     box-shadow: 0 12px 36px rgba(64, 95, 242, 0.9);
+}
+
+.input-recherche {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 13px;
+    outline: none;
+}
+
+.input-recherche::placeholder {
+    color: rgba(255, 255, 255, 0.6);
 }
 
 /* --- MAIN CONTENT (carte blanche arrondie) --- */
@@ -438,33 +451,29 @@ a {
 
 .bouton-favori {
     position: absolute;
-    right: 14px;
-    top: 14px;
+    top: 10px;
+    right: 10px;
+    background: white;
+    border-radius: 50%;
+    border: none;
     width: 28px;
     height: 28px;
-    border-radius: 999px;
-    display: inline-flex;
+    cursor: pointer;
+    display: flex;
     align-items: center;
     justify-content: center;
-    border: none;
-    background: rgba(255, 255, 255, 0.98);
-    cursor: pointer;
-    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.3);
-    color: #9ca3af;
-    transition:
-        color 0.15s ease,
-        transform 0.12s ease,
-        box-shadow 0.12s ease;
 }
 
-.bouton-favori:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.35);
+.bouton-favori i {
+    color: #aaa;
+    font-size: 13px;
+    transition: color 0.2s ease;
 }
 
-.bouton-favori.est-actif {
-    color: #ef4444;
+.bouton-favori.est-actif i {
+    color: #e60023; /* rouge */
 }
+
 
 .corps-carte-vehicule {
     padding: 16px 18px 16px;

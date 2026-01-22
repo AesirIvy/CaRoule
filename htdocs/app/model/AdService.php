@@ -79,6 +79,30 @@ class AdService {
 			$params[] = $filters["transmission"];
 		}
 
+		// Recherche par mot-clé
+if (!empty($filters["q"])) {
+	$where[] = "(
+		LOWER(a.make) LIKE ?
+		OR LOWER(a.model) LIKE ?
+		OR LOWER(a.description) LIKE ?
+		OR LOWER(a.color) LIKE ?
+		OR LOWER(a.fuel_type) LIKE ?
+		OR LOWER(a.engine_type) LIKE ?
+		OR LOWER(a.transmission) LIKE ?
+	)";
+	$types .= "sssssss";
+	$kw = "%" . $filters["q"] . "%";
+
+	$params[] = $kw; // make
+	$params[] = $kw; // model
+	$params[] = $kw; // description
+	$params[] = $kw; // color
+	$params[] = $kw; // fuel_type
+	$params[] = $kw; // engine_type
+	$params[] = $kw; // transmission
+}
+
+
 		$whereSql = $where ? ("WHERE " . implode(" AND ", $where)) : "";
 
 		// TRI

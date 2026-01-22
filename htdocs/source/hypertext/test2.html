@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ça roule – Recherche de véhicules</title>
+
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+	<link
+		rel="stylesheet"
+		href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+		crossorigin="anonymous"
+		referrerpolicy="no-referrer"
+	/>
+  <!-- 🔹 CSS (celui adapté à ton design cible) -->
+  <style>
+    /* === CSS IDENTIQUE À CELUI FOURNI PRÉCÉDEMMENT === */
+    :root {
+      --fond-page:#e5e7f4;
+      --fond-entete:#050b20;
+      --fond-entete-alt:#252b3d;
+      --fond-panneau:#ffffff;
+      --panneau-doux:#f5f6fb;
+      --primaire:#405ff2;
+      --primaire-clair:#6b8bff;
+      --texte-principal:#111827;
+      --texte-muet:#6b7280;
+      --bordure-douce:#e5e7eb;
+      --ombre-carte:0 14px 40px rgba(15,23,42,.18);
+      --rayon-xl:40px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:Poppins,system-ui,-apple-system,Segoe UI,sans-serif;
+      background:var(--fond-page);
+      color:var(--texte-principal);
+    }
+    a{text-decoration:none;color:inherit}
+
+    /* HEADER */
+    header{
+      background:
+        linear-gradient(rgba(5,11,32,.75),rgba(5,11,32,.55)),
+        url("asset/image/Voitures/car_acceuil.png") center/cover no-repeat;
+      padding:28px 40px 120px;
+    }
+    .header-inner{max-width:1120px;margin:0 auto}
+    .logo{color:#fff;font-weight:600}
+
+    .hero{text-align:center;margin-top:90px;color:#fff}
+    .hero p{font-size:13px;opacity:.85}
+    .hero h1{font-size:46px;margin:16px 0 32px}
+
+    .search-box{
+      background:var(--fond-entete-alt);
+      border-radius:999px;
+      padding:12px 14px 12px 22px;
+      display:flex;
+      gap:18px;
+      max-width:900px;
+      margin:0 auto;
+      box-shadow:0 18px 50px rgba(0,0,0,.45);
+    }
+    .search-box select{
+      background:transparent;
+      border:none;
+      color:#fff;
+      font-size:12px;
+      outline:none;
+    }
+    .search-box button{
+      background:var(--primaire);
+      color:#fff;
+      border:none;
+      padding:10px 34px;
+      border-radius:999px;
+      cursor:pointer;
+      font-size:13px;
+      font-weight:500;
+    }
+
+    /* MAIN PANEL */
+    section{
+      max-width:1320px;
+      margin:0 auto;
+      padding:48px 40px;
+    }
+    .panel{
+      background:#fff;
+      border-radius:var(--rayon-xl) var(--rayon-xl) 24px 24px;
+      margin-top:-70px;
+      box-shadow:
+        0 -16px 30px rgba(0,0,0,.35),
+        var(--ombre-carte);
+    }
+
+    h2{font-size:24px;margin-bottom:28px}
+
+    /* BRANDS */
+    .brands{
+      display:grid;
+      grid-template-columns:repeat(6,1fr);
+      gap:24px;
+    }
+    .brand{
+      background:#fff;
+      border-radius:18px;
+      padding:22px;
+      text-align:center;
+      font-size:13px;
+      font-weight:500;
+      box-shadow:var(--ombre-carte);
+    }
+
+    /* VEHICLES */
+    .vehicles{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:22px;
+    }
+    .card{
+      background:#fff;
+      border-radius:22px;
+      box-shadow:var(--ombre-carte);
+      overflow:hidden;
+    }
+    .card img{
+      width:100%;
+      height:160px;
+      object-fit:cover;
+    }
+    .card-body{padding:16px}
+    .price{font-weight:600;margin-top:6px}
+
+    /* COMPARE */
+    .compare{
+      display:grid;
+      grid-template-columns:1.1fr 1fr;
+      gap:48px;
+      background:var(--panneau-doux);
+      border-radius:28px;
+      padding:46px;
+      align-items:center;
+    }
+    .compare ul li{
+      font-size:13px;
+      color:var(--texte-muet);
+      margin-bottom:8px;
+    }
+
+    /* STATS */
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      margin-top:46px;
+      text-align:center;
+      gap:26px;
+    }
+    .stat strong{font-size:24px}
+    .stat div{font-size:12px;color:var(--texte-muet)}
+
+    /* WHY */
+    .why{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:24px;
+    }
+    .why div{
+      background:#fff;
+      border-radius:22px;
+      padding:28px;
+      box-shadow:var(--ombre-carte);
+      font-size:13px;
+      font-weight:500;
+    }
+
+    /* TESTIMONIAL */
+    .testimonials{
+      display:flex;
+      gap:28px;
+      align-items:center;
+    }
+    .testimonial{
+      background:#fff;
+      border-radius:22px;
+      padding:28px;
+      box-shadow:var(--ombre-carte);
+      max-width:600px;
+    }
+
+    /* FOOTER */
+    footer{
+      background:#020617;
+      color:#cbd5f5;
+      padding:70px 40px;
+    }
+    .footer-inner{
+      max-width:1200px;
+      margin:auto;
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:32px;
+    }
+    footer h4{color:#fff;margin-bottom:14px;font-size:14px}
+    footer li{font-size:12px;margin-bottom:8px}
+
+    @media(max-width:1024px){
+      .brands,.why{grid-template-columns:repeat(3,1fr)}
+      .vehicles{grid-template-columns:repeat(2,1fr)}
+      .compare{grid-template-columns:1fr}
+    }
+    @media(max-width:640px){
+      .brands,.why{grid-template-columns:repeat(2,1fr)}
+      .vehicles{grid-template-columns:1fr}
+      .footer-inner{grid-template-columns:1fr 1fr}
+      .hero h1{font-size:34px}
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">🚗 Ça roule</div>
+
+    <div class="hero">
+      <p>Trouvez le véhicule idéal</p>
+      <h1>Recherchez dès maintenant</h1>
+
+      <div class="search-box">
+        <select><option>Marque</option></select>
+        <select><option>Modèle</option></select>
+        <select><option>Budget</option></select>
+        <button>Rechercher</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="panel">
+  <h2>Explorez nos marques Premium</h2>
+  <div class="brands">
+    <div class="brand">Audi</div>
+    <div class="brand">BMW</div>
+    <div class="brand">Ford</div>
+    <div class="brand">Mercedes-Benz</div>
+    <div class="brand">Peugeot</div>
+    <div class="brand">Volkswagen</div>
+  </div>
+</section>
+
+<section>
+  <h2>Explorez nos véhicules</h2>
+  <div class="vehicles">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1549924231-f129b911e442">
+      <div class="card-body">
+        Ford Transit – 2021
+        <div class="price">€22,000</div>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1619767886558-efdc259cde1d">
+      <div class="card-body">
+        Mercedes GLC – 2023
+        <div class="price">€85,000</div>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1542362567-b07e54358753">
+      <div class="card-body">
+        Audi A3 – 2023
+        <div class="price">€58,000</div>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1525609004556-c46c7d6cf023">
+      <div class="card-body">
+        Corolla Altis – 2023
+        <div class="price">€46,000</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="compare">
+    <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a" style="width:100%;border-radius:22px">
+    <div>
+      <h2>Comparer deux véhicules</h2>
+      <ul>
+        <li>Comparer les caractéristiques clés</li>
+        <li>Analyser les prix et performances</li>
+        <li>Trouver le meilleur choix</li>
+      </ul>
+      <button>Comparer</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><strong>836M</strong><div>Visites</div></div>
+    <div class="stat"><strong>738M</strong><div>Transactions</div></div>
+    <div class="stat"><strong>100M</strong><div>Utilisateurs</div></div>
+    <div class="stat"><strong>238M</strong><div>Véhicules</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Pourquoi nous choisir ?</h2>
+  <div class="why">
+    <div>Offres spéciales</div>
+    <div>Concession de confiance</div>
+    <div>Tarification transparente</div>
+    <div>Experts automobiles</div>
+  </div>
+</section>
+
+<section>
+  <h2>Ce que nos clients disent</h2>
+  <div class="testimonials">
+    <img src="https://randomuser.me/api/portraits/men/32.jpg" style="width:120px;border-radius:18px">
+    <div class="testimonial">
+      <strong>Ali Tufan</strong>
+      <p style="margin-top:12px">
+        Excellent service, équipe professionnelle et très à l’écoute. Je recommande vivement.
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <h4>Company</h4>
+      <ul><li>À propos</li><li>Blog</li><li>Carrières</li></ul>
+    </div>
+    <div>
+      <h4>Liens rapides</h4>
+      <ul><li>Vendre</li><li>Acheter</li><li>Comparer</li></ul>
+    </div>
+    <div>
+      <h4>Nos marques</h4>
+      <ul><li>Audi</li><li>BMW</li><li>Ford</li></ul>
+    </div>
+    <div>
+      <h4>Nos véhicules</h4>
+      <ul><li>SUV</li><li>Berlines</li><li>Camions</li></ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

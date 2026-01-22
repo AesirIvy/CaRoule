@@ -64,3 +64,5 @@ if (sortSelect) {
 		window.location.href = url.toString();
 	});
 }
+
+

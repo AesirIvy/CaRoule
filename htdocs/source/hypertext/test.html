@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ça roule – Recherche de véhicules</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#0f172a;background:#fff}
+    a{text-decoration:none;color:inherit}
+
+header {
+  position: relative;
+  height: 88vh;
+  background-image: url("../asset/image/Voitures/car_acceuil.png");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+    header::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,6,23,.65),rgba(2,6,23,.4))}
+    .header-inner{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:32px}
+
+    .logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:600}
+
+    .hero{text-align:center;color:#fff;margin-top:120px}
+    .hero h1{font-size:48px;font-weight:700;margin-bottom:24px}
+
+    .search-box{background:#fff;border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center;max-width:900px;margin:0 auto}
+    .search-box input,.search-box select{border:none;outline:none;font-size:14px;color:#334155}
+    .search-box button{background:#4f46e5;color:#fff;border:none;border-radius:10px;padding:10px 20px;font-weight:500;cursor:pointer}
+
+    section{max-width:1200px;margin:0 auto;padding:80px 32px}
+    h2{font-size:28px;margin-bottom:32px}
+
+    .brands{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+    .brand{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:24px;text-align:center;font-weight:500}
+
+    .vehicles{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+    .card{border:1px solid #e5e7eb;border-radius:16px;overflow:hidden;background:#fff}
+    .card img{width:100%;height:180px;object-fit:cover}
+    .card-body{padding:16px}
+    .price{font-weight:700;margin-top:8px}
+
+    .compare{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:#f1f5f9;border-radius:24px;padding:40px}
+
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:40px;text-align:center}
+    .stat strong{font-size:22px}
+
+    .why{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+    .why div{border:1px solid #e5e7eb;border-radius:16px;padding:24px}
+
+    .testimonials{margin-top:40px;display:flex;gap:24px;align-items:center}
+    .testimonial{border:1px solid #e5e7eb;border-radius:16px;padding:24px;max-width:600px}
+
+    footer{background:#020617;color:#cbd5f5;padding:60px 32px}
+    .footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+    footer h4{color:#fff;margin-bottom:16px}
+    footer ul{list-style:none}
+    footer li{margin-bottom:8px;font-size:14px}
+
+    @media(max-width:1024px){
+      .brands{grid-template-columns:repeat(3,1fr)}
+      .vehicles{grid-template-columns:repeat(2,1fr)}
+      .why{grid-template-columns:repeat(2,1fr)}
+      .compare{grid-template-columns:1fr}
+    }
+    @media(max-width:640px){
+      header{height:auto;padding-bottom:80px}
+      .hero h1{font-size:34px}
+      .brands{grid-template-columns:repeat(2,1fr)}
+      .vehicles{grid-template-columns:1fr}
+      .footer-inner{grid-template-columns:1fr 1fr}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">Ça roule</div>
+    <div class="hero">
+      <p>Trouvez le véhicule idéal</p>
+      <h1>Recherchez dès maintenant</h1>
+      <div class="search-box">
+        <select><option>Marque</option></select>
+        <select><option>Modèle</option></select>
+        <select><option>Budget</option></select>
+        <button>Rechercher</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <h2>Explorez nos marques Premium</h2>
+  <div class="brands">
+    <div class="brand">Audi</div>
+    <div class="brand">BMW</div>
+    <div class="brand">Ford</div>
+    <div class="brand">Mercedes‑Benz</div>
+    <div class="brand">Peugeot</div>
+    <div class="brand">Volkswagen</div>
+  </div>
+</section>
+
+<section>
+  <h2>Explorez nos véhicules</h2>
+  <div class="vehicles">
+    <div class="card"><img src="https://images.unsplash.com/photo-1549924231-f129b911e442"><div class="card-body"><div>Ford Transit – 2021</div><div class="price">€22,000</div></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1619767886558-efdc259cde1d"><div class="card-body"><div>GLC – 2023</div><div class="price">€85,000</div></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1542362567-b07e54358753"><div class="card-body"><div>Audi A3 – 2023</div><div class="price">€58,000</div></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1525609004556-c46c7d6cf023"><div class="card-body"><div>Corolla Altis – 2023</div><div class="price">€46,000</div></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="compare">
+    <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a" style="width:100%;border-radius:20px">
+    <div>
+      <h2>Comparer deux véhicules et choisissez celui que vous convient le mieux</h2>
+      <ul style="margin:16px 0 24px 18px">
+        <li>Comparez les caractéristiques importantes</li>
+        <li>Analysez les prix et performances</li>
+        <li>Trouvez le véhicule idéal</li>
+      </ul>
+      <button style="background:#4f46e5;color:#fff;border:none;border-radius:10px;padding:12px 20px">Comparer</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><strong>836M</strong><div>Visites mensuelles</div></div>
+    <div class="stat"><strong>738M</strong><div>Transactions</div></div>
+    <div class="stat"><strong>100M</strong><div>Utilisateurs actifs</div></div>
+    <div class="stat"><strong>238M</strong><div>Véhicules listés</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Pourquoi nous choisir ?</h2>
+  <div class="why">
+    <div>Offres spéciales</div>
+    <div>Concession automobile de confiance</div>
+    <div>Tarification transparente</div>
+    <div>Service automobile expert</div>
+  </div>
+</section>
+
+<section>
+  <h2>Ce que nos clients disent de nous</h2>
+  <div class="testimonials">
+    <img src="https://randomuser.me/api/portraits/men/32.jpg" style="width:120px;border-radius:16px">
+    <div class="testimonial">
+      <strong>Ali Tufan</strong>
+      <p style="margin-top:12px">Je recommanderais Macklin Motors Nissan Glasgow South à un ami car j’ai reçu un excellent service de la part de mon vendeur Patrick et de toute l’équipe.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div><h4>Company</h4><ul><li>À propos</li><li>Blog</li><li>Carrières</li></ul></div>
+    <div><h4>Liens rapides</h4><ul><li>Vendre une voiture</li><li>Acheter</li><li>Comparer</li></ul></div>
+    <div><h4>Nos marques</h4><ul><li>Audi</li><li>BMW</li><li>Ford</li></ul></div>
+    <div><h4>Nos véhicules</h4><ul><li>SUV</li><li>Berlines</li><li>Camions</li></ul></div>
+  </div>
+</footer>
+
+</body>
+</html>

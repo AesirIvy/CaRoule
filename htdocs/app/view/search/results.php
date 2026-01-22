@@ -85,24 +85,26 @@ function fuel_icon($fuel_type) {
 			</div>
 
 			<div class="bloc-recherche">
-				<div class="barre-recherche">
-					<div class="filtres-recherche">
-						<div class="filtre-recherche">
-							<strong>Voiture d'occasion</strong>
-							<i class="fa-solid fa-chevron-down"></i>
-						</div>
-						<div class="filtre-recherche">
-							<strong>Tous les modèles</strong>
-							<i class="fa-solid fa-chevron-down"></i>
-						</div>
-						<div class="filtre-recherche">
-							<span class="etiquette">Prix :</span>
-							<strong>Tous les prix</strong>
-							<i class="fa-solid fa-chevron-down"></i>
-						</div>
-					</div>
+<form class="barre-recherche" method="get" action="/search/results">
+    <!-- on conserve les paramètres existants -->
+    <?php foreach ($_GET as $k => $v): ?>
+        <?php if ($k !== "q" && $k !== "page"): ?>
+            <input type="hidden" name="<?= h($k) ?>" value="<?= h($v) ?>">
+        <?php endif; ?>
+    <?php endforeach; ?>
 
-					<button class="bouton-recherche" type="button">Rechercher</button>
+    <input
+        type="text"
+        name="q"
+        class="input-recherche"
+        placeholder="Recherchez par mot-clés "
+        value="<?= h($_GET["q"] ?? "") ?>"
+    />
+
+    <button class="bouton-recherche" type="submit">
+        Rechercher
+    </button>
+</form>
 				</div>
 			</div>
 		</div>
