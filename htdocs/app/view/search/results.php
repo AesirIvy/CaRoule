@@ -238,8 +238,8 @@ if ($isSale) {
 
 
 
-						<button class="bouton-favori" type="button">
-							<i class="fa-regular fa-heart"></i>
+						<button class="bouton-favori" type="button" data-id="<?= (int)$ad['id'] ?>">
+    						<i class="fa-regular fa-heart"></i>
 						</button>
 
 						<img src="<?= h($img) ?>" alt="<?= h($title) ?>" class="image-vehicule" />
