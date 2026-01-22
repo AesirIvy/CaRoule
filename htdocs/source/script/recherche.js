@@ -1,3 +1,35 @@
+// Bouton des favoris
+document.querySelectorAll('.bouton-favori').forEach(button => {
+    button.addEventListener('click', function(e) {
+        e.preventDefault();
+        const vehicleId = this.getAttribute('data-id');
+        const icon = this.querySelector('i');
+
+        // Animation visuelle immédiate
+        icon.classList.toggle('fa-regular');
+        icon.classList.toggle('fa-solid');
+        icon.classList.toggle('active'); // Vous pouvez ajouter du CSS pour la couleur rouge
+
+        // Envoi au serveur
+        fetch('/app/controller/favorite_add.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: 'vehicle_id=' + vehicleId
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (!data.success) {
+                // Si erreur (ex: pas connecté), on annule le changement visuel
+                alert("Vous devez être connecté pour ajouter des favoris");
+                icon.classList.toggle('fa-regular');
+                icon.classList.toggle('fa-solid');
+            }
+        });
+    });
+});
+
+
+
 document.addEventListener("DOMContentLoaded", () => {
 	const styles = document.querySelectorAll(".element-style");
 
