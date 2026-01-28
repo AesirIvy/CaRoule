@@ -2,6 +2,8 @@
 
 To see the updated site, reload the page without the cache using `Control+Shift+R`.
 
+📁 **[Documentation en français de l'organisation du projet](ORGANISATION.md)** / French documentation for project organization
+
 ## Local Deployement
 
 Install [XAMPP](https://www.apachefriends.org/index.html),
